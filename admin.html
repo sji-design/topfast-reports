@@ -198,7 +198,14 @@ h1{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--ink)}
       <div class="field" id="ced-prod-new-wrap" style="display:none"><label for="ced-prod-new">نام محصول جدید</label><input id="ced-prod-new" placeholder="نام محصول جدید"></div>
       <div class="row2">
         <div class="field"><label for="ced-cat">برچسب دسته‌بندی</label><input id="ced-cat" required></div>
-        <div class="field"><label for="ced-date">تاریخ گزارش <small id="ced-date-fa" style="color:#6ea0ff;font-weight:500;margin-inline-start:6px"></small></label><input id="ced-date" type="date" style="color-scheme:dark;cursor:pointer"></div>
+        <div class="field"><label>تاریخ شمسی گزارش <small id="ced-date-en" style="color:#6ea0ff;font-weight:500;margin-inline-start:6px;direction:ltr;display:inline-block"></small></label>
+          <input id="ced-date" type="hidden">
+          <div style="display:grid;grid-template-columns:1fr 1.5fr 1.15fr;gap:6px">
+            <select id="ced-j-d" aria-label="روز شمسی"></select>
+            <select id="ced-j-m" aria-label="ماه شمسی"></select>
+            <select id="ced-j-y" aria-label="سال شمسی"></select>
+          </div>
+        </div>
       </div>
       <div class="field"><label for="ced-desc">توضیحات کارت صفحه اصلی</label><textarea id="ced-desc" style="min-height:92px"></textarea></div>
       <button class="btn pri" id="ced-save" type="submit">ذخیره مشخصات کارت</button>
@@ -274,7 +281,14 @@ h1{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--ink)}
         </div>
       </div>
       <div class="field" id="ed-prod-new-wrap" style="display:none"><label for="ed-prod-new">نام محصول جدید</label><input id="ed-prod-new" placeholder="نام محصول جدید"></div>
-      <div class="field"><label for="ed-date">تاریخ گزارش <small id="ed-date-fa" style="color:#6ea0ff;font-weight:500;margin-inline-start:6px"></small></label><input id="ed-date" type="date" style="color-scheme:dark;cursor:pointer"></div>
+      <div class="field"><label>تاریخ شمسی گزارش <small id="ed-date-en" style="color:#6ea0ff;font-weight:500;margin-inline-start:6px;direction:ltr;display:inline-block"></small></label>
+        <input id="ed-date" type="hidden">
+        <div style="display:grid;grid-template-columns:1fr 1.5fr 1.15fr;gap:8px">
+          <select id="ed-j-d" aria-label="روز شمسی"></select>
+          <select id="ed-j-m" aria-label="ماه شمسی"></select>
+          <select id="ed-j-y" aria-label="سال شمسی"></select>
+        </div>
+      </div>
       <div class="field"><label for="ed-sum">خلاصه کوتاه</label><input id="ed-sum"></div>
       <div class="field"><label for="ed-md">محتوای کامل Markdown (.md)</label><textarea id="ed-md" class="md-area" required></textarea></div>
       <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -309,23 +323,105 @@ h1{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--ink)}
   let mdItems = [], pendingItems = [], overridesCache = {}, unifiedList = [];
 
   const CORE_DEFAULTS = [
-    { id: 'benchmark', kind: 'core', product: 'CRM TopFast', href: 'crm-benchmark.html', title: 'بنچمارک UX فلوهای CRM', category: 'UX Benchmark', dateIso: '2026-11-24', dateFa: '۳ آذر ۱۴۰۵', dateEn: '24 Nov 2026', desc: 'مقایسه جامع ۶ فلوی کلیدی (Register، KYC، Profile، Deposit، Withdraw و Trade) در TopFast با ۱۰ رقیب ایرانی، بین‌المللی و CRM جهانی همراه با امتیازدهی و نقشه راه بهبود.' },
-    { id: 'issues', kind: 'core', product: 'CRM TopFast', href: 'crm-issues.html', title: 'ایرادات پیاده‌سازی CRM', category: 'Design QA', dateIso: '2026-11-22', dateFa: '۱ آذر ۱۴۰۵', dateEn: '22 Nov 2026', desc: 'ممیزی دقیق مغایرت‌های پیاده‌سازی فرانت‌اند با طراحی Figma در ۹ صفحه اصلی و در هر دو تم Light و Dark، دسته‌بندی‌شده بر اساس اولویت بحرانی تا متوسط.' }
+    { id: 'benchmark', kind: 'core', hasFullEditor: true, product: 'CRM TopFast', href: 'crm-benchmark.html', title: 'بنچمارک UX فلوهای CRM', category: 'UX Benchmark', dateIso: '2026-11-24', dateFa: '۳ آذر ۱۴۰۵', dateEn: '24 Nov 2026', desc: 'مقایسه جامع ۶ فلوی کلیدی (Register، KYC، Profile، Deposit، Withdraw و Trade) در TopFast با ۱۰ رقیب ایرانی، بین‌المللی و CRM جهانی همراه با امتیازدهی و نقشه راه بهبود.' },
+    { id: 'issues', kind: 'core', hasFullEditor: true, product: 'CRM TopFast', href: 'crm-issues.html', title: 'ایرادات پیاده‌سازی CRM', category: 'Design QA', dateIso: '2026-11-22', dateFa: '۱ آذر ۱۴۰۵', dateEn: '22 Nov 2026', desc: 'ممیزی دقیق مغایرت‌های پیاده‌سازی فرانت‌اند با طراحی Figma در ۹ صفحه اصلی و در هر دو تم Light و Dark، دسته‌بندی‌شده بر اساس اولویت بحرانی تا متوسط.' },
+    { id: 'club-first-view', kind: 'core', hasFullEditor: false, product: 'Club', href: 'club-first-view.html', title: 'ارزیابی تجربه ورود اول Club (قبل و بعد ریدیزاین)', category: 'UI/UX Audit', dateIso: '2026-10-14', dateFa: '۲۲ مهر ۱۴۰۵', dateEn: '14 Oct 2026', desc: 'ممیزی تجربه ورود اول کاربر جدید در ۳ صفحه Home، Mission و Reward همراه با مقایسه تعاملی قبل و بعد (Before/After) راه‌حل‌های ریدیزاین‌شده در Figma.' }
   ];
 
+  const FA_MONTHS = ['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+  const toFaNum = n => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+  const toEnNum = s => String(s || '').replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+  function g2j(gy, gm, gd){
+    const g_d_m = [0,31,59,90,120,151,181,212,243,273,304,334];
+    let gy2 = (gm > 2) ? (gy + 1) : gy;
+    let days = 355666 + (365 * gy) + Math.floor((gy2 + 3) / 4) - Math.floor((gy2 + 99) / 100) + Math.floor((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+    let jy = -1595 + (33 * Math.floor(days / 12053));
+    days %= 12053;
+    jy += 4 * Math.floor(days / 1461);
+    days %= 1461;
+    if (days > 365) { jy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    const jm = (days < 186) ? (1 + Math.floor(days / 31)) : (7 + Math.floor((days - 186) / 30));
+    const jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+    return { jy, jm, jd };
+  }
+  function j2g(jy, jm, jd){
+    jy += 1595;
+    let days = -355668 + (365 * jy) + (Math.floor(jy / 33) * 8) + Math.floor(((jy % 33) + 3) / 4) + jd + ((jm < 7) ? ((jm - 1) * 31) : (((jm - 7) * 30) + 186));
+    let gy = 400 * Math.floor(days / 146097);
+    days %= 146097;
+    if (days > 36524) { gy += 100 * Math.floor(--days / 36524); days %= 36524; if (days >= 365) days++; }
+    gy += 4 * Math.floor(days / 1461);
+    days %= 1461;
+    if (days > 365) { gy += Math.floor((days - 1) / 365); days = (days - 1) % 365; }
+    let gd = days + 1;
+    const sal_a = [0,31,((gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0)) ? 29 : 28,31,30,31,30,31,31,30,31,30,31];
+    let gm = 0;
+    for (; gm < 13 && gd > sal_a[gm]; gm++) gd -= sal_a[gm];
+    return { gy, gm, gd };
+  }
+  function jalaliMonthLen(jy, jm){
+    if (jm <= 6) return 31;
+    if (jm <= 11) return 30;
+    const g1 = j2g(jy, 12, 30);
+    const back = g2j(g1.gy, g1.gm, g1.gd);
+    return (back.jy === jy && back.jm === 12 && back.jd === 30) ? 30 : 29;
+  }
   function isoToDates(iso){
     const d = iso ? new Date(iso + 'T12:00:00') : new Date();
     if (isNaN(d.getTime())) return { dateIso: '', dateFa: '', dateEn: '' };
+    const j = g2j(d.getFullYear(), d.getMonth() + 1, d.getDate());
     return {
       dateIso: d.toISOString().slice(0, 10),
-      dateFa: new Intl.DateTimeFormat('fa-IR-u-ca-persian', { day: 'numeric', month: 'long', year: 'numeric' }).format(d),
+      dateFa: toFaNum(j.jd) + ' ' + FA_MONTHS[j.jm - 1] + ' ' + toFaNum(j.jy),
       dateEn: new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format(d),
     };
   }
+  function createJalaliPicker(prefix){
+    const hidden = document.getElementById(prefix + '-date');
+    const enEl = document.getElementById(prefix + '-date-en');
+    const dSel = document.getElementById(prefix + '-j-d');
+    const mSel = document.getElementById(prefix + '-j-m');
+    const ySel = document.getElementById(prefix + '-j-y');
+    mSel.innerHTML = FA_MONTHS.map((m, i) => `<option value="${i+1}">${m}</option>`).join('');
+    ySel.innerHTML = Array.from({length: 8}, (_, i) => 1403 + i).map(y => `<option value="${y}">${toFaNum(y)}</option>`).join('');
+    function fillDays(jy, jm, curDay){
+      const maxD = jalaliMonthLen(jy, jm);
+      const selD = Math.min(curDay || 1, maxD);
+      dSel.innerHTML = Array.from({length: maxD}, (_, i) => i + 1).map(d => `<option value="${d}">${toFaNum(d)}</option>`).join('');
+      dSel.value = String(selD);
+    }
+    function syncHidden(){
+      const jy = Number(ySel.value) || 1405, jm = Number(mSel.value) || 1, jd = Number(dSel.value) || 1;
+      const g = j2g(jy, jm, jd);
+      const iso = `${g.gy}-${String(g.gm).padStart(2,'0')}-${String(g.gd).padStart(2,'0')}`;
+      hidden.value = iso;
+      const dt = isoToDates(iso);
+      if (enEl) enEl.textContent = dt.dateEn ? '(' + dt.dateEn + ')' : '';
+    }
+    mSel.addEventListener('change', () => { fillDays(Number(ySel.value), Number(mSel.value), Number(dSel.value)); syncHidden(); });
+    ySel.addEventListener('change', () => { fillDays(Number(ySel.value), Number(mSel.value), Number(dSel.value)); syncHidden(); });
+    dSel.addEventListener('change', syncHidden);
+    return {
+      setFromIso(iso){
+        const d = iso ? new Date(iso + 'T12:00:00') : new Date();
+        const safe = isNaN(d.getTime()) ? new Date() : d;
+        const j = g2j(safe.getFullYear(), safe.getMonth() + 1, safe.getDate());
+        if (!Array.from(ySel.options).some(o => Number(o.value) === j.jy)) {
+          const opt = document.createElement('option'); opt.value = String(j.jy); opt.textContent = toFaNum(j.jy); ySel.appendChild(opt);
+        }
+        ySel.value = String(j.jy);
+        mSel.value = String(j.jm);
+        fillDays(j.jy, j.jm, j.jd);
+        syncHidden();
+      },
+      getIso(){ syncHidden(); return hidden.value; }
+    };
+  }
+  const cedPicker = createJalaliPicker('ced');
+  const edPicker = createJalaliPicker('ed');
   const cedDateIn = document.getElementById('ced-date');
-  const cedDateFa = document.getElementById('ced-date-fa');
   const edDateIn = document.getElementById('ed-date');
-  const edDateFa = document.getElementById('ed-date-fa');
   const cedProd = document.getElementById('ced-prod');
   const cedProdNewWrap = document.getElementById('ced-prod-new-wrap');
   const cedProdNew = document.getElementById('ced-prod-new');
@@ -345,8 +441,6 @@ h1{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--ink)}
     newWrap.style.display = 'none';
     newIn.value = '';
   }
-  cedDateIn.addEventListener('change', () => { const x = isoToDates(cedDateIn.value); cedDateFa.textContent = x.dateFa ? '(' + x.dateFa + ')' : ''; });
-  edDateIn.addEventListener('change', () => { const x = isoToDates(edDateIn.value); edDateFa.textContent = x.dateFa ? '(' + x.dateFa + ')' : ''; });
 
   const authView = document.getElementById('auth-view');
   const dashView = document.getElementById('dash-view');
@@ -530,8 +624,8 @@ h1{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--ink)}
         <div class="item-acts">
           <a class="btn" href="${r.href}" target="_blank">مشاهده</a>
           ${r.kind === 'core' ? `
-            <button class="btn pri" type="button" data-fedit="${r.id}">ویرایش محتوا</button>
-            <button class="btn soft" type="button" data-cedit="${r.id}">ویرایش کارت</button>
+            ${r.hasFullEditor ? `<button class="btn pri" type="button" data-fedit="${r.id}">ویرایش محتوا</button>` : ''}
+            <button class="btn ${r.hasFullEditor ? 'soft' : 'pri'}" type="button" data-cedit="${r.id}">ویرایش کارت</button>
             <button class="btn ${r.hidden ? 'pri' : 'del'}" type="button" data-ctoggle="${r.id}">${r.hidden ? 'نمایش مجدد' : 'مخفی کردن'}</button>
           ` : `
             <button class="btn pri" type="button" data-medit="${esc(r.id)}">ویرایش</button>
@@ -658,9 +752,7 @@ h1{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--ink)}
     document.getElementById('ced-title').value = ov.title || def.title;
     setProdSelect(cedProd, cedProdNewWrap, cedProdNew, ov.product || def.product);
     document.getElementById('ced-cat').value = ov.category || def.category;
-    cedDateIn.value = ov.dateIso || def.dateIso || new Date().toISOString().slice(0, 10);
-    const dt = isoToDates(cedDateIn.value);
-    cedDateFa.textContent = dt.dateFa ? '(' + dt.dateFa + ')' : '';
+    cedPicker.setFromIso(ov.dateIso || def.dateIso || new Date().toISOString().slice(0, 10));
     document.getElementById('ced-desc').value = ov.desc || def.desc;
   }
 
@@ -813,9 +905,7 @@ h1{margin:0 0 8px;font-size:30px;font-weight:800;color:var(--ink)}
     document.getElementById('ed-author').value = meta.author || '';
     setProdSelect(edProd, edProdNewWrap, edProdNew, ov.product || meta.product || 'CRM TopFast');
     document.getElementById('ed-cat').value = ov.category || meta.category || 'UX Benchmark';
-    edDateIn.value = ov.dateIso || meta.dateIso || new Date().toISOString().slice(0, 10);
-    const dt = isoToDates(edDateIn.value);
-    edDateFa.textContent = dt.dateFa ? '(' + dt.dateFa + ')' : '';
+    edPicker.setFromIso(ov.dateIso || meta.dateIso || new Date().toISOString().slice(0, 10));
     document.getElementById('ed-sum').value = ov.desc || meta.summary || '';
     document.getElementById('ed-md').value = 'در حال دریافت متن فایل...';
     try{
