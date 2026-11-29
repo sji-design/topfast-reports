@@ -90,7 +90,7 @@ body{
   display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 12px;border-radius:999px;
   border:1px solid var(--hair2);background:rgba(255,255,255,.04);color:var(--ink);
   font:600 12px/1 'Vazirmatn',sans-serif;cursor:pointer;text-decoration:none;
-  transition:background .15s,border-color .15s,transform .15s;
+  transition:background .15s,border-color .15s;
 }
 .abtn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
 .abtn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
@@ -128,15 +128,12 @@ h1{
   display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
 }
 .j-step{
-  position:relative;padding:12px 14px;border-radius:12px;
+  padding:12px 14px;border-radius:12px;
   background:rgba(7,8,10,.55);border:1px solid var(--hair);
 }
 .j-step.done{border-color:rgba(52,211,153,.35);background:rgba(52,211,153,.06)}
 .j-step.active{border-color:rgba(22,94,246,.5);background:rgba(22,94,246,.11)}
-.j-num{
-  display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;
-  color:var(--mute);margin-bottom:5px;
-}
+.j-num{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--mute);margin-bottom:5px}
 .j-step.done .j-num{color:#6ee7b7}
 .j-step.active .j-num{color:#93c5fd}
 .j-title{font-size:13.5px;font-weight:700;color:var(--ink);margin:0 0 3px}
@@ -189,10 +186,10 @@ h1{
 .vbtn.on{background:var(--brand);color:#fff}
 
 /* Page Section Divider */
-.page-group{margin-bottom:44px}
+.page-group{margin-bottom:52px}
 .page-head{
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding-bottom:12px;margin-bottom:20px;border-bottom:1px solid var(--hair2);
+  padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--hair2);
 }
 .page-head h2{margin:0;font-size:23px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px}
 .page-badge{
@@ -200,127 +197,53 @@ h1{
   padding:5px 10px;border-radius:8px;background:rgba(22,94,246,.16);color:#93c5fd;border:1px solid rgba(22,94,246,.35);
 }
 
-/* Finding Card */
-.fcard{
-  margin-bottom:24px;padding:24px;border-radius:18px;
-  background:linear-gradient(180deg, rgba(255,255,255,.042) 0%, rgba(255,255,255,.018) 100%);
-  border:1px solid var(--hair);
-  box-shadow:0 14px 40px rgba(0,0,0,.35);
-}
-.fcard-head{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  margin-bottom:18px;
-}
-.fcard-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.fnum{
-  display:inline-flex;align-items:center;justify-content:center;
-  min-width:36px;height:28px;padding:0 9px;border-radius:8px;
-  background:rgba(255,255,255,.07);border:1px solid var(--hair2);
-  color:var(--ink);font-size:13px;font-weight:800;
-}
-.fcard h3{margin:0;font-size:18.5px;font-weight:800;color:var(--ink)}
-.badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.pbadge{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
-  font-size:11.5px;font-weight:700;
-}
-.pbadge.p0{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(248,113,113,.35)}
-.pbadge.p1{background:var(--amber-soft);color:#fde68a;border:1px solid rgba(251,191,36,.35)}
-.pbadge.p2{background:rgba(87,193,255,.12);color:#93c5fd;border:1px solid rgba(87,193,255,.35)}
-.sbadge{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;
-  font-size:11.5px;font-weight:700;
-  background:var(--emerald-soft);color:#6ee7b7;border:1px solid rgba(52,211,153,.38);
-}
-.sbadge.partial{background:rgba(22,94,246,.14);color:#93c5fd;border-color:rgba(22,94,246,.42)}
-
-/* 2-Column Audit vs Redesign Text */
-.f-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-bottom:18px}
-.audit-box{
-  padding:16px 18px;border-radius:14px;
-  background:rgba(255,255,255,.025);border:1px solid var(--hair);
-}
-.box-lbl{
-  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
-  color:var(--mute);margin-bottom:10px;letter-spacing:.2px;
-}
-.audit-row{margin-bottom:9px;font-size:13.8px;line-height:1.78}
-.audit-row:last-child{margin-bottom:0}
-.audit-row strong{color:var(--ink);font-weight:700}
-.hyp-box{
-  margin-top:11px;padding:10px 12px;border-radius:10px;
-  background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);
-  font-size:12.8px;line-height:1.7;color:#fde68a;
-}
-
-/* Creative Redesign Solution Box */
-.redesign-box{
-  padding:16px 18px;border-radius:14px;
-  background:linear-gradient(160deg, rgba(22,94,246,.13) 0%, rgba(52,211,153,.07) 100%);
-  border:1px solid rgba(52,211,153,.32);
-  border-inline-start:3px solid var(--emerald);
-  display:flex;flex-direction:column;justify-content:space-between;gap:12px;
-}
-.redesign-head{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
-  margin-bottom:8px;
-}
-.redesign-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:12px;font-weight:800;color:#6ee7b7;
-}
-.figma-link{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
-  color:var(--ink);font-size:11.5px;font-weight:600;text-decoration:none;
-  transition:background .15s,border-color .15s;
-}
-.figma-link:hover{background:var(--brand);border-color:var(--brand);color:#fff}
-.redesign-list{margin:0;padding:0 18px 0 0;font-size:13.6px;line-height:1.8;color:#e4e8f0}
-.redesign-list li{margin-bottom:5px}
-.redesign-list li:last-child{margin-bottom:0}
-.redesign-note{
-  padding:8px 11px;border-radius:9px;background:rgba(7,8,10,.45);border:1px solid var(--hair);
-  font-size:12px;color:#b5c5e0;
-}
-
-/* Interactive Before / After Visual Stage */
+/* Unified Section-Level Before/After Showcase (Zero Duplication!) */
 .ba-wrap{
-  border-radius:14px;overflow:hidden;
+  margin-bottom:22px;border-radius:16px;overflow:hidden;
   background:#0a0c10;border:1px solid var(--hair2);
+  box-shadow:0 16px 46px rgba(0,0,0,.45);
+  scroll-margin-top:128px;
 }
 .ba-bar{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  padding:10px 14px;background:rgba(255,255,255,.03);border-bottom:1px solid var(--hair);
+  padding:11px 16px;background:rgba(255,255,255,.035);border-bottom:1px solid var(--hair);
 }
-.ba-caption{font-size:12.5px;color:var(--body);font-weight:600;display:flex;align-items:center;gap:8px}
-.ba-actions{display:flex;align-items:center;gap:6px}
+.ba-tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ba-tab{
+  border:1px solid var(--hair2);background:rgba(255,255,255,.03);color:var(--body);
+  height:29px;padding:0 12px;border-radius:999px;font:600 12px/1 'Vazirmatn',sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:all .15s;
+}
+.ba-tab:hover{color:#fff;border-color:rgba(255,255,255,.32)}
+.ba-tab.on{background:#f4f4f6;color:#07080a;border-color:#f4f4f6}
+.ba-tab small{font-size:10.5px;opacity:.75}
+.ba-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ba-btn{
   border:1px solid var(--hair2);background:rgba(255,255,255,.04);color:var(--body);
-  height:27px;padding:0 10px;border-radius:8px;font:600 11.5px/1 'Vazirmatn',sans-serif;
-  cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;
+  height:28px;padding:0 10px;border-radius:8px;font:600 11.5px/1 'Vazirmatn',sans-serif;
+  cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;text-decoration:none;
 }
 .ba-btn:hover{color:#fff;border-color:rgba(255,255,255,.32)}
 .ba-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ba-subbar{
+  padding:8px 16px;background:rgba(22,94,246,.07);border-bottom:1px solid var(--hair);
+  font-size:12px;color:#b8cdf2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
 
 /* Slider Mode */
 .ba-stage{
-  position:relative;width:100%;aspect-ratio:16/10;
+  position:relative;width:100%;aspect-ratio:16/10;max-height:600px;
   background:#0c0f15;overflow:hidden;user-select:none;-webkit-user-select:none;
   cursor:ew-resize;touch-action:pan-y;
 }
 .ba-stage.square{aspect-ratio:16/11;max-height:520px}
 .ba-layer{
-  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-  padding:10px;
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:12px;
 }
 .ba-layer img{
-  width:100%;height:100%;object-fit:contain;border-radius:8px;pointer-events:none;
-  background:#11141c;
+  width:100%;height:100%;object-fit:contain;border-radius:8px;pointer-events:none;background:#f8fafc;
 }
-.ba-after{
-  clip-path:inset(0 0 0 var(--pos,50%));
-}
+.ba-after{clip-path:inset(0 0 0 var(--pos,50%))}
 .ba-divider{
   position:absolute;top:0;bottom:0;left:var(--pos,50%);
   width:2px;background:var(--brand);
@@ -339,22 +262,19 @@ h1{
   font-size:11.5px;font-weight:700;pointer-events:none;
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
 }
-.ba-pill.before{left:14px;background:rgba(20,12,14,.85);color:#fca5a5;border:1px solid rgba(248,113,113,.45)}
+.ba-pill.before{left:14px;background:rgba(20,12,14,.86);color:#fca5a5;border:1px solid rgba(248,113,113,.45)}
 .ba-pill.after{right:14px;background:rgba(8,26,20,.88);color:#6ee7b7;border:1px solid rgba(52,211,153,.5)}
 .ba-range{
-  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:6;
-  direction:ltr;
+  position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:6;direction:ltr;
 }
 
 /* Side-by-Side Mode */
-.ba-split{
-  display:none;grid-template-columns:1fr 1fr;gap:12px;padding:12px;
-}
+.ba-split{display:none;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
 .ba-wrap.mode-split .ba-stage{display:none}
 .ba-wrap.mode-split .ba-split{display:grid}
 .split-pane{
   border-radius:10px;overflow:hidden;border:1px solid var(--hair);background:#10131b;
-  cursor:zoom-in;transition:border-color .15s,transform .15s;
+  cursor:zoom-in;transition:border-color .15s;
 }
 .split-pane:hover{border-color:rgba(255,255,255,.28)}
 .split-pane.after-pane{border-color:rgba(52,211,153,.38)}
@@ -364,12 +284,12 @@ h1{
 }
 .split-head.b{color:#fca5a5;background:rgba(248,113,113,.07)}
 .split-head.a{color:#6ee7b7;background:rgba(52,211,153,.08)}
-.split-pane img{display:block;width:100%;height:290px;object-fit:contain;background:#0c0f15;padding:6px}
+.split-pane img{display:block;width:100%;height:310px;object-fit:contain;background:#f8fafc;padding:6px}
 
 /* Extra Bonus Screens Strip */
 .extra-strip{
   display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-  padding:10px 14px;border-top:1px solid var(--hair);background:rgba(255,255,255,.02);
+  padding:10px 16px;border-top:1px solid var(--hair);background:rgba(255,255,255,.02);
 }
 .extra-chip{
   display:inline-flex;align-items:center;gap:8px;padding:5px 10px 5px 12px;border-radius:10px;
@@ -377,7 +297,90 @@ h1{
   color:#dbe8ff;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;
 }
 .extra-chip:hover{background:rgba(22,94,246,.22);border-color:var(--brand);color:#fff}
-.extra-chip img{width:40px;height:26px;object-fit:cover;border-radius:5px;border:1px solid var(--hair2)}
+.extra-chip img{width:42px;height:27px;object-fit:cover;border-radius:5px;border:1px solid var(--hair2)}
+
+/* Finding Card (Compact & Clean — Zero Duplicate Images!) */
+.fcard{
+  margin-bottom:16px;padding:20px 22px;border-radius:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,.016) 100%);
+  border:1px solid var(--hair);
+  transition:border-color .18s;
+}
+.fcard:hover{border-color:var(--hair2)}
+.fcard-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  margin-bottom:14px;
+}
+.fcard-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fnum{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:34px;height:26px;padding:0 8px;border-radius:7px;
+  background:rgba(255,255,255,.07);border:1px solid var(--hair2);
+  color:var(--ink);font-size:12.5px;font-weight:800;
+}
+.fcard h3{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+.badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pbadge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;
+}
+.pbadge.p0{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(248,113,113,.35)}
+.pbadge.p1{background:var(--amber-soft);color:#fde68a;border:1px solid rgba(251,191,36,.35)}
+.pbadge.p2{background:rgba(87,193,255,.12);color:#93c5fd;border:1px solid rgba(87,193,255,.35)}
+.sbadge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:999px;
+  font-size:11.5px;font-weight:700;
+  background:var(--emerald-soft);color:#6ee7b7;border:1px solid rgba(52,211,153,.38);
+}
+.sbadge.partial{background:rgba(22,94,246,.14);color:#93c5fd;border-color:rgba(22,94,246,.42)}
+.jump-btn{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--hair2);color:var(--body);
+  font:600 11px/1 'Vazirmatn',sans-serif;cursor:pointer;transition:all .15s;
+}
+.jump-btn:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+
+/* 2-Column Audit vs Redesign Text */
+.f-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:14px}
+.audit-box{
+  padding:15px 17px;border-radius:13px;
+  background:rgba(255,255,255,.025);border:1px solid var(--hair);
+}
+.box-lbl{
+  display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+  color:var(--mute);margin-bottom:9px;
+}
+.audit-row{margin-bottom:8px;font-size:13.5px;line-height:1.78}
+.audit-row:last-child{margin-bottom:0}
+.audit-row strong{color:var(--ink);font-weight:700}
+.hyp-box{
+  margin-top:10px;padding:9px 12px;border-radius:9px;
+  background:rgba(251,191,36,.07);border:1px solid rgba(251,191,36,.22);
+  font-size:12.5px;line-height:1.7;color:#fde68a;
+}
+.redesign-box{
+  padding:15px 17px;border-radius:13px;
+  background:linear-gradient(160deg, rgba(22,94,246,.13) 0%, rgba(52,211,153,.07) 100%);
+  border:1px solid rgba(52,211,153,.32);
+  border-inline-start:3px solid var(--emerald);
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.redesign-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:7px;
+}
+.redesign-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:#6ee7b7}
+.figma-link{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  color:var(--ink);font-size:11.5px;font-weight:600;text-decoration:none;transition:all .15s;
+}
+.figma-link:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.redesign-list{margin:0;padding:0 18px 0 0;font-size:13.4px;line-height:1.78;color:#e4e8f0}
+.redesign-list li{margin-bottom:4px}
+.redesign-list li:last-child{margin-bottom:0}
+.redesign-note{
+  padding:8px 11px;border-radius:9px;background:rgba(7,8,10,.45);border:1px solid var(--hair);
+  font-size:12px;color:#b5c5e0;
+}
 
 /* Roadmap Table */
 .table-wrap{
@@ -397,14 +400,13 @@ tr:last-child td{border-bottom:0}
 }
 .lb.open{display:flex}
 .lb-top{
-  width:min(1280px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin-bottom:12px;
+  width:min(1280px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;
 }
 .lb-title{font-size:14px;font-weight:700;color:var(--ink)}
 .lb-ctrls{display:flex;align-items:center;gap:8px}
 .lb-img{
   max-width:min(1280px,96vw);max-height:80vh;border-radius:12px;
-  border:1px solid var(--hair2);box-shadow:0 24px 70px rgba(0,0,0,.8);object-fit:contain;
+  border:1px solid var(--hair2);box-shadow:0 24px 70px rgba(0,0,0,.8);object-fit:contain;background:#fff;
 }
 
 .toast{
@@ -444,11 +446,11 @@ tr:last-child td{border-bottom:0}
   .controls{position:static}
   .ba-split{grid-template-columns:1fr}
   .split-pane img{height:210px}
-  .fcard{padding:16px}
+  .fcard{padding:15px}
   .nav-links{display:none}
 }
 @media print{
-  .topbar,.controls,.ba-actions,.scroll-top,.lb,.toast{display:none!important}
+  .topbar,.controls,.ba-actions,.scroll-top,.lb,.toast,.jump-btn{display:none!important}
   .ba-wrap .ba-stage{display:none!important}
   .ba-wrap .ba-split{display:grid!important}
   body{background:#fff;color:#111}
@@ -499,7 +501,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <h1>ارزیابی تجربه ورود اول کاربر در Club (قبل و بعد ریدیزاین)</h1>
     <p class="lead">
-      ممیزی تجربه اولین ورود (First View) کاربر تازه‌وارد در سه صفحه کلیدی <strong>Home</strong>، <strong>Mission</strong> و <strong>Reward</strong> باشگاه مشتریان DeltaFX Club — همراه با <strong>مقایسه تعاملی قبل و بعد (Before / After)</strong> از راه‌حل‌هایی که بلافاصله پس از این گزارش در Figma ریدیزاین شدند.
+      ممیزی تجربه اولین ورود (First View) کاربر تازه‌وارد در سه صفحه کلیدی <strong>Home</strong>، <strong>Mission</strong> و <strong>Reward</strong> باشگاه مشتریان DeltaFX Club — همراه با <strong>مقایسه یکپارچه و تعاملی قبل و بعد (نسخه Light)</strong> از راه‌حل‌هایی که بلافاصله پس از این گزارش در Figma ریدیزاین شدند.
     </p>
 
     <div class="journey" aria-label="روند از گزارش تا ریدیزاین">
@@ -529,7 +531,7 @@ tr:last-child td{border-bottom:0}
   <section class="exec-box" id="exec">
     <h2 class="sec-h2">
       <span>خلاصه اجرایی و دستاورد ریدیزاین</span>
-      <small>اسلایدر زیر هر یافته را به چپ و راست بکشید تا تفاوت قبل و بعد را زنده ببینید</small>
+      <small>در بالای هر صفحه، اسلایدر مقایسه قبل و بعد (نسخه Light) بدون تکرار تصاویر قرار گرفته است</small>
     </h2>
     <div class="exec-grid">
       <div class="exec-item">
@@ -538,7 +540,7 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="exec-item">
         <b>۲. شفاف‌سازی Reward و فوریت در Mission</b>
-        نمایش سکه روی کارت‌ها به <code>+200 Silver</code> ارتقا یافت، کنتراست <code>Start Mission</code> در Dark Mode اصلاح شد و مودال جدید با <code>Time to finish</code> و <code>Mission expires in 2 days</code> حس فوریت ایجاد می‌کند.
+        نمایش سکه روی کارت‌ها به <code>+200 Silver</code> ارتقا یافت، کنتراست <code>Start Mission</code> اصلاح شد و مودال جدید با <code>Time to finish</code> و <code>Mission expires in 2 days</code> حس فوریت ایجاد می‌کند.
       </div>
       <div class="exec-item">
         <b>۳. حل ابهام اقتصاد سکه‌ها (Silver → Gold)</b>
@@ -618,8 +620,8 @@ tr:last-child td{border-bottom:0}
   <div class="lb-top">
     <span class="lb-title" id="lb-title"></span>
     <div class="lb-ctrls">
-      <button type="button" class="ba-btn" id="lb-prev" style="display:none">مشاهده وضعیت قبل</button>
-      <button type="button" class="ba-btn on" id="lb-next" style="display:none">مشاهده ریدیزاین بعد ✓</button>
+      <button type="button" class="ba-btn" id="lb-prev" style="display:none">مشاهده وضعیت قبل (Light)</button>
+      <button type="button" class="ba-btn on" id="lb-next" style="display:none">مشاهده ریدیزاین بعد (Light ✓)</button>
       <button type="button" class="ba-btn" id="lb-close">بستن ✕</button>
     </div>
   </div>
@@ -633,9 +635,88 @@ tr:last-child td{border-bottom:0}
 
 <script>
 const FIGMA_BASE = 'https://www.figma.com/design/R0oBtrUGHORnj5Jot5kpWo/Update-File';
+
+// One unified, Light-vs-Light visual showcase per page (ZERO repeated images!)
+const SHOWCASES = {
+  home: {
+    anchor: 'showcase-home',
+    tabs: [
+      {
+        id: 'home-new',
+        label: 'Home کاربر جدید (موارد ۱.۱ تا ۱.۳)',
+        desc: 'مقایسه نسخه Light: افزودن راهنمای ۳ مرحله‌ای How it works، Hero ویژه Recommended first mission و فشرده‌سازی Empty State',
+        beforeImg: 'before_home',
+        beforeLabel: 'قبل (Light) · Home بدون راهنمای ورود اول و با بلوک‌های شلوغ',
+        afterImg: 'after_home_new',
+        afterLabel: 'بعد (Light ✓) · Home کاربر جدید با How it works و Hero شروع اولین مأموریت',
+        figmaUrl: FIGMA_BASE + '?node-id=0-1'
+      },
+      {
+        id: 'home-active',
+        label: 'Home کاربر فعال — v2 (مورد ۱.۴)',
+        desc: 'مقایسه نسخه Light: حذف کامل Quick Stats و Your Rank = 0، و یکپارچه‌سازی کارت‌های خلاصه و فعالیت‌های اخیر',
+        beforeImg: 'before_home',
+        beforeLabel: 'قبل (Light) · وجود Your Rank و مغایرت Days Active با Streak',
+        afterImg: 'after_home_v2',
+        afterLabel: 'بعد (Light ✓) · Home v2 بدون Quick Stats / Your Rank و با KPIهای تمیز',
+        figmaUrl: FIGMA_BASE + '?node-id=0-1'
+      }
+    ],
+    extras: []
+  },
+  mission: {
+    anchor: 'showcase-mission',
+    tabs: [
+      {
+        id: 'mission-list',
+        label: 'لیست مأموریت‌ها (موارد ۲.۱ و ۲.۲)',
+        desc: 'مقایسه نسخه Light: تب شفاف To Start، حذف تقویم شلوغ سمت چپ، برچسب +200 Silver و بج زمان انقضا',
+        beforeImg: 'before_missions',
+        beforeLabel: 'قبل (Light) · لیست درهم All، برچسب خام +200 و دکمه کمرنگ Start Mission',
+        afterImg: 'after_missions_light',
+        afterLabel: 'بعد (Light ✓) · تب To Start، برچسب +200 Silver و بج‌های زمان و انقضا',
+        figmaUrl: FIGMA_BASE + '?node-id=1864-225709'
+      },
+      {
+        id: 'mission-modal',
+        label: 'مودال اطلاعات مأموریت (مورد ۲.۳)',
+        desc: 'مقایسه نسخه Light: افزودن Time to finish و فوریت Mission expires in 2 days، متن خوانای Description و باکس برجسته XP/Silver',
+        beforeImg: 'before_modal',
+        beforeLabel: 'قبل (Light) · تاریخ خام 22 Jun - 31 Jun و جدول شلوغ شرایط',
+        afterImg: 'after_modal',
+        afterLabel: 'بعد (Light ✓) · مودال ریدیزاین‌شده با فوریت، Description خوانا و باکس XP/Silver',
+        figmaUrl: FIGMA_BASE + '?node-id=1864-226549',
+        square: true
+      }
+    ],
+    extras: [
+      { img: 'after_mission_details', label: 'صفحه Mission Details (In Progress — Light) پس از شروع مأموریت' }
+    ]
+  },
+  reward: {
+    anchor: 'showcase-reward',
+    tabs: [
+      {
+        id: 'reward-main',
+        label: 'صفحه Rewards v3 (موارد ۳.۱ تا ۳.۴)',
+        desc: 'مقایسه نسخه Light: ویجت Convert Silver to Gold (50 Silver = 1 Gold)، حذف فلش سبز Last 7 Days و جایگزینی ۳ پیام تکراری با Progress Bar',
+        beforeImg: 'before_rewards',
+        beforeLabel: 'قبل (Light) · بدون Convert، با فلش سبز Last 7 Days و ۳ پیام تکراری روی کارت',
+        afterImg: 'after_rewards_v3',
+        afterLabel: 'بعد (Light ✓) · Rewards v3 با ویجت Convert، Progress Bar و مرتب‌سازی بر اساس نزدیکی',
+        figmaUrl: FIGMA_BASE + '?node-id=774-151258'
+      }
+    ],
+    extras: [
+      { img: 'after_rewards_convert', label: 'مودال Inline Convert (Light) حین Redeem جایزه' },
+      { img: 'after_wallet_convert', label: 'نمای یکپارچه Convert در Wallet Overview (Light)' }
+    ]
+  }
+};
+
 const FINDINGS = [
   {
-    id: '1.1', page: 'home', pageTitle: '۱. صفحه Home', pageEn: 'HOME', prio: 'P0', prioLabel: 'اولویت بالا',
+    id: '1.1', page: 'home', tabId: 'home-new', prio: 'P0', prioLabel: 'اولویت بالا',
     title: 'نبود Onboarding برای کاربر جدید',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'با ورود مستقیم به Club (بدون دید قبلی از CRM و DeltaFX)، هدف و ماهیت پلتفرم مشخص نیست. حتی کاربری که از CRM یا هر پلتفرم دیگری به Club لینک شده باشد ممکن است دقیقاً متوجه هدف این پلتفرم و ارزش ایجادشده نشود.',
@@ -645,12 +726,10 @@ const FINDINGS = [
       'افزودن نوار راهنمای ۳ مرحله‌ای <code>How it works: 1 Start a mission › 2 Complete the task before it ends › 3 Earn XP and level up</code> دقیقاً در بخش میانی صفحه Home کاربر جدید.',
       'تغییر زیرعنوان صفحه به متن راهنمای شفاف: <code>Pick your first mission to start earning XP and level up</code> تا کاربر تازه‌وارد بلافاصله منطق کل سیستم را درک کند.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=0-1',
-    beforeImg: 'before_home', beforeLabel: 'قبل · صفحه Home بدون راهنمای ورود اول',
-    afterImg: 'after_home_new', afterLabel: 'بعد · Home کاربر جدید با نوار ۳ مرحله‌ای How it works'
+    figmaUrl: FIGMA_BASE + '?node-id=0-1'
   },
   {
-    id: '1.2', page: 'home', pageTitle: '۱. صفحه Home', pageEn: 'HOME', prio: 'P0', prioLabel: 'اولویت بالا',
+    id: '1.2', page: 'home', tabId: 'home-new', prio: 'P0', prioLabel: 'اولویت بالا',
     title: 'مسیر شروع اولین Quest',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'کارت «Ready to start» توجه کافی جلب نمی‌کند و از نظر پیاده‌سازی هم کل کارت باید Clickable باشد.',
@@ -661,12 +740,10 @@ const FINDINGS = [
       'تبدیل کارت کمرنگ قبلی به یک <strong>Hero Card</strong> برجسته با برچسب <code>Recommended first mission</code> برای مأموریت ساده <code>Complete Your First Trade</code> همراه با پاداش <code>+250 XP</code> و زمان <code>Ends in 7 days</code>.',
       'قرار دادن دکمه پرکنتراست آبی <code>Start mission →</code> و نمایش ۲ مأموریت پیشنهادی مکمل (<code>Weekly Challenge</code> و <code>Referral Champion</code>) درست کنار آن.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=0-1',
-    beforeImg: 'before_home', beforeLabel: 'قبل · بنر کمرنگ Weekly Challenge و نبود Hero اول',
-    afterImg: 'after_home_new', afterLabel: 'بعد · Hero ویژه Recommended first mission + دکمه Start mission'
+    figmaUrl: FIGMA_BASE + '?node-id=0-1'
   },
   {
-    id: '1.3', page: 'home', pageTitle: '۱. صفحه Home', pageEn: 'HOME', prio: 'P1', prioLabel: 'اولویت متوسط',
+    id: '1.3', page: 'home', tabId: 'home-new', prio: 'P1', prioLabel: 'اولویت متوسط',
     title: 'Empty State پرمصرف‌فضا',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'بخش‌هایی که برای کاربر جدید خالی‌اند فضای زیادی اشغال می‌کنند.',
@@ -676,12 +753,10 @@ const FINDINGS = [
       'حذف بخش‌های خالی اضافه برای کاربر جدید و انتقال کانون توجه به باکس عملیاتی <code>Ready to start</code> در نیمه بالای صفحه.',
       'فشرده‌سازی بخش <code>Recent activity</code> در حالت خالی با یک پیام کوتاه و راهنما: <code>No activity yet — Start your first mission</code>.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=0-1',
-    beforeImg: 'before_home', beforeLabel: 'قبل · بلوک‌های شلوغ و پرمصرف‌فضا در پایین صفحه',
-    afterImg: 'after_home_new', afterLabel: 'بعد · Empty State فشرده و متمرکز روی شروع اولین مأموریت'
+    figmaUrl: FIGMA_BASE + '?node-id=0-1'
   },
   {
-    id: '1.4', page: 'home', pageTitle: '۱. صفحه Home', pageEn: 'HOME', prio: 'P1', prioLabel: 'اولویت متوسط',
+    id: '1.4', page: 'home', tabId: 'home-active', prio: 'P1', prioLabel: 'اولویت متوسط',
     title: 'مشکلات داده و محتوا در Home',
     status: 'partial', statusLabel: 'ریدیزاین UI ✓ + تیکت فنی',
     obs: '۱) کارت‌های Silver و Gold لیبل زیر عدد تکرار شده است (در Active Quest و Days Active هم همین‌طور). ۲) برای کاربر تازه‌وارد Your Rank = 0 حس خوبی ایجاد نمی‌کند؛ بهتر است با یک CTA یا متن ترغیب‌کننده جایگزین شود. ۳) فیلد Day Streak با Days Active برابر نیست و باید به تیم گزارش شود.',
@@ -692,12 +767,10 @@ const FINDINGS = [
       'یکپارچه‌سازی ۴ کارت خلاصه بالا (<code>Silver coins</code>، <code>Gold coins</code>، <code>Active quests</code> و <code>Completed</code>) و انتقال فعالیت‌ها به لیست تمیز <code>Recent activity</code>.'
     ],
     note: 'تیکت فنی ثبت‌شده: بررسی و همگام‌سازی منطق بک‌اند برای مغایرت Day Streak با Days Active.',
-    figmaUrl: FIGMA_BASE + '?node-id=0-1',
-    beforeImg: 'before_home', beforeLabel: 'قبل · وجود Your Rank و مغایرت Days Active (12) با Streak (18)',
-    afterImg: 'after_home_v2', afterLabel: 'بعد · حذف Quick Stats / Your Rank و ساختار تمیز KPIها در Home v2'
+    figmaUrl: FIGMA_BASE + '?node-id=0-1'
   },
   {
-    id: '2.1', page: 'mission', pageTitle: '۲. صفحه Mission', pageEn: 'MISSION', prio: 'P1', prioLabel: 'اولویت متوسط',
+    id: '2.1', page: 'mission', tabId: 'mission-list', prio: 'P1', prioLabel: 'اولویت متوسط',
     title: 'سردرگمی از تعداد زیاد Quest',
     status: 'partial', statusLabel: 'ریدیزاین فاز ۱ ✓ + A/B Test',
     obs: 'با دیدن Questهای فراوان حس گیج‌شدن ایجاد می‌شود و فیلتر یا دسته‌بندی وجود ندارد.',
@@ -709,27 +782,23 @@ const FINDINGS = [
       'یکپارچه‌سازی گرید کارت‌ها با اطلاعات شفاف مدت‌زمان و انقضا برای اسکن سریع‌تر توسط کاربر.'
     ],
     note: 'قدم بعدی (فاز ۲): افزودن فیلتر Category/دشواری و اجرای A/B Test مرتب‌سازی بر اساس Level.',
-    figmaUrl: FIGMA_BASE + '?node-id=1864-225709',
-    beforeImg: 'before_missions', beforeLabel: 'قبل · لیست درهم All با تقویم شلوغ سمت چپ',
-    afterImg: 'after_missions_light', afterLabel: 'بعد · تب شفاف To Start و کارت‌های یکپارچه و خوانا'
+    figmaUrl: FIGMA_BASE + '?node-id=1864-225709'
   },
   {
-    id: '2.2', page: 'mission', pageTitle: '۲. صفحه Mission', pageEn: 'MISSION', prio: 'P0', prioLabel: 'اولویت بالا',
-    title: 'کارت‌های Quest (جایگاه Reward و کنتراست Dark Mode)',
+    id: '2.2', page: 'mission', tabId: 'mission-list', prio: 'P0', prioLabel: 'اولویت بالا',
+    title: 'کارت‌های Quest (جایگاه Reward و کنتراست Start Mission)',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'مقدار دریافت سکه با Priority کمی در کارت قرار گرفته و Reward در نگاه اول دیده نمی‌شود. دکمه Start Mission از لحاظ کنتراست در Dark Mode ایراد دارد و تقریباً Disabled به نظر می‌رسد.',
     impact: 'کاربر برای متقاعد شدن به انجام Quest باید Reward را ببیند؛ دکمه کم‌کنتراست هم Affordance و Accessibility را ضعیف می‌کند.',
     suggest: 'نمایش Reward با آیکون سکه و نوع آن (مثلاً 12 Silver Coin) روی کارت، و افزایش کنتراست دکمه Start Mission.',
     redesign: [
       'جایگزینی عدد خام <code>+200</code> با برچسب واضح همراه آیکون و نوع سکه: <strong><code>+200 Silver</code></strong> در گوشه بالای کارت.',
-      'افزایش چشمگیر کنتراست دکمه <code>Start Mission</code> در حالت <strong>Dark Mode</strong> (آبی برند مشخص با متن روشن) + افزودن بج زمان <code>7 days to finish after you start</code> و هشدار نارنجی <code>Mission expires in 2 days</code>.'
+      'افزایش چشمگیر کنتراست دکمه <code>Start Mission</code> در هر دو تم Light و Dark + افزودن بج زمان <code>7 days to finish after you start</code> و هشدار نارنجی <code>Mission expires in 2 days</code>.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=1864-225779',
-    beforeImg: 'before_missions', beforeLabel: 'قبل · برچسب خام +200 و دکمه کم‌کنتراست Start Mission',
-    afterImg: 'after_missions_dark', afterLabel: 'بعد (Dark Mode) · برچسب +200 Silver، بج انقضا و دکمه پرکنتراست'
+    figmaUrl: FIGMA_BASE + '?node-id=1864-225709'
   },
   {
-    id: '2.3', page: 'mission', pageTitle: '۲. صفحه Mission', pageEn: 'MISSION', prio: 'P0', prioLabel: 'اولویت بالا',
+    id: '2.3', page: 'mission', tabId: 'mission-modal', prio: 'P0', prioLabel: 'اولویت بالا',
     title: 'مودال اطلاعات مأموریت (Mission Info Modal)',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: '۱) Reward پایین‌تر از کارت اصلی نمایش داده می‌شود. ۲) تاریخ شروع و پایان به‌تنهایی فوریت ایجاد نمی‌کند. ۳) Quest Description داخل Toast به‌خوبی دیده نمی‌شود. ۴) با بسته‌شدن Modal بلافاصله پس از Start، کاربر نمی‌داند چه اتفاقی افتاده است. ۵) تصویر Quest ارزش بصری ایجاد نکرده است.',
@@ -741,16 +810,10 @@ const FINDINGS = [
       'انتقال کامل <strong><code>Mission Description</code></strong> به بدنه اصلی Modal با تایپوگرافی خوانا (حذف Toast پنهان).',
       'باکس برجسته پاداش <strong><code>YOU\'LL EARN: 250 XP = 250 Silver, added to your wallet</code></strong> بالای دکمه آبی پرکنتراست <code>Start mission</code> + طراحی صفحه اختصاصی <code>Mission Details (In Progress)</code> برای پیگیری وضعیت پس از شروع.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=1864-226549',
-    beforeImg: 'before_modal', beforeLabel: 'قبل · تاریخ خام 22 Jun - 31 Jun و جدول شلوغ شرایط',
-    afterImg: 'after_modal', afterLabel: 'بعد · مودال ریدیزاین‌شده با فوریت، Description خوانا و باکس XP/Silver',
-    square: true,
-    extras: [
-      { img: 'after_mission_details', label: 'صفحه Mission Details (In Progress) پس از شروع مأموریت' }
-    ]
+    figmaUrl: FIGMA_BASE + '?node-id=1864-226549'
   },
   {
-    id: '3.1', page: 'reward', pageTitle: '۳. صفحه Reward', pageEn: 'REWARD', prio: 'P1', prioLabel: 'اولویت متوسط',
+    id: '3.1', page: 'reward', tabId: 'reward-main', prio: 'P1', prioLabel: 'اولویت متوسط',
     title: 'Empty State بخش Ready to Claim',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'این سکشن در حالت خالی فضای زیادی از صفحه را اشغال می‌کند.',
@@ -760,12 +823,10 @@ const FINDINGS = [
       'بازطراحی بخش <strong><code>More rewards</code></strong> با زیرعنوان هوشمند <code>Sorted by how close you are · earn Gold with missions to unlock</code> تا نزدیک‌ترین جوایز به موجودی کاربر اول نمایش داده شوند.',
       'تغییر چیدمان به گرید فشرده و انگیزشی همراه با CTA روشن <code>Get this reward →</code> برای هدایت کاربر به مسیر کسب سکه.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=774-151258',
-    beforeImg: 'before_rewards', beforeLabel: 'قبل · چیدمان قدیمی بدون مرتب‌سازی بر اساس نزدیکی به موجودی',
-    afterImg: 'after_rewards_v3', afterLabel: 'بعد (Rewards v3) · بخش More rewards مرتب‌شده بر اساس نزدیکی به موجودی'
+    figmaUrl: FIGMA_BASE + '?node-id=774-151258'
   },
   {
-    id: '3.2', page: 'reward', pageTitle: '۳. صفحه Reward', pageEn: 'REWARD', prio: 'P0', prioLabel: 'اولویت بالا',
+    id: '3.2', page: 'reward', tabId: 'reward-main', prio: 'P0', prioLabel: 'اولویت بالا',
     title: 'اقتصاد سکه‌ها (Silver و Gold)',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'موجودی Gold Coin صفر است ولی Questها Silver Coin می‌دهند. تنها در صورتی که کاربر وارد صفحه Wallet Overview شود سکشن Convertor را مشاهده می‌کند.',
@@ -776,16 +837,10 @@ const FINDINGS = [
       'نمایش هم‌زمان موجودی <code>Silver</code> و معادل طلای آن در کارت موجودی: <code>2,350 Silver ≈ 47 Gold · Convert to use for rewards</code>.',
       'طراحی مودال <strong><code>Inline Convert</code></strong> درون صفحه Reward Details تا کاربر در صورت کسری Gold، همان‌جا با یک کلیک Silver را تبدیل و جایزه را Redeem کند.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=774-151254',
-    beforeImg: 'before_rewards', beforeLabel: 'قبل · نبود هیچ توضیح یا ابزار تبدیل Silver به Gold در صفحه Reward',
-    afterImg: 'after_rewards_v3', afterLabel: 'بعد · ویجت مستقیم Convert Silver to Gold (50 Silver = 1 Gold) در بالای صفحه',
-    extras: [
-      { img: 'after_rewards_convert', label: 'مودال Inline Convert حین Redeem جایزه' },
-      { img: 'after_wallet_convert', label: 'نمای یکپارچه Convert در Wallet Overview' }
-    ]
+    figmaUrl: FIGMA_BASE + '?node-id=774-151254'
   },
   {
-    id: '3.3', page: 'reward', pageTitle: '۳. صفحه Reward', pageEn: 'REWARD', prio: 'P1', prioLabel: 'اولویت متوسط',
+    id: '3.3', page: 'reward', tabId: 'reward-main', prio: 'P1', prioLabel: 'اولویت متوسط',
     title: 'تکرار پیام در کارت Reward',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'سه پیام «Gold Coin to Redeem»، «Insufficient Points» و «Locked» هر سه یک پیام را تکرار می‌کنند.',
@@ -795,12 +850,10 @@ const FINDINGS = [
       'حذف کامل هر سه برچسب تکراری <code>Locked</code>، <code>180 Gold Coin to Redeem</code> و <code>Insufficient Points</code>.',
       'جایگزینی با <strong>Progress Bar</strong> دقیق همراه با مقدار باقی‌مانده و درصد پیشرفت (مثلاً <code>7,120 Gold to go · 41%</code>) و دکمه انگیزشی <code>Get this reward →</code>.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=774-151258',
-    beforeImg: 'before_rewards', beforeLabel: 'قبل · ۳ پیام تکراری روی کارت PlayStation Gift Card (پایین چپ)',
-    afterImg: 'after_rewards_v3', afterLabel: 'بعد · Progress Bar تمیز با درصد پیشرفت و مقدار باقی‌مانده روی تمام کارت‌ها'
+    figmaUrl: FIGMA_BASE + '?node-id=774-151258'
   },
   {
-    id: '3.4', page: 'reward', pageTitle: '۳. صفحه Reward', pageEn: 'REWARD', prio: 'P2', prioLabel: 'اولویت کم',
+    id: '3.4', page: 'reward', tabId: 'reward-main', prio: 'P2', prioLabel: 'اولویت کم',
     title: 'نمایش «0%» با فلش سبز',
     status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: '«0%» با فلش سبز و «Last 7 Days» وقتی داده صفر است گمراه‌کننده است.',
@@ -810,9 +863,7 @@ const FINDINGS = [
       'حذف کامل برچسب درصدی و فلش سبز <code>Last 7 Days</code> از کارت موجودی Gold در بالای صفحه Reward.',
       'جایگزینی با ساختار شفاف <code>Available Gold balance</code> و نمایش دقیق موجودی <code>Silver</code> و معادل تبدیل آن بدون آمارهای گمراه‌کننده.'
     ],
-    figmaUrl: FIGMA_BASE + '?node-id=774-151258',
-    beforeImg: 'before_rewards', beforeLabel: 'قبل · فلش سبز و برچسب Last 7 Days در کارت موجودی بالا',
-    afterImg: 'after_rewards_v3', afterLabel: 'بعد · کارت موجودی تمیز و شفاف بدون درصد و فلش گمراه‌کننده'
+    figmaUrl: FIGMA_BASE + '?node-id=774-151258'
   }
 ];
 
@@ -820,6 +871,7 @@ let IMGS = {};
 let activePage = 'all';
 let activePrio = 'all';
 let globalMode = 'slider';
+const activeTabs = { home: 'home-new', mission: 'mission-list', reward: 'reward-main' };
 let lbCtx = null;
 
 const FIGMA_ICON = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
@@ -846,8 +898,9 @@ function renderAll() {
       <section class="page-group" id="${pg.anchor}">
         <div class="page-head">
           <h2><span>${pg.title}</span> <span class="page-badge">${pg.en}</span></h2>
-          <span style="font-size:12.5px;color:var(--mute)">${items.length} یافته</span>
+          <span style="font-size:12.5px;color:var(--mute)">${items.length} یافته · مقایسه یکپارچه Light</span>
         </div>
+        ${renderShowcase(pg.id)}
         ${items.map(f => renderCard(f)).join('')}
       </section>
     `;
@@ -857,15 +910,15 @@ function renderAll() {
   hydrateImages();
 }
 
-function renderCard(f) {
-  const pClass = f.prio.toLowerCase();
-  const sClass = f.status === 'redesigned' ? '' : ' partial';
+function renderShowcase(pageId) {
+  const sc = SHOWCASES[pageId];
+  const curTab = sc.tabs.find(t => t.id === activeTabs[pageId]) || sc.tabs[0];
   const modeCls = globalMode === 'split' ? ' mode-split' : '';
-  const extrasHtml = (f.extras && f.extras.length) ? `
+  const extrasHtml = (sc.extras && sc.extras.length) ? `
     <div class="extra-strip">
-      <span style="font-size:11.5px;color:var(--mute);font-weight:600">اسکرین‌های تکمیلی ریدیزاین:</span>
-      ${f.extras.map((ex, i) => `
-        <button type="button" class="extra-chip" onclick="openExtraLightbox('${f.id}', ${i})">
+      <span style="font-size:11.5px;color:var(--mute);font-weight:600">اسکرین‌های تکمیلی ریدیزاین (Light):</span>
+      ${sc.extras.map((ex, i) => `
+        <button type="button" class="extra-chip" onclick="openExtraLightbox('${pageId}', ${i})">
           <img data-img="${ex.img}" alt="${ex.label}">
           <span>${ex.label}</span>
         </button>
@@ -873,6 +926,75 @@ function renderCard(f) {
     </div>
   ` : '';
 
+  return `
+    <div class="ba-wrap${modeCls}" id="${sc.anchor}" data-page="${pageId}">
+      <div class="ba-bar">
+        <div class="ba-tabs">
+          ${sc.tabs.map(t => `
+            <button type="button" class="ba-tab${t.id === curTab.id ? ' on' : ''}" onclick="switchTab('${pageId}','${t.id}')">${t.label}</button>
+          `).join('')}
+        </div>
+        <div class="ba-actions">
+          <button type="button" class="ba-btn${globalMode==='slider'?' on':''}" onclick="setCardMode(this,'slider')">اسلایدر</button>
+          <button type="button" class="ba-btn${globalMode==='split'?' on':''}" onclick="setCardMode(this,'split')">کنار هم</button>
+          <button type="button" class="ba-btn" onclick="openShowcaseLightbox('${pageId}','after')">${ZOOM_ICON} بزرگ‌نمایی</button>
+          <a class="ba-btn" href="${curTab.figmaUrl}" target="_blank" rel="noopener">Figma ${FIGMA_ICON}</a>
+        </div>
+      </div>
+
+      <div class="ba-subbar">
+        <span>${curTab.desc}</span>
+        <span style="font-size:11px;opacity:.85">نسخه Light ⇄ Light</span>
+      </div>
+
+      <div class="ba-stage${curTab.square?' square':''}" style="--pos:50%">
+        <div class="ba-layer ba-before">
+          <img data-img="${curTab.beforeImg}" alt="${curTab.beforeLabel}">
+        </div>
+        <div class="ba-layer ba-after">
+          <img data-img="${curTab.afterImg}" alt="${curTab.afterLabel}">
+        </div>
+        <span class="ba-pill before">قبل · گزارش V0.2 (Light)</span>
+        <span class="ba-pill after">بعد · ریدیزاین Figma (Light ✓)</span>
+        <div class="ba-divider"><div class="ba-handle">${SLIDER_ICON}</div></div>
+        <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="اسلایدر مقایسه قبل و بعد">
+      </div>
+
+      <div class="ba-split">
+        <div class="split-pane" onclick="openShowcaseLightbox('${pageId}','before')">
+          <div class="split-head b"><span>وضعیت قبل (گزارش V0.2 · Light)</span><span>بزرگ‌نمایی ↗</span></div>
+          <img data-img="${curTab.beforeImg}" alt="${curTab.beforeLabel}">
+        </div>
+        <div class="split-pane after-pane" onclick="openShowcaseLightbox('${pageId}','after')">
+          <div class="split-head a"><span>راه‌حل ریدیزاین‌شده (Figma · Light ✓)</span><span>بزرگ‌نمایی ↗</span></div>
+          <img data-img="${curTab.afterImg}" alt="${curTab.afterLabel}">
+        </div>
+      </div>
+
+      ${extrasHtml}
+    </div>
+  `;
+}
+
+function switchTab(pageId, tabId) {
+  activeTabs[pageId] = tabId;
+  const old = document.getElementById(SHOWCASES[pageId].anchor);
+  if (old) {
+    old.outerHTML = renderShowcase(pageId);
+    bindSliders();
+    hydrateImages();
+  }
+}
+
+function jumpToShowcase(pageId, tabId) {
+  switchTab(pageId, tabId);
+  const el = document.getElementById(SHOWCASES[pageId].anchor);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderCard(f) {
+  const pClass = f.prio.toLowerCase();
+  const sClass = f.status === 'redesigned' ? '' : ' partial';
   return `
     <article class="fcard" id="f-${f.id.replace('.','-')}">
       <div class="fcard-head">
@@ -883,6 +1005,7 @@ function renderCard(f) {
         <div class="badges">
           <span class="pbadge ${pClass}">${f.prio} · ${f.prioLabel}</span>
           <span class="sbadge${sClass}">${CHECK_ICON} ${f.statusLabel}</span>
+          <button type="button" class="jump-btn" onclick="jumpToShowcase('${f.page}','${f.tabId}')">مشاهده روی مقایسه بالا ↑</button>
         </div>
       </div>
 
@@ -908,43 +1031,6 @@ function renderCard(f) {
           ${f.note ? `<div class="redesign-note">${f.note}</div>` : ''}
         </div>
       </div>
-
-      <div class="ba-wrap${modeCls}" data-fid="${f.id}">
-        <div class="ba-bar">
-          <span class="ba-caption">مقایسه بصری قبل و بعد ریدیزاین</span>
-          <div class="ba-actions">
-            <button type="button" class="ba-btn${globalMode==='slider'?' on':''}" onclick="setCardMode(this,'slider')">اسلایدر</button>
-            <button type="button" class="ba-btn${globalMode==='split'?' on':''}" onclick="setCardMode(this,'split')">کنار هم</button>
-            <button type="button" class="ba-btn" onclick="openCompareLightbox('${f.id}','after')">${ZOOM_ICON} بزرگ‌نمایی</button>
-          </div>
-        </div>
-
-        <div class="ba-stage${f.square?' square':''}" style="--pos:50%">
-          <div class="ba-layer ba-before">
-            <img data-img="${f.beforeImg}" alt="${f.beforeLabel}">
-          </div>
-          <div class="ba-layer ba-after">
-            <img data-img="${f.afterImg}" alt="${f.afterLabel}">
-          </div>
-          <span class="ba-pill before">قبل · گزارش V0.2</span>
-          <span class="ba-pill after">بعد · ریدیزاین Figma ✓</span>
-          <div class="ba-divider"><div class="ba-handle">${SLIDER_ICON}</div></div>
-          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="اسلایدر مقایسه قبل و بعد">
-        </div>
-
-        <div class="ba-split">
-          <div class="split-pane" onclick="openCompareLightbox('${f.id}','before')">
-            <div class="split-head b"><span>وضعیت قبل (گزارش V0.2)</span><span>بزرگ‌نمایی ↗</span></div>
-            <img data-img="${f.beforeImg}" alt="${f.beforeLabel}">
-          </div>
-          <div class="split-pane after-pane" onclick="openCompareLightbox('${f.id}','after')">
-            <div class="split-head a"><span>راه‌حل ریدیزاین‌شده (Figma ✓)</span><span>بزرگ‌نمایی ↗</span></div>
-            <img data-img="${f.afterImg}" alt="${f.afterLabel}">
-          </div>
-        </div>
-
-        ${extrasHtml}
-      </div>
     </article>
   `;
 }
@@ -952,7 +1038,8 @@ function renderCard(f) {
 function bindSliders() {
   document.querySelectorAll('.ba-stage').forEach(stage => {
     const range = stage.querySelector('.ba-range');
-    if (!range) return;
+    if (!range || range.dataset.bound) return;
+    range.dataset.bound = '1';
     range.addEventListener('input', () => {
       stage.style.setProperty('--pos', range.value + '%');
     });
@@ -994,32 +1081,32 @@ const lbTitle = document.getElementById('lb-title');
 const lbPrev = document.getElementById('lb-prev');
 const lbNext = document.getElementById('lb-next');
 
-function openCompareLightbox(fid, which) {
-  const f = FINDINGS.find(x => x.id === fid);
-  if (!f) return;
-  lbCtx = { f, which };
+function openShowcaseLightbox(pageId, which) {
+  const sc = SHOWCASES[pageId];
+  const curTab = sc.tabs.find(t => t.id === activeTabs[pageId]) || sc.tabs[0];
+  lbCtx = { tab: curTab, which };
   lbPrev.style.display = 'inline-flex';
   lbNext.style.display = 'inline-flex';
   updateLb();
   lb.classList.add('open');
 }
-function openExtraLightbox(fid, idx) {
-  const f = FINDINGS.find(x => x.id === fid);
-  if (!f || !f.extras || !f.extras[idx]) return;
-  const ex = f.extras[idx];
+function openExtraLightbox(pageId, idx) {
+  const sc = SHOWCASES[pageId];
+  const ex = sc && sc.extras && sc.extras[idx];
+  if (!ex) return;
   lbCtx = null;
   lbPrev.style.display = 'none';
   lbNext.style.display = 'none';
-  lbTitle.textContent = f.id + ' · ' + ex.label;
+  lbTitle.textContent = ex.label;
   lbImg.src = IMGS[ex.img] || '';
   lb.classList.add('open');
 }
 function updateLb() {
   if (!lbCtx) return;
-  const { f, which } = lbCtx;
+  const { tab, which } = lbCtx;
   const isAfter = which === 'after';
-  lbTitle.textContent = f.id + ' · ' + (isAfter ? f.afterLabel : f.beforeLabel);
-  lbImg.src = IMGS[isAfter ? f.afterImg : f.beforeImg] || '';
+  lbTitle.textContent = isAfter ? tab.afterLabel : tab.beforeLabel;
+  lbImg.src = IMGS[isAfter ? tab.afterImg : tab.beforeImg] || '';
   lbPrev.classList.toggle('on', !isAfter);
   lbNext.classList.toggle('on', isAfter);
 }
