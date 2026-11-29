@@ -518,12 +518,12 @@ tr:last-child td{border-bottom:0}
       <div class="j-step active">
         <div class="j-num">مرحله ۳ · اعمال‌شده در Figma ✓</div>
         <div class="j-title">ریدیزاین مستقیم پس از گزارش</div>
-        <p class="j-sub">۱۰ یافته کاملاً ریدیزاین‌شده + ۱ مورد فاز ۱ و آماده A/B Test</p>
+        <p class="j-sub">بازطراحی جریان‌های Home، Mission، Modal و Rewards v3</p>
       </div>
       <div class="j-step">
-        <div class="j-num">مرحله ۴ · قدم بعدی</div>
-        <div class="j-title">پیاده‌سازی فنی و سنجش</div>
-        <p class="j-sub">رفع باگ Day Streak و سنجش نرخ Start/Complete در ۲۴ ساعت اول</p>
+        <div class="j-num">مرحله ۴ · پیاده‌سازی</div>
+        <div class="j-title">اجرای فنی در محصول</div>
+        <p class="j-sub">تحویل فریم‌های نهایی به فرانت‌اند و رفع باگ Day Streak</p>
       </div>
     </div>
   </header>
@@ -592,20 +592,6 @@ tr:last-child td{border-bottom:0}
         </thead>
         <tbody id="roadmap-body"></tbody>
       </table>
-    </div>
-  </section>
-
-  <section class="exec-box" id="next-steps">
-    <h2 class="sec-h2"><span>جمع‌بندی و قدم بعدی</span></h2>
-    <div class="exec-grid">
-      <div class="exec-item">
-        <b>۱. تحویل ریدیزاین‌های Figma به تیم فرانت‌اند</b>
-        ۱۰ مورد از ۱۱ یافته این گزارش هم‌اکنون در فایل Figma نهایی و ریدیزاین شده‌اند (Home کاربر جدید، Missions List، Mission Details Modal &amp; Page، Rewards v3 و Inline Convert) و آماده پیاده‌سازی در اسپرینت بعدی هستند.
-      </div>
-      <div class="exec-item">
-        <b>۲. اجرای A/B Test و ثبت تیکت فنی باگ داده</b>
-        چیدمان و پیشنهاد Quest بر اساس سطح کاربر با متریک «نرخ Start در ۲۴ ساعت اول» و «نرخ Complete اولین Quest» سنجیده شود، و مغایرت فنی <code>Day Streak</code> ≠ <code>Days Active</code> و کلیک‌پذیر بودن کل کارت <code>Ready to start</code> در تیکت بک‌اند/فرانت ثبت گردد.
-      </div>
     </div>
   </section>
 </main>
@@ -772,16 +758,15 @@ const FINDINGS = [
   {
     id: '2.1', page: 'mission', tabId: 'mission-list', prio: 'P1', prioLabel: 'اولویت متوسط',
     title: 'سردرگمی از تعداد زیاد Quest',
-    status: 'partial', statusLabel: 'ریدیزاین فاز ۱ ✓ + A/B Test',
+    status: 'redesigned', statusLabel: 'ریدیزاین‌شده در Figma ✓',
     obs: 'با دیدن Questهای فراوان حس گیج‌شدن ایجاد می‌شود و فیلتر یا دسته‌بندی وجود ندارد.',
     impact: 'کاربر نمی‌داند از کجا شروع کند و ممکن است هیچ Questی را شروع نکند.',
     suggest: 'افزودن فیلتر Category، دشواری یا مدت‌زمان، و مرتب‌سازی پیش‌فرض.',
-    hypothesis: 'ترتیب نمایش Questها بر اساس Level کاربر باعث Done شدن بیشتر و تشویق به ادامه استفاده از Club و معامله بیشتر در CRM می‌شود. با A/B Test و متریک نرخ Start و نرخ Complete سنجیده شود.',
+    hypothesis: 'ترتیب نمایش Questها بر اساس Level کاربر باعث Done شدن بیشتر و تشویق به ادامه استفاده از Club و معامله بیشتر در CRM می‌شود.',
     redesign: [
       'حذف ستون تقویم شلوغ سمت چپ و تبدیل تب اول به <strong><code>To Start</code></strong> (جدا از <code>Active</code>، <code>Complete</code> و <code>Archive</code>) تا مأموریت‌های آماده شروع از مأموریت‌های تمام‌شده جدا شوند.',
       'یکپارچه‌سازی گرید کارت‌ها با اطلاعات شفاف مدت‌زمان و انقضا برای اسکن سریع‌تر توسط کاربر.'
     ],
-    note: 'قدم بعدی (فاز ۲): افزودن فیلتر Category/دشواری و اجرای A/B Test مرتب‌سازی بر اساس Level.',
     figmaUrl: FIGMA_BASE + '?node-id=1864-225709'
   },
   {
