@@ -1,7 +1,8 @@
-const CACHE_NAME = 'topfast-reports-v3';
+const CACHE_NAME = 'topfast-reports-v4';
 const APP_SHELL = [
   './',
   './index.html',
+  './club-first-view.html',
   './crm-benchmark.html',
   './crm-issues.html',
   './submit.html',
