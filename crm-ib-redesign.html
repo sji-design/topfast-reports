@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>if(location.hostname.endsWith('github.io')){location.replace('https://sji-design.vercel.app'+location.pathname.replace(/^\/topfast-reports/,'')+location.search+location.hash);}</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پیشنهاد بازطراحی بخش IB در CRM — TopFast Reports</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="theme-color" content="#165EF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TopFast Reports">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<style>
+:root{
+  color-scheme:dark;
+  --canvas:#07080a;--surf:#0d0f14;--ink:#f4f4f6;--body:#c9cbd0;--mute:#93969e;
+  --hair:rgba(255,255,255,.08);--hair2:rgba(255,255,255,.16);
+  --brand:#165EF6;--blue:#57c1ff;--emerald:#34d399;--emerald-soft:rgba(52,211,153,.12);
+  --amber:#fbbf24;--amber-soft:rgba(251,191,36,.12);--red:#f87171;--red-soft:rgba(248,113,113,.12);
+  --purple:#a78bfa;--purple-soft:rgba(167,139,250,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--canvas);color:var(--body);font:400 15px/1.8 'Vazirmatn','Inter',system-ui,sans-serif;font-feature-settings:"calt","kern","liga","ss03";overflow-x:clip}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.bg-aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-aurora::before{
+  content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);width:min(1150px,160vw);height:620px;
+  background:
+    radial-gradient(ellipse 46% 52% at 28% 44%, rgba(167,139,250,.16), transparent 70%),
+    radial-gradient(ellipse 44% 50% at 72% 40%, rgba(22,94,246,.24), transparent 72%),
+    radial-gradient(ellipse 35% 40% at 50% 60%, rgba(87,193,255,.10), transparent 70%);
+  filter:blur(48px);
+}
+
+/* Topbar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(7,8,10,.84);border-bottom:1px solid var(--hair);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.back-btn{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--hair2);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;transition:background .15s,border-color .15s}
+.back-btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:500;color:var(--mute);text-decoration:none;transition:color .15s,background .15s}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.act-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.abtn{display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 12px;border-radius:999px;border:1px solid var(--hair2);background:rgba(255,255,255,.04);color:var(--ink);font:600 12px/1 'Vazirmatn',sans-serif;cursor:pointer;text-decoration:none;transition:all .15s}
+.abtn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.abtn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.abtn.pri:hover{background:#2b6ff8;border-color:#2b6ff8}
+
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:38px 24px 96px}
+
+/* Hero */
+.hero{margin-bottom:28px;scroll-margin-top:90px}
+.kicker-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kicker{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:var(--purple-soft);border:1px solid rgba(167,139,250,.38);color:#ddd6fe;font:600 11.5px/1.3 'Inter','Vazirmatn',sans-serif}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--purple);box-shadow:0 0 10px var(--purple)}
+.meta-chip{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid var(--hair);color:var(--mute);font-size:12px;font-weight:500}
+.meta-chip strong{color:var(--ink);font-weight:600}
+h1{margin:0 0 12px;font-size:36px;line-height:1.4;font-weight:800;text-wrap:balance;background:linear-gradient(180deg,#ffffff 0%,#cfd9e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{margin:0;font-size:15.5px;line-height:1.95;color:var(--body);max-width:840px}
+.lead strong{color:var(--ink)}
+
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 22px}
+.kcard{padding:18px 20px;border-radius:16px;text-decoration:none;color:inherit;background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.018) 100%);border:1px solid var(--hair);display:flex;flex-direction:column;gap:6px;transition:transform .16s,border-color .16s}
+.kcard:hover{transform:translateY(-2px);border-color:var(--hair2)}
+.kcard.red{border-top:2px solid var(--red)}
+.kcard.amb{border-top:2px solid var(--amber)}
+.kcard.blu{border-top:2px solid var(--blue)}
+.kcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kcard-num{font-size:26px;font-weight:800;color:var(--ink);line-height:1.3}
+.kcard-pct{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink)}
+.kcard-title{font-size:15px;font-weight:700;color:var(--ink)}
+.kcard-owner{font-size:12.5px;color:var(--mute)}
+
+.exec-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px}
+.box{padding:20px 22px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,.016) 100%);border:1px solid var(--hair)}
+.box.decisions{background:linear-gradient(160deg, rgba(251,191,36,.10) 0%, rgba(22,94,246,.08) 100%);border-color:rgba(251,191,36,.34);border-inline-start:3px solid var(--amber)}
+.box-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px;font-size:16px;font-weight:800;color:var(--ink)}
+.box ul,.box ol{margin:0;padding:0 18px 0 0;font-size:14px;line-height:1.85}
+.box ol{list-style:persian}
+.box li{margin-bottom:7px}
+.box li:last-child{margin-bottom:0}
+.box strong{color:var(--ink)}
+.more,.tl{color:#93c5fd;text-decoration:none;font-weight:600}
+.more{display:inline-block;margin-top:12px;font-size:13px}
+.more:hover,.tl:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Filter strip */
+.controls{position:sticky;top:60px;z-index:30;margin:0 0 28px;padding:11px 16px;border-radius:14px;background:rgba(13,15,20,.92);border:1px solid var(--hair2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pill-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fpill{display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 12px;border-radius:999px;border:1px solid var(--hair2);background:rgba(255,255,255,.03);color:var(--body);font:600 12px/1 'Vazirmatn',sans-serif;cursor:pointer;text-decoration:none;transition:all .15s}
+.fpill:hover{color:var(--ink);border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.07)}
+.fpill.on{background:#f4f4f6;color:#07080a;border-color:#f4f4f6}
+
+/* Sections and cards */
+.cat-sec{margin-bottom:44px;scroll-margin-top:126px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--hair2)}
+.sec-head h2{margin:0;font-size:22px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-sub{margin:0 0 18px;font-size:14px;color:var(--mute)}
+.card{margin-bottom:18px;padding:20px 22px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.038) 0%, rgba(255,255,255,.015) 100%);border:1px solid var(--hair);scroll-margin-top:130px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.card-h h3{margin:0;font-size:17px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px}
+.fnum{display:inline-flex;align-items:center;justify-content:center;flex:none;min-width:36px;height:26px;padding:0 8px;border-radius:7px;background:rgba(255,255,255,.07);border:1px solid var(--hair2);color:var(--ink);font-size:12.5px;font-weight:800;direction:ltr}
+.badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap;text-decoration:none}
+.badge.crit{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(248,113,113,.38)}
+.badge.high{background:var(--amber-soft);color:#fde68a;border:1px solid rgba(251,191,36,.38)}
+.badge.med{background:rgba(87,193,255,.12);color:#93c5fd;border:1px solid rgba(87,193,255,.35)}
+.badge.ok{background:var(--emerald-soft);color:#6ee7b7;border:1px solid rgba(52,211,153,.38)}
+.badge.mute{background:rgba(255,255,255,.05);color:#a4a7af;border:1px solid var(--hair);white-space:normal}
+a.badge:hover{color:var(--ink);border-color:var(--hair2)}
+.badge-in{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:var(--amber-soft);color:#fde68a;font-size:11px;font-weight:700}
+.txt{margin:0 0 14px;font-size:14.5px;line-height:1.9}
+.txt strong{color:var(--ink)}
+
+.table-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--hair);background:rgba(7,8,10,.45);margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:560px}
+th,td{padding:11px 14px;text-align:start;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:rgba(255,255,255,.04);color:var(--ink);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--ink)}
+tr[id]{scroll-margin-top:150px}
+tr:target td{background:rgba(251,191,36,.08)}
+.mini table{min-width:0}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:'Inter','Vazirmatn',sans-serif}
+code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid var(--hair);color:#dbe8ff;font-size:12.5px;direction:ltr;display:inline-block;line-height:1.5}
+
+.rec-bar{margin-top:12px;padding:11px 14px;border-radius:11px;background:rgba(22,94,246,.10);border:1px solid rgba(22,94,246,.32);border-inline-start:3px solid var(--brand);font-size:13.5px;color:#dbe8ff;line-height:1.8}
+.rec-bar strong{color:#fff}
+.note-bar{margin-top:10px;padding:11px 14px;border-radius:11px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.28);border-inline-start:3px solid var(--emerald);font-size:13.5px;color:#a7f3d0;line-height:1.8}
+.note-bar strong{color:#d1fae5}
+
+/* Before / after */
+.ba-wrap{margin:0 0 16px;border-radius:14px;overflow:hidden;background:#0a0c10;border:1px solid var(--hair2)}
+.ba-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:rgba(255,255,255,.035);border-bottom:1px solid var(--hair)}
+.ba-name{font-size:13px;font-weight:700;color:var(--ink)}
+.ba-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ba-btn{border:1px solid var(--hair2);background:rgba(255,255,255,.04);color:var(--body);height:29px;padding:0 10px;border-radius:8px;font:600 11.5px/1 'Vazirmatn',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all .15s;text-decoration:none}
+.ba-btn:hover{color:#fff;border-color:rgba(255,255,255,.32)}
+.ba-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.ba-stage{position:relative;width:100%;aspect-ratio:16/10;background:#f8fafc;overflow:hidden;user-select:none;-webkit-user-select:none;cursor:ew-resize;touch-action:pan-y}
+.ba-layer{position:absolute;inset:0}
+.ba-layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.ba-after{clip-path:inset(0 0 0 var(--pos,50%))}
+.ba-divider{position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;margin-left:-1px;background:var(--brand);pointer-events:none;z-index:5}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:999px;background:var(--brand);border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.ba-pill{position:absolute;bottom:14px;z-index:4;padding:6px 12px;border-radius:999px;font-size:12px;line-height:1.4;font-weight:700;pointer-events:none}
+.ba-pill.before{left:14px;background:rgba(28,14,16,.92);color:#fca5a5}
+.ba-pill.after{right:14px;background:rgba(8,30,22,.94);color:#6ee7b7}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:6;direction:ltr}
+.ba-stage:focus-within .ba-handle{outline:3px solid var(--blue);outline-offset:2px}
+.ba-split{display:none;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.ba-wrap.mode-split .ba-stage{display:none}
+.ba-wrap.mode-split .ba-split{display:grid}
+.split-pane{display:block;padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--hair2);background:#10131b;cursor:zoom-in;text-align:start}
+.split-pane.after-pane{border-color:rgba(52,211,153,.38)}
+.split-head{padding:8px 12px;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+.split-head.b{color:#fca5a5;background:rgba(248,113,113,.07)}
+.split-head.a{color:#6ee7b7;background:rgba(52,211,153,.08)}
+.split-pane img{display:block;width:100%;height:auto}
+
+/* Text beside a picture */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:22px;align-items:start}
+.duo + .rec-bar{margin-top:16px}
+.shot{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--hair2);background:#0a0c10}
+.shot button{display:block;width:100%;padding:0;border:0;background:#fff;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 13px;font-size:12px;color:var(--mute)}
+.shot figcaption a{display:inline-flex;align-items:center;gap:4px;color:#93c5fd;text-decoration:none;font-weight:600}
+.shot figcaption a:hover{text-decoration:underline;text-underline-offset:4px}
+
+.flow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-family:'Inter','Vazirmatn',sans-serif}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:9px;background:rgba(255,255,255,.045);border:1px solid var(--hair2);color:var(--body);font-size:13px;font-weight:600;line-height:1.4}
+.chip.hot{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip b{color:var(--mute);font-weight:700}
+.flow.small .chip{padding:4px 10px;font-size:12px}
+.calc{margin:0 0 14px;border-radius:12px;border:1px solid var(--hair);background:rgba(7,8,10,.45);font-size:14px}
+.calc div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--hair)}
+.calc div:last-child{border-bottom:0}
+.calc b{color:var(--ink);font-weight:700;font-variant-numeric:tabular-nums}
+.calc .min b{color:#fca5a5}
+.calc .sum{background:rgba(52,211,153,.08);font-weight:700;color:var(--ink)}
+.calc .sum b{color:#6ee7b7;font-size:18px}
+.states{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.states li{display:grid;gap:5px;justify-items:start;padding:11px 13px;border-radius:11px;background:rgba(255,255,255,.025);border:1px solid var(--hair);font-size:13.5px;line-height:1.75}
+
+/* Steps */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.step-card{padding:16px;border-radius:14px;background:rgba(255,255,255,.028);border:1px solid var(--hair);display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.step-card.now{border-color:rgba(52,211,153,.38);background:rgba(52,211,153,.05)}
+.step-num{font-size:11.5px;font-weight:800;color:#93c5fd;margin-bottom:4px}
+.step-card.now .step-num{color:#6ee7b7}
+.step-title{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.step-desc{font-size:13px;color:var(--body);line-height:1.8;margin:0}
+.step-owner{padding-top:8px;border-top:1px solid var(--hair);font-size:12px;color:var(--mute);font-weight:600}
+.scope-box{margin-top:24px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.02);border:1px dashed var(--hair2);font-size:13px;color:#a4a7af}
+.scope-box strong{color:var(--ink)}
+.scope-box ul{margin:8px 0 0;padding:0 18px 0 0;line-height:1.85}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;z-index:90;background:rgba(4,5,8,.94);display:none;flex-direction:column;align-items:center;gap:12px;padding:20px}
+.lb.open{display:flex}
+.lb-top{width:min(1400px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lb-title{font-size:14px;font-weight:700;color:var(--ink)}
+.lb-body{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.lb-img{max-width:min(1400px,100%);max-height:100%;border-radius:12px;object-fit:contain;background:#fff}
+
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);padding:10px 18px;border-radius:999px;background:#121621;border:1px solid rgba(52,211,153,.45);color:#e5f9f0;font-size:13px;font-weight:600;z-index:95;opacity:0;pointer-events:none;transition:all .2s}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.scroll-top{position:fixed;right:22px;bottom:22px;z-index:49;width:44px;height:44px;border-radius:999px;border:1px solid var(--hair2);background:rgba(15,18,26,.92);color:#e5e7ef;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(12px);box-shadow:0 8px 26px rgba(0,0,0,.5);transition:all .2s}
+.scroll-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.scroll-top:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+.footer{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:22px 24px 40px;border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mute)}
+.footer b{color:var(--ink)}
+.hidden-sec{display:none!important}
+
+@media(max-width:920px){
+  .kpi-grid,.exec-cols{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+  .duo{grid-template-columns:1fr}
+  .duo .shot{max-width:460px}
+}
+@media(max-width:640px){
+  .wrap{padding:24px 14px 72px}
+  .topbar-in{padding:10px 14px}
+  h1{font-size:25px}
+  .controls{position:static}
+  .steps-grid,.ba-split{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .card,.box{padding:16px}
+  .cat-sec,.card,tr[id]{scroll-margin-top:110px}
+  /* هر ردیف جدول در موبایل یک کارت جدا می‌شود */
+  .table-wrap:not(.mini){border:0;background:none;overflow:visible}
+  .table-wrap:not(.mini) table{min-width:0;display:block}
+  .table-wrap:not(.mini) thead{display:none}
+  .table-wrap:not(.mini) tbody{display:grid;gap:10px}
+  .table-wrap:not(.mini) tr{display:block;padding:12px 14px;border-radius:12px;border:1px solid var(--hair);background:rgba(7,8,10,.45)}
+  .table-wrap:not(.mini) td{display:block;padding:0;border:0}
+  .table-wrap:not(.mini) td + td{margin-top:9px}
+  .table-wrap:not(.mini) td::before{content:attr(data-l);display:block;font-size:11.5px;font-weight:600;color:var(--mute)}
+  .ba-pill{font-size:11px;padding:4px 9px;bottom:8px}
+  .ba-handle{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  :root{color-scheme:light;--ink:#111;--body:#222;--mute:#555;--hair:#ddd;--hair2:#ccc}
+  .topbar,.controls,.scroll-top,.toast,.lb,.bg-aurora,.ba-actions,#ai-fab{display:none!important}
+  .hidden-sec{display:block!important}
+  body{background:#fff;color:#222}
+  h1{background:none;color:#111}
+  .ba-wrap .ba-stage{display:none!important}
+  .ba-wrap .ba-split{display:grid!important}
+  .card,.box,.kcard,.step-card,.table-wrap,.ba-wrap,.shot,.calc,.box.decisions,.rec-bar,.note-bar,.split-pane,.states li,.scope-box{background:#fff!important;color:#222}
+  .rec-bar strong,.note-bar strong,.calc b,.calc .sum b,.calc .min b{color:#111}
+  .kicker,.badge,.badge-in,.chip,code{background:#f4f4f6!important;color:#222!important;border-color:#ccc!important}
+  .ba-wrap,.shot,.table-wrap,.rec-bar,.note-bar,.step-card,.kcard,.box{break-inside:avoid}
+  .sec-head,.card-h{break-after:avoid}
+  [id^="tfai"],[class^="tfai"]{display:none!important}
+  th{background:#f5f5f5;color:#111}
+}
+</style>
+</head>
+<body>
+<div class="bg-aurora" aria-hidden="true"></div>
+
+<nav class="topbar" aria-label="ناوبری گزارش">
+  <div class="topbar-in">
+    <a class="back-btn" href="./index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span>مرکز گزارش‌ها</span></a>
+    <div class="nav-links">
+      <a href="#summary">خلاصه</a>
+      <a href="#cat-income">۱. درآمد (۳)</a>
+      <a href="#cat-clients">۲. مشتریان (۲)</a>
+      <a href="#cat-growth">۳. رشد (۳)</a>
+      <a href="#decisions">تصمیم‌ها (۹)</a>
+      <a href="#execution">اجرا</a>
+    </div>
+    <div class="act-btns">
+      <button type="button" class="abtn" onclick="window.print()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg><span>PDF</span></button>
+      <a class="abtn" href="./reports/crm-ib-redesign.md" download="crm-ib-redesign.md"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg><span>دانلود MD</span></a>
+      <button type="button" class="abtn pri" id="share-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>اشتراک‌گذاری</span></button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero" id="summary">
+    <div class="kicker-row">
+      <span class="kicker"><i></i>CRM TopFast · IB · پیشنهاد بازطراحی</span>
+      <span class="meta-chip">نویسنده: <strong>علیرضا محمدزاده فرشچی</strong></span>
+      <span class="meta-chip">تاریخ: <strong>۱۰ دی ۱۴۰۵</strong> <span class="ltr">(31 Dec 2026)</span></span>
+      <span class="meta-chip">وضعیت: <strong>در انتظار تأیید محصول</strong></span>
+    </div>
+    <h1>پیشنهاد بازطراحی بخش IB در CRM</h1>
+    <p class="lead">شریک تجاری (IB) سه پرسش اصلی دارد: چقدر درآمد دارد، کدام مشتری را باید پیگیری کند و چطور درآمدش را بیشتر کند. امروز پاسخ این پرسش‌ها میان چند صفحه پخش است و <strong>معلوم نیست مبلغ تأییدشده واریز شده است یا نه.</strong> این گزارش هشت تغییر پیشنهادی را با دلیل، قاعده و تصمیم‌های لازم برای هر کدام توضیح می‌دهد.</p>
+
+    <div class="kpi-grid">
+      <a class="kcard red" href="#cat-income">
+        <div class="kcard-top"><span class="kcard-num">۳ تغییر</span><span class="kcard-pct">هر ۳ تغییر P0</span></div>
+        <div class="kcard-title">دسته ۱: درآمد و پرداخت</div>
+        <div class="kcard-owner">پرسش IB: چقدر درآمد دارم و چه زمانی پرداخت می‌شود؟</div>
+      </a>
+      <a class="kcard amb" href="#cat-clients">
+        <div class="kcard-top"><span class="kcard-num">۲ تغییر</span><span class="kcard-pct">هر ۲ تغییر P1</span></div>
+        <div class="kcard-title">دسته ۲: مشتریان</div>
+        <div class="kcard-owner">پرسش IB: کدام مشتری به پیگیری نیاز دارد؟</div>
+      </a>
+      <a class="kcard blu" href="#cat-growth">
+        <div class="kcard-top"><span class="kcard-num">۳ تغییر</span><span class="kcard-pct">۱ تغییر P1 و ۲ تغییر P2</span></div>
+        <div class="kcard-title">دسته ۳: رشد درآمد</div>
+        <div class="kcard-owner">پرسش IB: برای درآمد بیشتر چه کاری انجام دهم؟</div>
+      </a>
+    </div>
+
+    <div class="exec-cols">
+      <div class="box">
+        <h2 class="box-h"><span>۳ نکته‌ی کلیدی</span></h2>
+        <ul>
+          <li><strong>چهار صفحه یکی می‌شود:</strong> درآمد، جزئیات محاسبه، قسط‌ها و حساب‌ها در My Income جمع می‌شوند.</li>
+          <li><strong>هفت مرحله به یک کلیک می‌رسد:</strong> دلیل کم‌شدن مبلغ، ردیف‌به‌ردیف و در همان صفحه دیده می‌شود.</li>
+          <li><strong>آمار به اقدام تبدیل می‌شود:</strong> داشبورد و فهرست مشتریان نشان می‌دهند قدم بعدی چیست.</li>
+        </ul>
+      </div>
+      <div class="box decisions">
+        <h2 class="box-h"><span>تصمیم‌هایی که زودتر لازم است</span><span class="badge high">نیازمند تعیین تکلیف</span></h2>
+        <ol>
+          <li>آیا <strong>Approved</strong> یعنی مبلغ تأیید شده، اما هنوز واریز نشده است؟</li>
+          <li><strong>فرمول کسر اسکالپ</strong> چیست و آیا سقف ۳۰٪ برای همه ثابت است؟</li>
+          <li>چرا <strong>در مرحله‌ی تأیید</strong> مبلغ کم می‌شود و آیا ادمین می‌تواند دلیل آن را ثبت کند؟</li>
+        </ol>
+        <a class="more" href="#decisions">دیدن هر ۹ تصمیم</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls" aria-label="فیلتر تغییرها">
+    <div class="pill-group" id="cat-filters">
+      <button type="button" class="fpill on" data-cat="all" aria-pressed="true">همه (۸)</button>
+      <button type="button" class="fpill" data-cat="income" aria-pressed="false">۱. درآمد (۳)</button>
+      <button type="button" class="fpill" data-cat="clients" aria-pressed="false">۲. مشتریان (۲)</button>
+      <button type="button" class="fpill" data-cat="growth" aria-pressed="false">۳. رشد (۳)</button>
+    </div>
+    <a class="fpill" href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9711-56553" target="_blank" rel="noopener">همه‌ی طرح‌ها در Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </div>
+
+  <section class="cat-sec" id="cat-income" data-cat="income">
+    <div class="sec-head"><h2><span>دسته ۱: درآمد و پرداخت</span> <span class="badge crit">۳ تغییر</span></h2><span class="badge mute">چقدر درآمد دارم و چه زمانی پرداخت می‌شود؟</span></div>
+    <p class="sec-sub">چهار صفحه‌ی درآمد یکی می‌شود و هر مبلغ، وضعیت، تاریخ و دلیل روشن دارد.</p>
+    <article class="card" id="c1-1" data-prio="P0">
+      <div class="card-h">
+        <h3><span class="fnum">۱.۱</span>منوی کوتاه‌تر، با یک صفحه برای درآمد</h3>
+        <div class="badges"><span class="badge crit">P0 · بحرانی</span></div>
+      </div>
+      <p class="txt">چهار صفحه‌ی Rebate، Calculation Details، Installment و Accounts در یک صفحه به نام <strong>My Income</strong> ادغام می‌شوند. منوی IB پنج بخش خواهد داشت:</p><div class="flow" dir="ltr"><span class="chip">Dashboard</span><span class="chip">Clients</span><span class="chip hot">My Income</span><span class="chip">Network</span><span class="chip">Report Center</span></div><div class="rec-bar"><strong>دلیل:</strong> هر چهار صفحه درباره‌ی یک موضوع، یعنی درآمد، هستند. Network جدا می‌ماند، چون به زیرمجموعه‌ها مربوط است.</div>
+    </article>
+    <article class="card" id="c1-2" data-prio="P0">
+      <div class="card-h">
+        <h3><span class="fnum">۱.۲</span>صفحه‌ی My Income</h3>
+        <div class="badges"><span class="badge crit">P0 · بحرانی</span><a class="badge mute" href="#d1">وابسته به تصمیم ۱</a><a class="badge mute" href="#d9">وابسته به تصمیم ۹</a></div>
+      </div>
+      <p class="txt">همه‌ی درآمد IB، چه از مشتریان و چه از شبکه، در یک جدول دیده می‌شود.</p>
+      <div class="ba-wrap">
+        <div class="ba-bar">
+          <span class="ba-name">صفحه‌ی My Income</span>
+          <div class="ba-actions">
+            <button type="button" class="ba-btn on" data-mode="slider">اسلایدر</button>
+            <button type="button" class="ba-btn" data-mode="split">کنار هم</button>
+            <button type="button" class="ba-btn" data-zoom="./img/crm-ib-redesign/income-after.webp" data-title="صفحه‌ی My Income، طرح پیشنهادی"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> بزرگ‌نمایی</button>
+            <a class="ba-btn" href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9711-56554" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+        <div class="ba-stage" style="--pos:50%">
+          <div class="ba-layer"><img src="./img/crm-ib-redesign/income-before.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی My Income، طرح فعلی"></div>
+          <div class="ba-layer ba-after"><img src="./img/crm-ib-redesign/income-after.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی My Income، طرح پیشنهادی"></div>
+          <span class="ba-pill before">طرح فعلی</span><span class="ba-pill after">پیشنهاد</span>
+          <div class="ba-divider"><div class="ba-handle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="مقایسه‌ی طرح فعلی و پیشنهادی صفحه‌ی My Income">
+        </div>
+        <div class="ba-split">
+          <button type="button" class="split-pane" data-zoom="./img/crm-ib-redesign/income-before.webp" data-title="صفحه‌ی My Income، طرح فعلی"><span class="split-head b"><span>طرح فعلی</span><span>بزرگ‌نمایی</span></span><img src="./img/crm-ib-redesign/income-before.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی My Income، طرح فعلی"></button>
+          <button type="button" class="split-pane after-pane" data-zoom="./img/crm-ib-redesign/income-after.webp" data-title="صفحه‌ی My Income، طرح پیشنهادی"><span class="split-head a"><span>پیشنهاد</span><span>بزرگ‌نمایی</span></span><img src="./img/crm-ib-redesign/income-after.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی My Income، طرح پیشنهادی"></button>
+        </div>
+      </div><div class="table-wrap"><table><thead><tr><th>وضعیت فعلی</th><th>پیشنهاد</th><th>دلیل</th></tr></thead><tbody><tr><td data-l="وضعیت فعلی">بیشتر کارت‌ها آمار مشتریان است</td><td data-l="پیشنهاد"><strong>چهار کارت مالی:</strong> پرداخت بعدی، تأییدشده، در انتظار تأیید و پرداخت‌شده</td><td data-l="دلیل">موضوع این صفحه پول است</td></tr><tr><td data-l="وضعیت فعلی">وضعیت‌ها فقط Pending، Approved و Rejected هستند</td><td data-l="پیشنهاد">«تأییدشده»، «بخشی پرداخت‌شده» و «پرداخت‌شده» از هم جدا می‌شوند</td><td data-l="دلیل">تأیید مبلغ به معنای واریز آن نیست</td></tr><tr><td data-l="وضعیت فعلی">تاریخ پرداخت دیده نمی‌شود</td><td data-l="پیشنهاد">تاریخ و مبلغ پرداخت‌شده در هر ردیف</td><td data-l="دلیل">برای پرسیدن زمان پرداخت به پشتیبانی نیازی نیست</td></tr><tr><td data-l="وضعیت فعلی">یک مبلغ چند نام دارد</td><td data-l="پیشنهاد">یک نام ثابت: <code>You receive</code></td><td data-l="دلیل">از برداشت اشتباه جلوگیری می‌شود</td></tr></tbody></table></div><div class="note-bar"><strong>قاعده:</strong> وضعیت Paid فقط زمانی نمایش داده می‌شود که پول به کیف پول رسیده باشد.</div>
+    </article>
+    <article class="card" id="c1-3" data-prio="P0">
+      <div class="card-h">
+        <h3><span class="fnum">۱.۳</span>جزئیات ریبیت و قسط‌ها</h3>
+        <div class="badges"><span class="badge crit">P0 · بحرانی</span><a class="badge mute" href="#d2">وابسته به تصمیم ۲</a><a class="badge mute" href="#d3">وابسته به تصمیم ۳</a><a class="badge mute" href="#d4">وابسته به تصمیم ۴</a></div>
+      </div>
+      <div class="duo"><div class="duo-t"><p class="txt">با یک کلیک مشخص می‌شود مبلغ نهایی چگونه به دست آمده است. امروز IB برای رسیدن به این جزئیات باید تا هفت مرحله جلو برود:</p><div class="flow small" dir="ltr"><span class="chip"><b>1</b>Rebate</span><span class="chip"><b>2</b>IB Rebate Details</span><span class="chip"><b>3</b>Calculation Details</span><span class="chip"><b>4</b>Rebate Information</span><span class="chip"><b>5</b>Client Transactions</span><span class="chip"><b>6</b>Client Trades</span><span class="chip"><b>7</b>Trade Details</span></div><div class="calc"><div class=""><span>مبلغ اولیه</span><b class="ltr">$500</b></div><div class="min"><span>اسکالپ بیشتر از سقف</span><b class="ltr">−$30</b></div><div class="min"><span>کسر در مرحله‌ی تأیید</span><b class="ltr">−$170</b></div><div class="min"><span>سهم شبکه</span><b class="ltr">−$20</b></div><div class="sum"><span>دریافتی IB</span><b class="ltr">$280</b></div></div><p class="txt">قسط‌ها هم صفحه‌ی جداگانه ندارند و داخل همان ریبیت، با مبلغ پرداخت‌شده، باقی‌مانده و تاریخ هر قسط، نمایش داده می‌شوند.</p></div><figure class="shot"><button type="button" data-zoom="./img/crm-ib-redesign/rebate-details.webp" data-title="جزئیات ریبیت با دلیل هر کسر"><img src="./img/crm-ib-redesign/rebate-details.webp" width="1240" height="1520" loading="lazy" alt="جزئیات ریبیت با دلیل هر کسر"></button><figcaption><span>جزئیات ریبیت با دلیل هر کسر</span><a href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9713-56849" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></figcaption></figure></div><div class="rec-bar"><strong>دلیل:</strong> وقتی علت هر کسر روشن باشد، انتظار می‌رود اعتماد IB بیشتر و پرسش‌های او از پشتیبانی کمتر شود.</div><div class="note-bar"><strong>قاعده:</strong> جمع ردیف‌ها باید دقیقاً برابر مبلغ نهایی باشد و هر کسر دلیل داشته باشد. بخش قسط فقط زمانی دیده می‌شود که ادمین پرداخت را قسطی کرده باشد.</div>
+    </article>
+  </section>
+  <section class="cat-sec" id="cat-clients" data-cat="clients">
+    <div class="sec-head"><h2><span>دسته ۲: مشتریان</span> <span class="badge high">۲ تغییر</span></h2><span class="badge mute">کدام مشتری به پیگیری نیاز دارد؟</span></div>
+    <p class="sec-sub">فهرست مشتریان نشان می‌دهد چه کسی فعال است، چه کسی واریز نکرده و چه کسی معامله را رها کرده است.</p>
+    <article class="card" id="c2-1" data-prio="P1">
+      <div class="card-h">
+        <h3><span class="fnum">۲.۱</span>فهرست مشتریان به‌عنوان ابزار پیگیری</h3>
+        <div class="badges"><span class="badge high">P1 · مهم</span><a class="badge mute" href="#d7">وابسته به تصمیم ۷</a></div>
+      </div>
+      
+      <div class="ba-wrap">
+        <div class="ba-bar">
+          <span class="ba-name">صفحه‌ی Clients</span>
+          <div class="ba-actions">
+            <button type="button" class="ba-btn on" data-mode="slider">اسلایدر</button>
+            <button type="button" class="ba-btn" data-mode="split">کنار هم</button>
+            <button type="button" class="ba-btn" data-zoom="./img/crm-ib-redesign/clients-after.webp" data-title="صفحه‌ی Clients، طرح پیشنهادی"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> بزرگ‌نمایی</button>
+            <a class="ba-btn" href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9734-57709" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+        <div class="ba-stage" style="--pos:50%">
+          <div class="ba-layer"><img src="./img/crm-ib-redesign/clients-before.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی Clients، طرح فعلی"></div>
+          <div class="ba-layer ba-after"><img src="./img/crm-ib-redesign/clients-after.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی Clients، طرح پیشنهادی"></div>
+          <span class="ba-pill before">طرح فعلی</span><span class="ba-pill after">پیشنهاد</span>
+          <div class="ba-divider"><div class="ba-handle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="مقایسه‌ی طرح فعلی و پیشنهادی صفحه‌ی Clients">
+        </div>
+        <div class="ba-split">
+          <button type="button" class="split-pane" data-zoom="./img/crm-ib-redesign/clients-before.webp" data-title="صفحه‌ی Clients، طرح فعلی"><span class="split-head b"><span>طرح فعلی</span><span>بزرگ‌نمایی</span></span><img src="./img/crm-ib-redesign/clients-before.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی Clients، طرح فعلی"></button>
+          <button type="button" class="split-pane after-pane" data-zoom="./img/crm-ib-redesign/clients-after.webp" data-title="صفحه‌ی Clients، طرح پیشنهادی"><span class="split-head a"><span>پیشنهاد</span><span>بزرگ‌نمایی</span></span><img src="./img/crm-ib-redesign/clients-after.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی Clients، طرح پیشنهادی"></button>
+        </div>
+      </div><div class="table-wrap"><table><thead><tr><th>وضعیت فعلی</th><th>پیشنهاد</th><th>دلیل</th></tr></thead><tbody><tr><td data-l="وضعیت فعلی">ستون‌های Balance، Equity و تعداد حساب‌ها</td><td data-l="پیشنهاد">وضعیت، آخرین معامله و ریبیت حاصل از هر مشتری</td><td data-l="دلیل">مشخص می‌شود کدام مشتری مهم‌تر است یا به پیگیری نیاز دارد</td></tr><tr><td data-l="وضعیت فعلی">مشتریان غیرفعال جدا نشده‌اند</td><td data-l="پیشنهاد">فیلتر آماده برای هر گروه</td><td data-l="دلیل">یافتن آن‌ها با یک کلیک ممکن می‌شود</td></tr><tr><td data-l="وضعیت فعلی">جزئیات مشتری جدولی از ۱۱ ردیف هم‌وزن است</td><td data-l="پیشنهاد">ابتدا ریبیت و آخرین معامله، سپس مسیر مشتری و واریز و برداشت</td><td data-l="دلیل">اطلاعات مهم در میان بقیه گم نمی‌شود</td></tr></tbody></table></div><div class="duo"><div class="duo-t"><p class="txt"><strong>هر مشتری فقط در یک گروه قرار می‌گیرد:</strong></p><ul class="states"><li><span class="badge ok">Trading</span><span>در ۳۰ روز گذشته دست‌کم یک معامله داشته است</span></li><li><span class="badge high">Not deposited</span><span>ثبت‌نام کرده، اما هنوز واریز نداشته است</span></li><li><span class="badge med">Not traded yet</span><span>واریز کرده، اما هنوز معامله نکرده است (هنوز به طرح اضافه نشده)</span></li><li><span class="badge crit">Stopped</span><span>پیش‌تر معامله کرده، اما در ۳۰ روز گذشته معامله‌ای نداشته است</span></li></ul></div><figure class="shot"><button type="button" data-zoom="./img/crm-ib-redesign/client-details.webp" data-title="جزئیات یک مشتری"><img src="./img/crm-ib-redesign/client-details.webp" width="1240" height="1240" loading="lazy" alt="جزئیات یک مشتری"></button><figcaption><span>جزئیات یک مشتری</span><a href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9735-58614" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></figcaption></figure></div>
+    </article>
+    <article class="card" id="c2-2" data-prio="P1">
+      <div class="card-h">
+        <h3><span class="fnum">۲.۲</span>انتقال پول به مشتری</h3>
+        <div class="badges"><span class="badge high">P1 · مهم</span><a class="badge mute" href="#d8">وابسته به تصمیم ۸</a></div>
+      </div>
+      <div class="duo"><div class="duo-t"><p class="txt">موجودی فعلی، موجودی پس از انتقال و گیرنده پیش از ارسال دیده می‌شوند. مبلغ نیز روی دکمه نوشته می‌شود، مانند <code>Send $200.00</code>.</p><div class="rec-bar"><strong>دلیل:</strong> در نسخه‌ی فعلی سایت، IB موجودی خود را هنگام انتقال نمی‌بیند و ممکن است مبلغ را اشتباه وارد کند.</div><div class="note-bar"><strong>قاعده:</strong> انتقال فقط به مشتریان خود IB و حداکثر تا سقف موجودی ممکن است. دکمه پس از کلیک قفل می‌شود تا انتقال دو بار ثبت نشود.</div></div><figure class="shot"><button type="button" data-zoom="./img/crm-ib-redesign/send-money.webp" data-title="فرم انتقال پول به مشتری"><img src="./img/crm-ib-redesign/send-money.webp" width="1240" height="1100" loading="lazy" alt="فرم انتقال پول به مشتری"></button><figcaption><span>فرم انتقال پول به مشتری</span><a href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9735-59074" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></figcaption></figure></div>
+    </article>
+  </section>
+  <section class="cat-sec" id="cat-growth" data-cat="growth">
+    <div class="sec-head"><h2><span>دسته ۳: رشد درآمد</span> <span class="badge med">۳ تغییر</span></h2><span class="badge mute">برای درآمد بیشتر چه کاری انجام دهم؟</span></div>
+    <p class="sec-sub">داشبورد، لینک‌ها و شبکه از نمایش آمار به راهنمای اقدام تبدیل می‌شوند.</p>
+    <article class="card" id="c3-1" data-prio="P1">
+      <div class="card-h">
+        <h3><span class="fnum">۳.۱</span>داشبورد با درآمد و قدم بعدی</h3>
+        <div class="badges"><span class="badge high">P1 · مهم</span><a class="badge mute" href="#d5">وابسته به تصمیم ۵</a></div>
+      </div>
+      <p class="txt">داشبورد از یک صفحه‌ی آمار به صفحه‌ای تبدیل می‌شود که وضعیت درآمد و قدم بعدی را نشان می‌دهد.</p>
+      <div class="ba-wrap">
+        <div class="ba-bar">
+          <span class="ba-name">صفحه‌ی IB Dashboard</span>
+          <div class="ba-actions">
+            <button type="button" class="ba-btn on" data-mode="slider">اسلایدر</button>
+            <button type="button" class="ba-btn" data-mode="split">کنار هم</button>
+            <button type="button" class="ba-btn" data-zoom="./img/crm-ib-redesign/dashboard-after.webp" data-title="صفحه‌ی IB Dashboard، طرح پیشنهادی"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v6M8 11h6"/></svg> بزرگ‌نمایی</button>
+            <a class="ba-btn" href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9733-57456" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+          </div>
+        </div>
+        <div class="ba-stage" style="--pos:50%">
+          <div class="ba-layer"><img src="./img/crm-ib-redesign/dashboard-before.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی IB Dashboard، طرح فعلی"></div>
+          <div class="ba-layer ba-after"><img src="./img/crm-ib-redesign/dashboard-after.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی IB Dashboard، طرح پیشنهادی"></div>
+          <span class="ba-pill before">طرح فعلی</span><span class="ba-pill after">پیشنهاد</span>
+          <div class="ba-divider"><div class="ba-handle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></div></div>
+          <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="مقایسه‌ی طرح فعلی و پیشنهادی صفحه‌ی IB Dashboard">
+        </div>
+        <div class="ba-split">
+          <button type="button" class="split-pane" data-zoom="./img/crm-ib-redesign/dashboard-before.webp" data-title="صفحه‌ی IB Dashboard، طرح فعلی"><span class="split-head b"><span>طرح فعلی</span><span>بزرگ‌نمایی</span></span><img src="./img/crm-ib-redesign/dashboard-before.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی IB Dashboard، طرح فعلی"></button>
+          <button type="button" class="split-pane after-pane" data-zoom="./img/crm-ib-redesign/dashboard-after.webp" data-title="صفحه‌ی IB Dashboard، طرح پیشنهادی"><span class="split-head a"><span>پیشنهاد</span><span>بزرگ‌نمایی</span></span><img src="./img/crm-ib-redesign/dashboard-after.webp" width="1920" height="1200" loading="lazy" alt="صفحه‌ی IB Dashboard، طرح پیشنهادی"></button>
+        </div>
+      </div><div class="table-wrap"><table><thead><tr><th>وضعیت فعلی</th><th>پیشنهاد</th><th>دلیل</th></tr></thead><tbody><tr><td data-l="وضعیت فعلی">درآمد یکی از ۹ عدد بخش Overview است</td><td data-l="پیشنهاد">درآمد در ابتدای صفحه، با مبلغ و تاریخ پرداخت بعدی</td><td data-l="دلیل">مهم‌ترین پرسش IB زودتر پاسخ می‌گیرد</td></tr><tr><td data-l="وضعیت فعلی">فقط آمار نمایش داده می‌شود</td><td data-l="پیشنهاد">سه کارت «قدم بعدی»، مانند مشتریانی که هنوز واریز نکرده‌اند</td><td data-l="دلیل">آمار به اقدام تبدیل می‌شود</td></tr><tr><td data-l="وضعیت فعلی">کاربر باید فاصله تا سطح بعد را خودش حساب کند</td><td data-l="پیشنهاد">نمایش مستقیم فاصله، مانند «۴ امتیاز تا Gold»</td><td data-l="دلیل">هدف نزدیک و روشن انگیزه می‌سازد</td></tr><tr><td data-l="وضعیت فعلی">آمار مشتریان پراکنده است</td><td data-l="پیشنهاد">مسیر ثبت‌نام، واریز و معامله در یک نگاه</td><td data-l="دلیل">مشخص می‌شود مشتریان در کدام مرحله می‌مانند</td></tr></tbody></table></div><div class="note-bar"><strong>قاعده:</strong> عددهای درآمد در داشبورد و My Income یکسان‌اند. کارتی که عدد آن صفر است، نمایش داده نمی‌شود.</div>
+    </article>
+    <article class="card" id="c3-2" data-prio="P2">
+      <div class="card-h">
+        <h3><span class="fnum">۳.۲</span>لینک جدا برای هر کانال</h3>
+        <div class="badges"><span class="badge med">P2 · متوسط</span><a class="badge mute" href="#d6">وابسته به تصمیم ۶</a></div>
+      </div>
+      <div class="duo"><div class="duo-t"><p class="txt">امروز IB فقط یک لینک دارد و از نتیجه‌ی هر کانال بی‌خبر است. در طرح جدید برای هر کانال لینک جدا می‌سازد و تعداد ثبت‌نام، واریز و معامله‌ی آن را می‌بیند.</p><div class="table-wrap mini"><table><thead><tr><th>کانال (نمونه)</th><th>ثبت‌نام</th><th>واریز</th><th>معامله</th></tr></thead><tbody><tr><td data-l="کانال (نمونه)">Telegram</td><td data-l="ثبت‌نام">۳۱</td><td data-l="واریز">۲۲</td><td data-l="معامله">۱۴</td></tr><tr><td data-l="کانال (نمونه)">Instagram</td><td data-l="ثبت‌نام">۱۷</td><td data-l="واریز">۱۰</td><td data-l="معامله">۶</td></tr><tr><td data-l="کانال (نمونه)">Website</td><td data-l="ثبت‌نام">۸</td><td data-l="واریز">۶</td><td data-l="معامله">۴</td></tr></tbody></table></div><div class="rec-bar"><strong>دلیل:</strong> ثبت‌نام به‌تنهایی کیفیت یک کانال را نشان نمی‌دهد. IB می‌فهمد کدام کانال مشتری واقعی می‌آورد و تلاشش را همان‌جا متمرکز می‌کند.</div><div class="note-bar"><strong>قاعده:</strong> هر مشتری به همان لینکی تعلق دارد که با آن ثبت‌نام کرده است. لینک مشتری و لینک Sub-IB از هم جدا هستند.</div></div><figure class="shot"><button type="button" data-zoom="./img/crm-ib-redesign/invite-links.webp" data-title="فهرست لینک‌های دعوت و نتیجه‌ی هر لینک"><img src="./img/crm-ib-redesign/invite-links.webp" width="1240" height="1700" loading="lazy" alt="فهرست لینک‌های دعوت و نتیجه‌ی هر لینک"></button><figcaption><span>فهرست لینک‌های دعوت و نتیجه‌ی هر لینک</span><a href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9735-58124" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></figcaption></figure></div>
+    </article>
+    <article class="card" id="c3-3" data-prio="P2">
+      <div class="card-h">
+        <h3><span class="fnum">۳.۳</span>صفحه‌ی Network</h3>
+        <div class="badges"><span class="badge med">P2 · متوسط</span></div>
+      </div>
+      <p class="txt">این صفحه نشان می‌دهد کدام Sub-IB فعال است، چند مشتری دارد و چه سهمی به IB می‌رسد. Network در منوی فعلی هست، اما در بخش IB فایل Figma طراحی نداشت.</p><figure class="shot wide"><button type="button" data-zoom="./img/crm-ib-redesign/network.webp" data-title="طرح پیشنهادی صفحه‌ی Network"><img src="./img/crm-ib-redesign/network.webp" width="1920" height="1070" loading="lazy" alt="طرح پیشنهادی صفحه‌ی Network"></button><figcaption><span>طرح پیشنهادی صفحه‌ی Network</span><a href="https://www.figma.com/design/aCcvQ4I2v2YKyIGPQ6qzY5/CRM-V2?node-id=9734-58522" target="_blank" rel="noopener">Figma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a></figcaption></figure><div class="rec-bar"><strong>دلیل:</strong> شبکه منبع درآمد جداگانه‌ای است. IB باید بداند کدام زیرمجموعه به پیگیری نیاز دارد.</div><div class="note-bar"><strong>قاعده:</strong> هر Sub-IB زمانی فعال است که دست‌کم یکی از مشتریانش در ۳۰ روز گذشته معامله کرده باشد. اطلاعات هویتی مشتریان او به IB بالادستی نمایش داده نمی‌شود.</div>
+    </article>
+  </section>
+
+  <section class="cat-sec" id="benchmark">
+    <div class="sec-head"><h2><span>الگوی نمونه‌های جهانی</span></h2><span class="badge mute">بر پایه‌ی مستندات راهنمای هر شرکت</span></div>
+    <p class="sec-sub">چهار تغییر مهم این پیشنهاد در محصول‌های مشابه هم دیده می‌شود.</p>
+    <div class="table-wrap"><table><thead><tr><th>موضوع</th><th>نمونه‌ی قوی</th><th>طرح فعلی ما</th><th>تغییر</th></tr></thead><tbody><tr><td data-l="موضوع"><strong>وضعیت پرداخت</strong></td><td data-l="نمونه‌ی قوی">پلتفرم PartnerStack تأییدشده، در انتظار پرداخت و قابل برداشت را از هم جدا می‌کند و تاریخ تقریبی دارد</td><td data-l="طرح فعلی ما">فقط Pending، Approved و Rejected</td><td data-l="تغییر"><a class="tl"href="#c1-2">۱.۲</a></td></tr><tr><td data-l="موضوع"><strong>شفافیت محاسبه</strong></td><td data-l="نمونه‌ی قوی">بروکر Exness جزئیات محاسبه‌ی هر کمیسیون را نشان می‌دهد</td><td data-l="طرح فعلی ما">جزئیات در مسیری هفت‌مرحله‌ای است</td><td data-l="تغییر"><a class="tl"href="#c1-3">۱.۳</a></td></tr><tr><td data-l="موضوع"><strong>سطح و طرح</strong></td><td data-l="نمونه‌ی قوی">بروکر Exness سطح فعلی و بعدی، پیشرفت و زمان مانده تا بررسی را نشان می‌دهد</td><td data-l="طرح فعلی ما">فاصله تا سطح بعد مستقیم نمایش داده نمی‌شود</td><td data-l="تغییر"><a class="tl"href="#c3-1">۳.۱</a></td></tr><tr><td data-l="موضوع"><strong>لینک دعوت</strong></td><td data-l="نمونه‌ی قوی">سامانه‌ی B2CORE چند لینک برای هر IB دارد</td><td data-l="طرح فعلی ما">یک لینک برای همه‌ی کانال‌ها</td><td data-l="تغییر"><a class="tl"href="#c3-2">۳.۲</a></td></tr></tbody></table></div>
+  </section>
+
+  <section class="cat-sec" id="decisions">
+    <div class="sec-head"><h2><span>تصمیم‌های لازم</span> <span class="badge high">۹ پرسش</span></h2><span class="badge mute">مسئول پیشنهادی: تیم محصول</span></div>
+    <p class="sec-sub">سه مورد نخست بر عددها و متن صفحه‌ها اثر مستقیم دارند و بهتر است زودتر مشخص شوند.</p>
+    <div class="table-wrap"><table><thead><tr><th>#</th><th>پرسش</th><th>مربوط به</th></tr></thead><tbody><tr id="d1"><td data-l="شماره"><strong>۱</strong></td><td data-l="پرسش">آیا Approved یعنی مبلغ تأیید شده، اما هنوز واریز نشده است؟ <span class=badge-in>اولویت اول</span></td><td data-l="مربوط به"><a class="tl" href="#c1-2">My Income</a></td></tr><tr id="d2"><td data-l="شماره"><strong>۲</strong></td><td data-l="پرسش">فرمول دقیق کسر اسکالپ چیست و آیا سقف ۳۰٪ برای همه ثابت است؟ <span class=badge-in>اولویت اول</span></td><td data-l="مربوط به"><a class="tl" href="#c1-3">جزئیات ریبیت</a></td></tr><tr id="d3"><td data-l="شماره"><strong>۳</strong></td><td data-l="پرسش">چرا در مرحله‌ی تأیید مبلغ کم می‌شود و آیا ادمین می‌تواند دلیل آن را ثبت کند؟ <span class=badge-in>اولویت اول</span></td><td data-l="مربوط به"><a class="tl" href="#c1-3">جزئیات ریبیت</a></td></tr><tr id="d4"><td data-l="شماره"><strong>۴</strong></td><td data-l="پرسش">سهم شبکه از ریبیت به چه کسی می‌رسد؟ برداشت ما IB بالادستی است.</td><td data-l="مربوط به"><a class="tl" href="#c1-3">جزئیات ریبیت</a></td></tr><tr id="d5"><td data-l="شماره"><strong>۵</strong></td><td data-l="پرسش">امتیاز لازم برای هر سطح در هر طرح چقدر است؟</td><td data-l="مربوط به"><a class="tl" href="#c3-1">داشبورد</a></td></tr><tr id="d6"><td data-l="شماره"><strong>۶</strong></td><td data-l="پرسش">آیا سیستم می‌تواند برای هر IB چند لینک بسازد؟ سقف تعداد چقدر است؟</td><td data-l="مربوط به"><a class="tl" href="#c3-2">لینک‌های دعوت</a></td></tr><tr id="d7"><td data-l="شماره"><strong>۷</strong></td><td data-l="پرسش">آیا نمایش نام کوتاه مشتری، مانند <span class="ltr">Sara M.</span>، از نظر حریم خصوصی مجاز است؟</td><td data-l="مربوط به"><a class="tl" href="#c2-1">مشتریان</a></td></tr><tr id="d8"><td data-l="شماره"><strong>۸</strong></td><td data-l="پرسش">حداقل، سقف و کارمزد انتقال چقدر است؟</td><td data-l="مربوط به"><a class="tl" href="#c2-2">انتقال پول</a></td></tr><tr id="d9"><td data-l="شماره"><strong>۹</strong></td><td data-l="پرسش">بدهی و بستانکاری (Accounting) کجا نمایش داده شود؟</td><td data-l="مربوط به"><a class="tl" href="#c1-2">My Income</a></td></tr></tbody></table></div>
+  </section>
+
+  <section class="cat-sec" id="execution">
+    <div class="sec-head"><h2><span>نقشه راه و ترتیب اجرا</span></h2><span class="badge mute">اولویت‌ها پیشنهاد تیم دیزاین است</span></div>
+    <div class="table-wrap"><table><thead><tr><th>اولویت</th><th>مورد</th><th>اقدام پیشنهادی</th><th>تأثیر مورد انتظار</th><th>تصمیم لازم</th></tr></thead><tbody><tr><td data-l="اولویت"><span class="badge crit">P0</span></td><td data-l="مورد"><strong>۱.۱ تا ۱.۳ · درآمد</strong></td><td data-l="اقدام پیشنهادی">ادغام چهار صفحه در My Income، با وضعیت و تاریخ پرداخت و دلیل هر کسر</td><td data-l="تأثیر مورد انتظار">پرسش کمتر از پشتیبانی درباره‌ی زمان و مبلغ پرداخت</td><td data-l="تصمیم لازم">۱، ۲، ۳، ۴ و ۹</td></tr><tr><td data-l="اولویت"><span class="badge high">P1</span></td><td data-l="مورد"><strong>۲.۱ · مشتریان</strong></td><td data-l="اقدام پیشنهادی">افزودن وضعیت، آخرین معامله، ریبیت هر مشتری و فیلتر گروه‌ها</td><td data-l="تأثیر مورد انتظار">پیگیری سریع‌تر مشتریان بدون واریز یا بدون معامله</td><td data-l="تصمیم لازم">۷</td></tr><tr><td data-l="اولویت"><span class="badge high">P1</span></td><td data-l="مورد"><strong>۲.۲ · انتقال پول</strong></td><td data-l="اقدام پیشنهادی">نمایش موجودی قبل و بعد، گیرنده و مبلغ روی دکمه</td><td data-l="تأثیر مورد انتظار">خطای کمتر در انتقال</td><td data-l="تصمیم لازم">۸</td></tr><tr><td data-l="اولویت"><span class="badge high">P1</span></td><td data-l="مورد"><strong>۳.۱ · داشبورد</strong></td><td data-l="اقدام پیشنهادی">درآمد در ابتدای صفحه، کارت‌های قدم بعدی و فاصله تا سطح بعد</td><td data-l="تأثیر مورد انتظار">اقدام بیشتر IB از داخل داشبورد</td><td data-l="تصمیم لازم">۵</td></tr><tr><td data-l="اولویت"><span class="badge med">P2</span></td><td data-l="مورد"><strong>۳.۲ · لینک‌های دعوت</strong></td><td data-l="اقدام پیشنهادی">لینک جدا برای هر کانال، همراه نتیجه‌ی آن</td><td data-l="تأثیر مورد انتظار">تمرکز IB روی کانال‌هایی که مشتری واقعی می‌آورند</td><td data-l="تصمیم لازم">۶</td></tr><tr><td data-l="اولویت"><span class="badge med">P2</span></td><td data-l="مورد"><strong>۳.۳ · شبکه</strong></td><td data-l="اقدام پیشنهادی">ساخت صفحه‌ی Network با وضعیت و سهم هر Sub-IB</td><td data-l="تأثیر مورد انتظار">فعال‌تر شدن زیرمجموعه‌ها</td><td data-l="تصمیم لازم">ندارد</td></tr></tbody></table></div>
+    <div class="steps-grid">
+      <div class="step-card now"><div><div class="step-num">گام ۱ · اکنون</div><h3 class="step-title">تأیید مسیر</h3><p class="step-desc">تأیید مسیر کلی و پاسخ به ۹ تصمیم بالا.</p></div><div class="step-owner">مسئول: محصول</div></div>
+      <div class="step-card"><div><div class="step-num">گام ۲</div><h3 class="step-title">اصلاح طرح‌ها</h3><p class="step-desc">اصلاح بر اساس پاسخ‌ها و افزودن وضعیت <code>Not traded yet</code>.</p></div><div class="step-owner">مسئول: دیزاین</div></div>
+      <div class="step-card"><div><div class="step-num">گام ۳</div><h3 class="step-title">طراحی Report Center</h3><p class="step-desc">آماری که از داشبورد برداشته شده به این صفحه می‌رود.</p></div><div class="step-owner">مسئول: دیزاین</div></div>
+      <div class="step-card"><div><div class="step-num">گام ۴</div><h3 class="step-title">موبایل، Dark و پروتوتایپ</h3><p class="step-desc">طراحی نسخه‌ی موبایل و حالت تیره، سپس ساخت پروتوتایپ.</p></div><div class="step-owner">مسئول: دیزاین</div></div>
+    </div>
+    <div class="rec-bar" style="margin-top:16px"><strong>شاخص‌های پیشنهادی برای سنجش، پیش از هدف‌گذاری:</strong> تعداد تیکت‌های مربوط به زمان و مبلغ پرداخت، سهم مشتریان ثبت‌نامی که واریز می‌کنند و سهم مشتریان متوقف‌شده که دوباره معامله می‌کنند.</div>
+    <div class="scope-box">
+      <strong>حدود این گزارش:</strong>
+      <ul>
+        <li>طرح‌ها در حد پیشنهاد، فقط برای دسکتاپ و تم Light هستند. عددها و نام‌های داخل آن‌ها نمونه است.</li>
+        <li>تصویرهای «طرح فعلی» از فایل Figma گرفته شده‌اند و ممکن است با نسخه‌ی روی سایت کمی فرق کنند.</li>
+        <li>تأثیرها هدف پیشنهادی‌اند، نه نتیجه‌ی اندازه‌گیری‌شده. داده‌ای از رفتار واقعی کاربران در این بررسی نبود.</li>
+        <li>مقایسه با نمونه‌های جهانی از روی مستندات راهنما انجام شد، نه ورود به پنل آن‌ها. متن Exness از نسخه‌ی ذخیره‌شده خوانده شده و ممکن است قدیمی باشد.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>CRM TopFast · IB Redesign Proposal (31 Dec 2026)</span>
+  <span>نویسنده: <b>علیرضا محمدزاده فرشچی</b></span>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lb-title">
+  <div class="lb-top"><span class="lb-title" id="lb-title"></span><button type="button" class="ba-btn" id="lb-close">بستن</button></div>
+  <div class="lb-body"><img class="lb-img" id="lb-img" alt=""></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<button type="button" class="scroll-top" id="scroll-top" aria-label="بازگشت به بالای صفحه"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>
+
+<script>
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+// فیلتر دسته‌ها
+const catBtns = $$('#cat-filters .fpill'), catSecs = $$('.cat-sec[data-cat]');
+function setCat(val) {
+  catBtns.forEach(b => { const on = b.dataset.cat === val; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  catSecs.forEach(s => s.classList.toggle('hidden-sec', val !== 'all' && s.dataset.cat !== val));
+}
+catBtns.forEach(b => b.addEventListener('click', () => setCat(b.dataset.cat)));
+// لینک به یک تغییر، اگر پشت فیلتر پنهان باشد، همه را نشان می‌دهد
+document.addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#c"]');
+  if (!a) return;
+  const t = document.getElementById(a.getAttribute('href').slice(1));
+  if (t && t.closest('.hidden-sec')) setCat('all');
+});
+
+// مقایسه‌ی طرح فعلی و پیشنهادی
+$$('.ba-stage').forEach(stage => {
+  const r = stage.querySelector('.ba-range');
+  r.addEventListener('input', () => stage.style.setProperty('--pos', r.value + '%'));
+});
+$$('.ba-wrap').forEach(w => {
+  const btns = $$('[data-mode]', w);
+  btns.forEach(b => b.addEventListener('click', () => {
+    w.classList.toggle('mode-split', b.dataset.mode === 'split');
+    btns.forEach(x => x.classList.toggle('on', x === b));
+  }));
+});
+
+// بزرگ‌نمایی
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbTitle = document.getElementById('lb-title'), lbClose = document.getElementById('lb-close');
+let lbFrom = null;
+$$('[data-zoom]').forEach(b => b.addEventListener('click', () => {
+  lbFrom = b; lbImg.src = b.dataset.zoom; lbImg.alt = lbTitle.textContent = b.dataset.title;
+  lb.classList.add('open'); lbClose.focus();
+}));
+function closeLb() { if (!lb.classList.contains('open')) return; lb.classList.remove('open'); if (lbFrom) lbFrom.focus({ preventScroll: true }); }
+lbClose.onclick = closeLb;
+lb.addEventListener('click', e => { if (e.target !== lbImg) closeLb(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeLb();
+  if (e.key === 'Tab' && lb.classList.contains('open')) { e.preventDefault(); lbClose.focus(); }
+});
+
+// اشتراک‌گذاری و بازگشت به بالا
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+document.getElementById('share-btn').onclick = async () => {
+  const url = location.href;
+  if (navigator.share) { try { await navigator.share({ title: document.title, url }); return; } catch {} }
+  try { await navigator.clipboard.writeText(url); showToast('لینک گزارش کپی شد'); } catch { showToast(url); }
+};
+const stBtn = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => stBtn.classList.toggle('show', scrollY > 360), { passive: true });
+stBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+</script>
+<script src="ai-config.js"></script>
+<script>
+// دستیار AI متن همین گزارش را از فایل MD می‌خواند (مثل report-viewer.html)
+(async () => {
+  let markdown = '';
+  try { const r = await fetch('./reports/crm-ib-redesign.md'); if (r.ok) markdown = await r.text(); } catch {}
+  window.__MD_REPORT_DATA__ = { title: 'پیشنهاد بازطراحی بخش IB در CRM', summary: document.querySelector('.lead').textContent.trim(), author: 'علیرضا محمدزاده فرشچی', category: 'UI/UX Audit', markdown: markdown || document.querySelector('main').innerText };
+  const s = document.createElement('script'); s.src = 'ai-assistant.js'; document.body.appendChild(s);
+})();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body>
+</html>
