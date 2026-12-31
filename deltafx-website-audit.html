@@ -170,11 +170,9 @@ h1{
 .all-btn:hover{color:var(--ink);border-color:rgba(255,255,255,.32)}
 .all-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
 
-/* Tab Panels */
-.panel{display:none;animation:fadeIn .18s ease}
-.panel.active{display:block}
-body.show-all .panel{display:block;margin-bottom:40px}
-@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+/* All sections always visible (scroll-spy jump bar, zero hidden data) */
+.panel{display:block;margin-bottom:36px;scroll-margin-top:124px}
+.panel:last-of-type{margin-bottom:0}
 
 /* Section Headers inside panels */
 .phead{
@@ -390,7 +388,7 @@ details.scope ul{margin:10px 0 0;padding:0 18px 0 0;line-height:1.75}
   <header class="hero">
     <div class="kicker-row">
       <span class="kicker"><i></i>DeltaFX · Website Audit</span>
-      <span class="src-pill">مرجع: <strong>گزارش بنچمارک آقای کیانوش آصفی</strong> (۳۰ دسامبر ۲۰۲۶) · صحت‌سنجی توسط <strong>Product.Design</strong></span>
+      <span class="src-pill">نویسنده: <strong>علیرضا محمدزاده فرشچی</strong> · مرجع: <strong>گزارش بنچمارک آقای کیانوش آصفی</strong> (۳۰ دسامبر ۲۰۲۶)</span>
     </div>
     <h1>گزارش بررسی وب‌سایت DeltaFX</h1>
     <p class="verdict">
@@ -423,15 +421,15 @@ details.scope ul{margin:10px 0 0;padding:0 18px 0 0;line-height:1.75}
     </section>
   </header>
 
-  <!-- Role-Based Tab Navigation (No Endless Scrolling!) -->
-  <div class="tabs-bar" role="tablist" aria-label="بخش‌های گزارش">
+  <!-- Sticky Quick-Jump Bar (All sections visible — click to jump smoothly) -->
+  <div class="tabs-bar" role="navigation" aria-label="پرش سریع به بخش‌های گزارش">
     <div class="tab-list">
-      <button type="button" class="tbtn on" role="tab" data-tab="overview">نمای کلی و مسیر اجرا <span class="cnt">۴ گام</span></button>
-      <button type="button" class="tbtn" role="tab" data-tab="content">۱. محتوا و اطلاعات <span class="cnt">۱۱</span></button>
-      <button type="button" class="tbtn" role="tab" data-tab="links">۲. مسیر و لینک‌ها <span class="cnt">۶</span></button>
-      <button type="button" class="tbtn" role="tab" data-tab="ux">۳. طراحی و UX <span class="cnt">۹</span></button>
+      <button type="button" class="tbtn on" data-jump="panel-overview">نمای کلی و مسیر اجرا <span class="cnt">۴ گام</span></button>
+      <button type="button" class="tbtn" data-jump="panel-content">۱. محتوا و اطلاعات <span class="cnt">۱۱</span></button>
+      <button type="button" class="tbtn" data-jump="panel-links">۲. مسیر و لینک‌ها <span class="cnt">۶</span></button>
+      <button type="button" class="tbtn" data-jump="panel-ux">۳. طراحی و UX <span class="cnt">۹</span></button>
     </div>
-    <button type="button" class="all-btn" id="all-toggle">نمایش همه یکجا</button>
+    <span style="font-size:11.5px;color:var(--mute);padding:0 6px">تمام بخش‌ها نمایش داده شده‌اند · برای پرش سریع کلیک کنید</span>
   </div>
 
   <!-- TAB 0: OVERVIEW & EXECUTION ROADMAP -->
@@ -517,8 +515,8 @@ details.scope ul{margin:10px 0 0;padding:0 18px 0 0;line-height:1.75}
       <strong>شاخص‌های پایه پیشنهادی پیش از هدف‌گذاری (ص ۱۳ PDF):</strong> تکمیل ثبت‌نام، تکمیل احراز هویت (KYC) و زمان تا اولین واریز.
     </div>
 
-    <details class="scope">
-      <summary><span>حدود این بررسی و مبنای سند (کلیک برای مشاهده)</span><span>▾</span></summary>
+    <details class="scope" open>
+      <summary><span>حدود این بررسی و مبنای سند</span></summary>
       <ul>
         <li>این سند پاسخ و صحت‌سنجی تیم <strong>Product.Design</strong> به گزارش بنچمارک ارسالی توسط <strong>آقای کیانوش آصفی</strong> (۳۰ دسامبر ۲۰۲۶ — مقایسه با XM، Exness، HFM و Deriv) است.</li>
         <li>نسخه انگلیسی سایت در <strong>۳۱ دسامبر ۲۰۲۶</strong> بررسی شد؛ نسخه موبایل، نسخه فارسی و مراحل بعد از ثبت‌نام بررسی نشده‌اند.</li>
@@ -705,8 +703,8 @@ details.scope ul{margin:10px 0 0;padding:0 18px 0 0;line-height:1.75}
 </main>
 
 <footer class="footer">
-  <span>DeltaFX · Product.Design Website Audit (بر اساس گزارش آقای کیانوش آصفی · ۳۰ دسامبر ۲۰۲۶)</span>
-  <span>تیم بررسی‌کننده: <b>Product.Design</b></span>
+  <span>DeltaFX · Website Audit (بر اساس گزارش آقای کیانوش آصفی · ۳۰ دسامبر ۲۰۲۶)</span>
+  <span>نویسنده: <b>علیرضا محمدزاده فرشچی</b></span>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر">
@@ -723,35 +721,29 @@ details.scope ul{margin:10px 0 0;padding:0 18px 0 0;line-height:1.75}
 </button>
 
 <script>
-const tabBtns = document.querySelectorAll('.tbtn');
+const jumpBtns = document.querySelectorAll('.tbtn[data-jump]');
 const panels = document.querySelectorAll('.panel');
-const allBtn = document.getElementById('all-toggle');
-let showAll = false;
 
 function openTab(tabName, scrollTargetId) {
-  showAll = false;
-  document.body.classList.remove('show-all');
-  allBtn.classList.remove('on');
-  tabBtns.forEach(b => b.classList.toggle('on', b.dataset.tab === tabName));
-  panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tabName));
-  if (scrollTargetId) {
-    setTimeout(() => {
-      const el = document.getElementById(scrollTargetId);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 30);
-  } else {
-    document.querySelector('.tabs-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+  const targetId = scrollTargetId || ('panel-' + tabName);
+  const el = document.getElementById(targetId);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-tabBtns.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+jumpBtns.forEach(b => b.addEventListener('click', () => {
+  const el = document.getElementById(b.dataset.jump);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}));
 
-allBtn.addEventListener('click', () => {
-  showAll = !showAll;
-  document.body.classList.toggle('show-all', showAll);
-  allBtn.classList.toggle('on', showAll);
-  allBtn.textContent = showAll ? 'حالت تب‌بندی' : 'نمایش همه یکجا';
-});
+// Active scroll-spy highlight for quick-jump bar
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(en => {
+    if (en.isIntersecting) {
+      jumpBtns.forEach(b => b.classList.toggle('on', b.dataset.jump === en.target.id));
+    }
+  });
+}, { rootMargin: '-25% 0px -65% 0px' });
+panels.forEach(p => spy.observe(p));
 
 const quickBtn = document.getElementById('quick-toggle');
 let quickOnly = false;
