@@ -268,6 +268,38 @@ code{
 .scope-box strong{color:var(--ink)}
 .scope-box ul{margin:8px 0 0;padding:0 18px 0 0;line-height:1.8}
 
+/* Evidence Figures + Lightbox */
+.fig{
+  margin:14px 0 4px;border-radius:12px;overflow:hidden;
+  border:1px solid var(--hair2);background:#0c0f16;cursor:zoom-in;
+  transition:border-color .15s,transform .15s;
+}
+.fig:hover{border-color:rgba(87,193,255,.55)}
+.fig img{display:block;width:100%;max-height:420px;object-fit:contain;background:#0b0e14}
+.fig figcaption{
+  padding:9px 13px;font-size:12px;color:var(--mute);background:rgba(255,255,255,.03);
+  border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.fig-grid .fig{margin:0}
+.fig-grid .fig img{height:250px;object-fit:contain}
+.source-banner{
+  margin-top:18px;padding:14px 18px;border-radius:14px;
+  background:linear-gradient(135deg, rgba(22,94,246,.12) 0%, rgba(167,139,250,.08) 100%);
+  border:1px solid rgba(87,193,255,.28);border-inline-start:3px solid var(--brand);
+  font-size:13.5px;line-height:1.8;color:#dbe8ff;
+}
+.source-banner strong{color:#fff}
+.lb{
+  position:fixed;inset:0;z-index:90;background:rgba(4,5,8,.92);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;
+}
+.lb.open{display:flex}
+.lb-top{width:min(1200px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.lb-title{font-size:13.5px;font-weight:700;color:var(--ink)}
+.lb-img{max-width:min(1200px,96vw);max-height:82vh;border-radius:12px;border:1px solid var(--hair2);box-shadow:0 24px 70px rgba(0,0,0,.8);object-fit:contain;background:#0b0e14}
+
 .toast{
   position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
   padding:10px 18px;border-radius:999px;background:#121621;border:1px solid rgba(52,211,153,.45);
@@ -294,7 +326,7 @@ code{
 .hidden-sec{display:none!important}
 
 @media(max-width:920px){
-  .kpi-grid,.exec-cols,.cause-grid{grid-template-columns:1fr}
+  .kpi-grid,.exec-cols,.cause-grid,.fig-grid{grid-template-columns:1fr}
   .steps-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
@@ -349,15 +381,18 @@ code{
 <main class="wrap">
   <header class="hero" id="summary">
     <div class="kicker-row">
-      <span class="kicker"><i></i>DeltaFX · Website Audit · پاسخ به گزارش مقایسه‌ای</span>
-      <span class="meta-chip">تیم: <strong>Product.Design</strong></span>
+      <span class="kicker"><i></i>DeltaFX · Website Audit · صحت‌سنجی و پاسخ Product.Design</span>
+      <span class="meta-chip">مرجع تحلیل: <strong>گزارش آقای کیانوش آصفی (۳۰ دسامبر ۲۰۲۶)</strong></span>
+      <span class="meta-chip">تیم بررسی‌کننده: <strong>Product.Design</strong></span>
       <span class="meta-chip">تاریخ: <strong>۱۰ دی ۱۴۰۵</strong> (31 Dec 2026)</span>
-      <span class="meta-chip">مجموع موارد بررسی‌شده: <strong>۲۶ ایراد</strong></span>
     </div>
     <h1>گزارش بررسی وب‌سایت DeltaFX</h1>
     <p class="lead">
-      امکانات اصلی سایت موجود است، ولی بعضی اطلاعات با هم نمی‌خوانند و بعضی دکمه‌ها کاربر را به جای اشتباه می‌برند. <strong>فوری‌ترین کار اصلاح اطلاعات متناقض است و بعد از آن، اصلاح لینک‌ها.</strong> این سند پاسخ تیم دیزاین به گزارش مقایسه‌ای ۳۰ دسامبر ۲۰۲۶ است که در آن ۲۶ ایراد مجزا روی نسخه انگلیسی سایت فعلی راستی‌آزمایی و دسته‌بندی شده‌اند.
+      امکانات اصلی سایت موجود است، ولی بعضی اطلاعات با هم نمی‌خوانند و بعضی دکمه‌ها کاربر را به جای اشتباه می‌برند. <strong>فوری‌ترین کار اصلاح اطلاعات متناقض است و بعد از آن، اصلاح لینک‌ها.</strong>
     </p>
+    <div class="source-banner">
+      <strong>مبنای این گزارش:</strong> این سند بر اساس فایل گزارش بنچمارک ارسالی توسط <strong>آقای کیانوش آصفی</strong> (<em>DeltaFX website &amp; digital experience — مقایسه با XM، Exness، HFM و Deriv در ۳۰ دسامبر ۲۰۲۶</em>) تهیه شده است. تیم <strong>Product.Design</strong> تمامی موارد مطرح‌شده در آن گزارش را روی وب‌سایت فعلی DeltaFX <strong>صحت‌سنجی</strong> کرد، به <strong>۲۶ مورد مجزا</strong> در ۳ دسته شفاف تفکیک نمود و پاسخ و برنامه اجرایی خود را به‌صورت رسمی ثبت کرده است.
+    </div>
 
     <div class="kpi-grid">
       <a class="kcard red" href="#cat-content">
@@ -435,6 +470,10 @@ code{
         </table>
       </div>
       <div class="rec-bar"><strong>پیشنهاد:</strong> تیم محصول یک جدول مرجع تأییدشده بسازد و تمام صفحه‌های سایت از همان منبع واحد استفاده کنند.</div>
+      <figure class="fig" data-lb="fig1_accounts" data-cap="تصویر ۱: جدول فعلی حساب‌ها — کادر ۱ اهرم و حداقل واریز را نشان می‌دهد و کادر ۲ پنجره چت را که روی داده‌ها افتاده است (منبع: گزارش آقای کیانوش آصفی، ص ۴)">
+        <img data-img="fig1_accounts" alt="جدول فعلی حساب‌های DeltaFX">
+        <figcaption><span>تصویر ۱: جدول فعلی حساب‌ها (کادر ۱: اهرم و حداقل واریز · کادر ۲: افتادن پنجره چت روی داده‌ها)</span><span>بزرگ‌نمایی ↗</span></figcaption>
+      </figure>
     </article>
 
     <article class="card">
@@ -469,6 +508,10 @@ code{
         <li>کلمه <strong>«تست»</strong> و غلط املایی <code>Number olf IBs</code> هنوز روی صفحه زنده دیده می‌شود.</li>
       </ul>
       <div class="rec-bar"><strong>پیشنهاد:</strong> متن تستی و غلط املایی همین حالا حذف/اصلاح شود. نرخ‌ها و رقم پرداختی پس از تأیید تیم IB منتشر گردد.</div>
+      <figure class="fig" data-lb="fig2_ib" data-cap="تصویر ۲: دو بخش از صفحه IB — غلط املایی Number olf IBs، رقم بدون توضیح $2.3B و کلمه «تست» (سایت DeltaFX، ۳۱ دسامبر ۲۰۲۶)">
+        <img data-img="fig2_ib" alt="صفحه همکاری IB وب‌سایت DeltaFX">
+        <figcaption><span>تصویر ۲: دو بخش از صفحه IB (غلط املایی Number olf IBs، رقم $2.3B بدون توضیح و کلمه «تست»)</span><span>بزرگ‌نمایی ↗</span></figcaption>
+      </figure>
     </article>
 
     <article class="card">
@@ -478,6 +521,10 @@ code{
       </div>
       <p style="margin:0;font-size:14px">تیتر فعلی <code>Built for Exceptional Standards</code> بیش از حد کلی است و مزیت مشخصی را به کاربر منتقل نمی‌کند.</p>
       <div class="rec-bar"><strong>پیشنهاد:</strong> تیم مارکتینگ یک مزیت واقعی و قابل اثبات را جایگزین کند.</div>
+      <figure class="fig" data-lb="fig3_home" data-cap="تصویر ۳: صفحه اصلی فعلی DeltaFX — کادر ۱ تیتر کلی است و کادر ۲ دکمه Explore Trading Conditions که به صفحه ورود می‌رود (منبع: گزارش آقای کیانوش آصفی، ص ۲)">
+        <img data-img="fig3_home" alt="صفحه اصلی فعلی DeltaFX">
+        <figcaption><span>تصویر ۳: صفحه اصلی فعلی DeltaFX (کادر ۱: تیتر کلی · کادر ۲: دکمه‌ای که به صفحه ورود می‌رود)</span><span>بزرگ‌نمایی ↗</span></figcaption>
+      </figure>
     </article>
   </section>
 
@@ -515,6 +562,10 @@ code{
           اولین گزینه در فهرست الفبایی کشورهاست و احتمالاً کسی آن را عمداً انتخاب نکرده است.
         </div>
       </div>
+      <figure class="fig" data-lb="fig4_signup" data-cap="تصویر ۴: دو بخش از فرم ثبت‌نام DeltaFX — کد معرف 260596، پیش‌فرض Afghanistan (93) و تیک مشترک رضایت ایمیل تبلیغاتی و قوانین (۳۱ دسامبر ۲۰۲۶)">
+        <img data-img="fig4_signup" alt="فرم ثبت‌نام DeltaFX">
+        <figcaption><span>تصویر ۴: فرم ثبت‌نام DeltaFX (کد معرف 260596، پیش‌فرض افغانستان و تیک مشترک رضایت)</span><span>بزرگ‌نمایی ↗</span></figcaption>
+      </figure>
     </article>
   </section>
 
@@ -558,7 +609,17 @@ code{
       </div>
 
       <div class="note-bar" style="background:rgba(255,255,255,.03);border-color:var(--hair2);color:var(--body)">
-        <strong style="color:var(--ink)">الهام از الگوی رقیب (XM — صرفاً برای ایده، نه کپی):</strong> نمایش کارت‌های خلاصه حساب (کاربرد، حداقل واریز و دکمه شروع در یک نگاه) بالای جدول کامل، و ارائه یک پیشنهاد مشخص و اثبات‌پذیر در بخش اول صفحه اصلی تصمیم کاربر را ساده‌تر می‌کند.
+        <strong style="color:var(--ink)">نمونه رقیب برای ایده (XM — صرفاً برای ایده، نه کپی):</strong> سایت XM در این دو صفحه تصمیم کاربر را ساده‌تر کرده است؛ قرار نیست طراحی یا ادعاهای آن کپی شود.
+      </div>
+      <div class="fig-grid">
+        <figure class="fig" data-lb="fig5_xm_accounts" data-cap="تصویر ۵: کارت حساب‌های XM — کاربرد حساب، حداقل واریز و دکمه شروع در یک نگاه دیده می‌شوند (منبع: گزارش آقای کیانوش آصفی، ص ۴)">
+          <img data-img="fig5_xm_accounts" alt="کارت حساب‌های رقیب XM">
+          <figcaption><span>تصویر ۵: کارت حساب‌های XM (تصمیم سریع در یک نگاه)</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
+        <figure class="fig" data-lb="fig6_xm_home" data-cap="تصویر ۶: صفحه اصلی XM — تعداد مشتری و یک پیشنهاد مشخص در بخش اول آمده است (منبع: گزارش آقای کیانوش آصفی، ص ۲)">
+          <img data-img="fig6_xm_home" alt="صفحه اصلی رقیب XM">
+          <figcaption><span>تصویر ۶: صفحه اصلی XM (تعداد مشتری و پیشنهاد مشخص)</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
       </div>
     </article>
   </section>
@@ -626,6 +687,14 @@ code{
   <span>تیم: <b>Product.Design</b></span>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر">
+  <div class="lb-top">
+    <span class="lb-title" id="lb-title"></span>
+    <button type="button" class="abtn" id="lb-close">بستن ✕</button>
+  </div>
+  <img class="lb-img" id="lb-img" alt="پیش‌نمایش">
+</div>
+
 <div class="toast" id="toast"></div>
 <button type="button" class="scroll-top" id="scroll-top" aria-label="بازگشت به بالای صفحه">
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
@@ -671,6 +740,34 @@ document.getElementById('share-btn').onclick = async () => {
 const stBtn = document.getElementById('scroll-top');
 window.addEventListener('scroll', () => stBtn.classList.toggle('show', scrollY > 360), { passive: true });
 stBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+
+// Lazy-load 6 evidence screenshots + Lightbox zoom
+let IMGS = {};
+const lb = document.getElementById('lb');
+const lbImg = document.getElementById('lb-img');
+const lbTitle = document.getElementById('lb-title');
+document.getElementById('lb-close').onclick = () => lb.classList.remove('open');
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+document.querySelectorAll('.fig[data-lb]').forEach(fig => {
+  fig.addEventListener('click', () => {
+    const key = fig.dataset.lb;
+    if (!IMGS[key]) return;
+    lbTitle.textContent = fig.dataset.cap || '';
+    lbImg.src = IMGS[key];
+    lb.classList.add('open');
+  });
+});
+fetch('./img-deltafx-audit.json?v=1')
+  .then(r => r.json())
+  .then(data => {
+    IMGS = data;
+    document.querySelectorAll('img[data-img]').forEach(img => {
+      const k = img.getAttribute('data-img');
+      if (IMGS[k]) img.src = IMGS[k];
+    });
+  })
+  .catch(() => {});
 </script>
 <script src="ai-config.js"></script>
 <script src="ai-assistant.js"></script>
