@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<script>if(location.hostname.endsWith('github.io')){location.replace('https://sji-design.vercel.app'+location.pathname.replace(/^\/topfast-reports/,'')+location.search+location.hash);}</script>
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>گزارش بررسی وب‌سایت DeltaFX — TopFast Reports</title>
+<link rel="stylesheet" href="fonts.css">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<meta name="theme-color" content="#165EF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TopFast Reports">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=3">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=3">
+<link rel="apple-touch-icon" href="icon-192.png?v=3">
+<style>
+:root{
+  color-scheme:dark;
+  --canvas:#07080a;
+  --surf:#0d0f14;
+  --surf2:#131720;
+  --ink:#f4f4f6;
+  --body:#c9cbd0;
+  --mute:#93969e;
+  --ash:#666970;
+  --hair:rgba(255,255,255,.08);
+  --hair2:rgba(255,255,255,.16);
+  --brand:#165EF6;
+  --blue:#57c1ff;
+  --emerald:#34d399;
+  --emerald-soft:rgba(52,211,153,.12);
+  --amber:#fbbf24;
+  --amber-soft:rgba(251,191,36,.12);
+  --red:#f87171;
+  --red-soft:rgba(248,113,113,.12);
+  --purple:#a78bfa;
+  --purple-soft:rgba(167,139,250,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{
+  margin:0;
+  background:var(--canvas);
+  color:var(--body);
+  font:400 15px/1.8 'Vazirmatn','Inter',system-ui,sans-serif;
+  font-feature-settings:"calt","kern","liga","ss03";
+  overflow-x:hidden;
+}
+
+.bg-aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bg-aurora::before{
+  content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);
+  width:min(1150px,160vw);height:620px;
+  background:
+    radial-gradient(ellipse 46% 52% at 28% 44%, rgba(251,191,36,.14), transparent 70%),
+    radial-gradient(ellipse 44% 50% at 72% 40%, rgba(22,94,246,.22), transparent 72%),
+    radial-gradient(ellipse 35% 40% at 50% 60%, rgba(167,139,250,.12), transparent 70%);
+  filter:blur(48px);
+}
+
+/* Sticky Topbar */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(7,8,10,.84);
+  border-bottom:1px solid var(--hair);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.topbar-in{
+  max-width:1120px;margin:0 auto;padding:12px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.back-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 13px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--hair2);
+  color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;
+  transition:background .15s,border-color .15s;
+}
+.back-btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}
+.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav-links a{
+  padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:500;
+  color:var(--mute);text-decoration:none;transition:color .15s,background .15s;
+}
+.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.act-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.abtn{
+  display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--hair2);background:rgba(255,255,255,.04);color:var(--ink);
+  font:600 12px/1 'Vazirmatn',sans-serif;cursor:pointer;text-decoration:none;transition:all .15s;
+}
+.abtn:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.abtn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
+.abtn.pri:hover{background:#2b6ff8;border-color:#2b6ff8}
+
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:38px 24px 96px}
+
+/* Hero */
+.hero{margin-bottom:28px}
+.kicker-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kicker{
+  display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+  background:var(--amber-soft);border:1px solid rgba(251,191,36,.35);
+  color:#fde68a;font:600 11.5px/1.3 'Inter','Vazirmatn',sans-serif;
+}
+.kicker i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
+.meta-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.04);border:1px solid var(--hair);
+  color:var(--mute);font-size:12px;font-weight:500;
+}
+.meta-chip strong{color:var(--ink);font-weight:600}
+h1{
+  margin:0 0 12px;font-size:36px;line-height:1.28;font-weight:800;letter-spacing:-.4px;
+  background:linear-gradient(180deg,#ffffff 0%,#cfd9e6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lead{margin:0;font-size:15.5px;line-height:1.85;color:var(--body);max-width:840px}
+
+/* KPI Category Breakdown */
+.kpi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 22px;
+}
+.kcard{
+  padding:18px 20px;border-radius:16px;text-decoration:none;color:inherit;
+  background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.018) 100%);
+  border:1px solid var(--hair);display:flex;flex-direction:column;gap:6px;
+  transition:transform .16s,border-color .16s;
+}
+.kcard:hover{transform:translateY(-2px);border-color:var(--hair2)}
+.kcard.red{border-top:2px solid var(--red)}
+.kcard.amb{border-top:2px solid var(--amber)}
+.kcard.blu{border-top:2px solid var(--blue)}
+.kcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.kcard-num{font-size:26px;font-weight:800;color:var(--ink);line-height:1.15}
+.kcard-pct{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink)}
+.kcard-title{font-size:15px;font-weight:700;color:var(--ink)}
+.kcard-owner{font-size:12.5px;color:var(--mute)}
+
+/* Key Highlights + Management Decisions */
+.exec-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-bottom:28px}
+.box{
+  padding:20px 22px;border-radius:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,.016) 100%);
+  border:1px solid var(--hair);
+}
+.box.decisions{
+  background:linear-gradient(160deg, rgba(251,191,36,.10) 0%, rgba(22,94,246,.08) 100%);
+  border-color:rgba(251,191,36,.34);
+  border-inline-start:3px solid var(--amber);
+}
+.box-h{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 0 12px;font-size:16px;font-weight:800;color:var(--ink);
+}
+.box ul,.box ol{margin:0;padding:0 18px 0 0;font-size:14px;line-height:1.82}
+.box li{margin-bottom:7px}
+.box li:last-child{margin-bottom:0}
+.box strong{color:var(--ink)}
+
+/* Filter Strip */
+.controls{
+  position:sticky;top:60px;z-index:30;
+  margin:0 0 28px;padding:11px 16px;border-radius:14px;
+  background:rgba(13,15,20,.92);border:1px solid var(--hair2);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.pill-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fpill{
+  display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--hair2);background:rgba(255,255,255,.03);color:var(--body);
+  font:600 12px/1 'Vazirmatn',sans-serif;cursor:pointer;transition:all .15s;
+}
+.fpill:hover{color:var(--ink);border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.07)}
+.fpill.on{background:#f4f4f6;color:#07080a;border-color:#f4f4f6}
+
+/* Sections */
+.cat-sec{margin-bottom:44px;scroll-margin-top:126px}
+.sec-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--hair2);
+}
+.sec-head h2{margin:0;font-size:22px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-sub{margin:0 0 18px;font-size:14px;color:var(--mute)}
+
+/* Cards & Tables */
+.card{
+  margin-bottom:18px;padding:20px 22px;border-radius:16px;
+  background:linear-gradient(180deg, rgba(255,255,255,.038) 0%, rgba(255,255,255,.015) 100%);
+  border:1px solid var(--hair);
+}
+.card-h{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
+}
+.card-h h3{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
+.badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.badge{
+  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  font-size:11.5px;font-weight:700;white-space:nowrap;
+}
+.badge.crit{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(248,113,113,.38)}
+.badge.high{background:var(--amber-soft);color:#fde68a;border:1px solid rgba(251,191,36,.38)}
+.badge.med{background:rgba(87,193,255,.12);color:#93c5fd;border:1px solid rgba(87,193,255,.35)}
+.badge.ok{background:var(--emerald-soft);color:#6ee7b7;border:1px solid rgba(52,211,153,.38)}
+.badge.mute{background:rgba(255,255,255,.05);color:var(--mute);border:1px solid var(--hair)}
+
+.table-wrap{
+  overflow-x:auto;border-radius:12px;border:1px solid var(--hair);
+  background:rgba(7,8,10,.45);margin:12px 0;
+}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--hair);vertical-align:top}
+th{background:rgba(255,255,255,.04);color:var(--ink);font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td strong{color:var(--ink)}
+.ltr{direction:ltr;display:inline-block;font-family:'Inter','Vazirmatn',sans-serif}
+code{
+  padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);
+  border:1px solid var(--hair);color:#dbe8ff;font-size:12.5px;direction:ltr;display:inline-block;
+}
+
+.rec-bar{
+  margin-top:12px;padding:11px 14px;border-radius:11px;
+  background:rgba(22,94,246,.10);border:1px solid rgba(22,94,246,.32);
+  border-inline-start:3px solid var(--brand);
+  font-size:13.5px;color:#dbe8ff;line-height:1.75;
+}
+.rec-bar strong{color:#fff}
+.note-bar{
+  margin-top:10px;padding:10px 14px;border-radius:11px;
+  background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.28);
+  font-size:13px;color:#a7f3d0;line-height:1.7;
+}
+.cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.cause-item{
+  padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--hair);
+  font-size:13px;line-height:1.75;
+}
+.cause-item strong{color:var(--ink);display:block;margin-bottom:3px}
+
+/* Steps Grid */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step-card{
+  padding:16px;border-radius:14px;
+  background:rgba(255,255,255,.028);border:1px solid var(--hair);
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.step-card.now{border-color:rgba(52,211,153,.38);background:rgba(52,211,153,.05)}
+.step-num{font-size:11.5px;font-weight:800;color:#93c5fd;margin-bottom:4px}
+.step-card.now .step-num{color:#6ee7b7}
+.step-title{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 6px}
+.step-desc{font-size:13px;color:var(--body);line-height:1.72;margin:0}
+.step-owner{
+  padding-top:8px;border-top:1px solid var(--hair);
+  font-size:12px;color:var(--mute);font-weight:600;
+}
+
+.scope-box{
+  margin-top:24px;padding:18px 20px;border-radius:14px;
+  background:rgba(255,255,255,.02);border:1px dashed var(--hair2);
+  font-size:13px;color:var(--mute);
+}
+.scope-box strong{color:var(--ink)}
+.scope-box ul{margin:8px 0 0;padding:0 18px 0 0;line-height:1.8}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  padding:10px 18px;border-radius:999px;background:#121621;border:1px solid rgba(52,211,153,.45);
+  color:#e5f9f0;font-size:13px;font-weight:600;z-index:95;opacity:0;pointer-events:none;transition:all .2s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.scroll-top{
+  position:fixed;right:22px;bottom:22px;z-index:49;width:44px;height:44px;border-radius:999px;
+  border:1px solid var(--hair2);background:rgba(15,18,26,.92);color:#e5e7ef;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  opacity:0;pointer-events:none;transform:translateY(12px);
+  box-shadow:0 8px 26px rgba(0,0,0,.5);transition:all .2s;
+}
+.scroll-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.scroll-top:hover{background:var(--brand);border-color:var(--brand);color:#fff}
+
+.footer{
+  position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:22px 24px 40px;
+  border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mute);
+}
+.footer b{color:var(--ink)}
+
+.hidden-sec{display:none!important}
+
+@media(max-width:920px){
+  .kpi-grid,.exec-cols,.cause-grid{grid-template-columns:1fr}
+  .steps-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .wrap{padding:24px 14px 72px}
+  h1{font-size:25px}
+  .controls{position:static}
+  .steps-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+  .card,.box{padding:16px}
+}
+@media print{
+  .topbar,.controls,.scroll-top,.toast{display:none!important}
+  body{background:#fff;color:#111}
+  .card,.box,.kcard,.step-card,.table-wrap{border-color:#ddd;background:#fff;color:#111;break-inside:avoid}
+  th{background:#f5f5f5;color:#111}
+}
+</style>
+</head>
+<body>
+<div class="bg-aurora" aria-hidden="true"></div>
+
+<nav class="topbar" aria-label="ناوبری گزارش">
+  <div class="topbar-in">
+    <a class="back-btn" href="./index.html">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+      <span>مرکز گزارش‌ها</span>
+    </a>
+    <div class="nav-links">
+      <a href="#summary">خلاصه و تصمیم‌ها</a>
+      <a href="#cat-content">۱. محتوا (۱۱)</a>
+      <a href="#cat-links">۲. لینک‌ها (۶)</a>
+      <a href="#cat-ux">۳. طراحی و UX (۹)</a>
+      <a href="#execution">ترتیب اجرا</a>
+    </div>
+    <div class="act-btns">
+      <button type="button" class="abtn" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>PDF</span>
+      </button>
+      <a class="abtn" href="./reports/deltafx-website-audit.md" download="deltafx-website-audit.md">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span>دانلود MD</span>
+      </a>
+      <button type="button" class="abtn pri" id="share-btn">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        <span>اشتراک‌گذاری</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero" id="summary">
+    <div class="kicker-row">
+      <span class="kicker"><i></i>DeltaFX · Website Audit · پاسخ به گزارش مقایسه‌ای</span>
+      <span class="meta-chip">تیم: <strong>Product.Design</strong></span>
+      <span class="meta-chip">تاریخ: <strong>۱۰ دی ۱۴۰۵</strong> (31 Dec 2026)</span>
+      <span class="meta-chip">مجموع موارد بررسی‌شده: <strong>۲۶ ایراد</strong></span>
+    </div>
+    <h1>گزارش بررسی وب‌سایت DeltaFX</h1>
+    <p class="lead">
+      امکانات اصلی سایت موجود است، ولی بعضی اطلاعات با هم نمی‌خوانند و بعضی دکمه‌ها کاربر را به جای اشتباه می‌برند. <strong>فوری‌ترین کار اصلاح اطلاعات متناقض است و بعد از آن، اصلاح لینک‌ها.</strong> این سند پاسخ تیم دیزاین به گزارش مقایسه‌ای ۳۰ دسامبر ۲۰۲۶ است که در آن ۲۶ ایراد مجزا روی نسخه انگلیسی سایت فعلی راستی‌آزمایی و دسته‌بندی شده‌اند.
+    </p>
+
+    <div class="kpi-grid">
+      <a class="kcard red" href="#cat-content">
+        <div class="kcard-top"><span class="kcard-num">۱۱ ایراد</span><span class="kcard-pct">۴۲٪</span></div>
+        <div class="kcard-title">دسته ۱: محتوا و اطلاعات</div>
+        <div class="kcard-owner">شامل هر ۷ ایراد بحرانی · مسئول: محصول، Compliance و مارکتینگ</div>
+      </a>
+      <a class="kcard amb" href="#cat-links">
+        <div class="kcard-top"><span class="kcard-num">۶ ایراد</span><span class="kcard-pct">۲۳٪</span></div>
+        <div class="kcard-title">دسته ۲: مسیر دکمه‌ها و لینک‌ها</div>
+        <div class="kcard-owner">همگی تأییدشده با اولویت بالا · مسئول: فرانت‌اند و CRM</div>
+      </a>
+      <a class="kcard blu" href="#cat-ux">
+        <div class="kcard-top"><span class="kcard-num">۹ ایراد</span><span class="kcard-pct">۳۵٪</span></div>
+        <div class="kcard-title">دسته ۳: طراحی و تجربه کاربری</div>
+        <div class="kcard-owner">۴ مورد آماده شروع فوری، ۵ مورد وابسته به تایید · مسئول: تیم دیزاین</div>
+      </a>
+    </div>
+
+    <div class="exec-cols">
+      <div class="box">
+        <h2 class="box-h"><span>۳ نکته کلیدی برای جمع‌بندی سریع</span></h2>
+        <ul>
+          <li><strong>هر ۷ ایراد بحرانی از جنس محتواست:</strong> اصلاح آن‌ها به عدد و متن تأییدشده نیاز دارد و صرفاً با طراحی حل نمی‌شود.</li>
+          <li><strong>هر ۶ ایراد مسیر بدون طراحی جدید قابل حل‌اند:</strong> با اصلاح لینک یا تنظیمات فرانت‌اند/CRM سریع برطرف می‌شوند.</li>
+          <li><strong>دو مورد گزارش با اصلاح پذیرفته می‌شود:</strong> ناوبری (تراکم ۱۸ لینک زیر <code>Trading</code>) و راهنمای پرداخت (تجمیع اطلاعات پراکنده در یک صفحه).</li>
+        </ul>
+      </div>
+
+      <div class="box decisions">
+        <h2 class="box-h"><span>تصمیم‌هایی که از مدیریت لازم است</span><span class="badge high">نیازمند تعیین تکلیف</span></h2>
+        <ol>
+          <li>چه کسی <strong>عدد نهایی مشخصات حساب‌ها</strong> را تأیید می‌کند؟</li>
+          <li>چه کسی <strong>متن‌های حقوقی</strong> (مجوز، <code>Slippage</code> و موجودی منفی) را تأیید می‌کند؟</li>
+          <li><strong>کد معرف <code>260596</code></strong> روی دکمه ثبت‌نام سایت متعلق به کیست و آیا باید بماند؟</li>
+        </ol>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls" aria-label="فیلتر بخش‌های گزارش">
+    <div class="pill-group" id="cat-filters">
+      <button type="button" class="fpill on" data-cat="all">همه دسته‌ها (۲۶)</button>
+      <button type="button" class="fpill" data-cat="content">۱. محتوا و اطلاعات (۱۱)</button>
+      <button type="button" class="fpill" data-cat="links">۲. مسیر و لینک‌ها (۶)</button>
+      <button type="button" class="fpill" data-cat="ux">۳. طراحی و UX (۹)</button>
+    </div>
+    <button type="button" class="fpill" id="quick-toggle">فقط موارد بدون پیش‌نیاز در UX (۴)</button>
+  </div>
+
+  <!-- CATEGORY 1 -->
+  <section class="cat-sec" id="cat-content" data-cat="content">
+    <div class="sec-head">
+      <h2><span>دسته ۱: محتوا و اطلاعات</span> <span class="badge crit">۱۱ ایراد · ۴۲٪</span></h2>
+      <span class="badge mute">مسئول: محصول، Compliance و مارکتینگ</span>
+    </div>
+    <p class="sec-sub">سایت درباره چند موضوع کلیدی دو حرف متفاوت می‌زند. این ایرادها باید توسط صاحبان محتوا اصلاح شوند و تیم دیزاین نتیجه تأییدشده را درست نمایش دهد.</p>
+
+    <article class="card">
+      <div class="card-h">
+        <h3>۱.۱ مشخصات حساب‌ها (۴ تناقض روی یک صفحه)</h3>
+        <div class="badges"><span class="badge crit">اولویت بحرانی</span><span class="badge mute">PDF ص ۵</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>موضوع</th><th>جدول حساب‌ها</th><th>متن همان صفحه</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>حداقل واریز</strong></td><td>از ۵۰ دلار</td><td>۱۰ دلار</td></tr>
+            <tr><td><strong>اهرم حساب Premium</strong></td><td>تا <span class="ltr">1:1000</span></td><td>تا <span class="ltr">1:500</span></td></tr>
+            <tr><td><strong>اسپرد حساب DeltaFix</strong></td><td>شناور، از ۲ پیپ</td><td>ثابت</td></tr>
+            <tr><td><strong>مدیر حساب شخصی</strong></td><td>هیچ حسابی ندارد</td><td>حساب‌های Premium و Master دارند</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rec-bar"><strong>پیشنهاد:</strong> تیم محصول یک جدول مرجع تأییدشده بسازد و تمام صفحه‌های سایت از همان منبع واحد استفاده کنند.</div>
+    </article>
+
+    <article class="card">
+      <div class="card-h">
+        <h3>۱.۲ اعتماد و رگولاتوری (۳ تناقض حقوقی)</h3>
+        <div class="badges"><span class="badge crit">اولویت بحرانی</span><span class="badge mute">PDF ص ۶</span></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>موضوع</th><th>یک بخش سایت می‌گوید</th><th>بخش دیگر می‌گوید</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Slippage (تفاوت قیمت سفارش و اجرا)</strong></td><td>معامله بدون Slippage است</td><td>بند 5.4 قوانین: قیمت اجرا ممکن است فرق کند</td></tr>
+            <tr><td><strong>موجودی منفی</strong></td><td>سامانه‌ها به جلوگیری از موجودی منفی کمک می‌کنند</td><td>زیان می‌تواند از سرمایه اولیه بیشتر شود</td></tr>
+            <tr><td><strong>نهاد طرف قرارداد</strong></td><td>صفحه رگولاتوری فقط مجوز AOFA را معرفی می‌کند</td><td>شرکت ثبت‌شده در Saint Lucia در پایین صفحه‌ها آمده است</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-bar"><strong>نکته راستی‌آزمایی:</strong> خود مجوز در رجیستر <strong>AOFA</strong> فعال و تا <strong>۲۰ اکتبر ۲۰۲۷</strong> معتبر است. ایراد در نحوه توضیح و هماهنگی متن‌هاست، نه در وجود مجوز.</div>
+      <div class="rec-bar"><strong>پیشنهاد:</strong> تیم Compliance یک متن واحد و رسمی برای این سه موضوع تأیید کند.</div>
+    </article>
+
+    <article class="card">
+      <div class="card-h">
+        <h3>۱.۳ صفحه همکاری IB (۳ ایراد)</h3>
+        <div class="badges"><span class="badge high">اولویت بالا</span><span class="badge mute">PDF ص ۹</span></div>
+      </div>
+      <ul style="margin:0;padding:0 18px 0 0;font-size:14px;line-height:1.85">
+        <li>نرخ کمیسیون و زمان پرداخت مشخص نیست (رقبایی مثل <strong>HFM، XM و Deriv</strong> بخشی از این اطلاعات را عمومی منتشر کرده‌اند).</li>
+        <li>رقم <strong>«۲٫۳ میلیارد دلار پرداختی به شرکا»</strong> منبع و بازه زمانی مشخصی ندارد.</li>
+        <li>کلمه <strong>«تست»</strong> و غلط املایی <code>Number olf IBs</code> هنوز روی صفحه زنده دیده می‌شود.</li>
+      </ul>
+      <div class="rec-bar"><strong>پیشنهاد:</strong> متن تستی و غلط املایی همین حالا حذف/اصلاح شود. نرخ‌ها و رقم پرداختی پس از تأیید تیم IB منتشر گردد.</div>
+    </article>
+
+    <article class="card">
+      <div class="card-h">
+        <h3>۱.۴ پیام صفحه اصلی (۱ ایراد)</h3>
+        <div class="badges"><span class="badge mute">PDF ص ۲</span></div>
+      </div>
+      <p style="margin:0;font-size:14px">تیتر فعلی <code>Built for Exceptional Standards</code> بیش از حد کلی است و مزیت مشخصی را به کاربر منتقل نمی‌کند.</p>
+      <div class="rec-bar"><strong>پیشنهاد:</strong> تیم مارکتینگ یک مزیت واقعی و قابل اثبات را جایگزین کند.</div>
+    </article>
+  </section>
+
+  <!-- CATEGORY 2 -->
+  <section class="cat-sec" id="cat-links" data-cat="links">
+    <div class="sec-head">
+      <h2><span>دسته ۲: مسیر دکمه‌ها و لینک‌ها</span> <span class="badge high">۶ ایراد · ۲۳٪</span></h2>
+      <span class="badge mute">مسئول: فرانت‌اند و CRM (با تعیین مقصد توسط دیزاین)</span>
+    </div>
+    <p class="sec-sub">چهار لینک کاربر را به صفحه اشتباه می‌برند و دو مقدار از پیش پرشده در فرم ثبت‌نام باعث ابهام می‌شوند. هر ۶ مورد تأیید شده و اولویت بالا دارند.</p>
+
+    <article class="card">
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <thead>
+            <tr><th>مورد</th><th>وضعیت فعلی (الان)</th><th>مقصد / رفتار صحیح</th><th>صفحه PDF</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>دکمه <code>Explore Trading Conditions</code></strong></td><td>صفحه ورود</td><td><strong>صفحه عمومی حساب‌ها</strong></td><td>۲ و ۳</td></tr>
+            <tr><td><strong>دکمه <code>Open Your Account</code></strong></td><td>صفحه ورود</td><td><strong>صفحه ثبت‌نام</strong></td><td>۳</td></tr>
+            <tr><td><strong>لینک MT5 برای Mac</strong></td><td>صفحه MT4</td><td><strong>صفحه MT5</strong></td><td>۱۰</td></tr>
+            <tr><td><strong>لینک MT5 برای Linux</strong></td><td>صفحه MT4</td><td><strong>صفحه MT5</strong></td><td>۱۰</td></tr>
+            <tr><td><strong>کد معرف در ثبت‌نام</strong></td><td>کد <code>260596</code> از قبل ثبت شده</td><td><strong>بدون کد</strong>، مگر کاربر با لینک معرف آمده باشد</td><td>۷</td></tr>
+            <tr><td><strong>کد کشور در ثبت‌نام</strong></td><td><code>Afghanistan (93)</code></td><td><strong>کشور کاربر یا انتخاب خالی</strong></td><td>۷</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="cause-grid">
+        <div class="cause-item">
+          <strong>علت کد معرف <code>260596</code></strong>
+          خود دکمه <code>Get Started</code> این کد را در لینکش دارد؛ صفحه ثبت‌نام بدون آن هم باز می‌شود و پیام معرف ندارد. اگر کد متعلق به شرکت نباشد، ممکن است مشتری مستقیم سایت به یک معرف نسبت داده شود.
+        </div>
+        <div class="cause-item">
+          <strong>علت پیش‌فرض افغانستان</strong>
+          اولین گزینه در فهرست الفبایی کشورهاست و احتمالاً کسی آن را عمداً انتخاب نکرده است.
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- CATEGORY 3 -->
+  <section class="cat-sec" id="cat-ux" data-cat="ux">
+    <div class="sec-head">
+      <h2><span>دسته ۳: طراحی و تجربه کاربری</span> <span class="badge med">۹ ایراد · ۳۵٪</span></h2>
+      <span class="badge mute">مسئول: تیم دیزاین (۴ مورد بدون پیش‌نیاز · ۵ مورد وابسته)</span>
+    </div>
+    <p class="sec-sub">چهار مورد را می‌توان همین الان شروع کرد و پنج مورد دیگر به عدد، متن یا هماهنگی تیم‌های دیگر وابسته است.</p>
+
+    <article class="card">
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <thead>
+            <tr><th>ایراد</th><th>پیشنهاد ما</th><th>اولویت در PDF</th><th>پیش‌نیاز</th><th>ص</th></tr>
+          </thead>
+          <tbody id="ux-tbody">
+            <tr data-ready="1"><td><strong>شلوغی و دسته‌بندی منو</strong></td><td>چیدن منو بر اساس نیاز کاربر</td><td><span class="badge high">بالا</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۳ و ۱۰</td></tr>
+            <tr data-ready="0"><td><strong>نبود راهنمای کوتاه پرداخت</strong></td><td>یک صفحه پرداخت با روش، کارمزد و زمان</td><td><span class="badge high">بالا</span></td><td>تأیید مالی</td><td>۸</td></tr>
+            <tr data-ready="0"><td><strong>فرم طولانی ثبت‌نام</strong></td><td>ثبت‌نام مرحله‌ای</td><td><span class="badge high">بالا</span></td><td>تیم CRM</td><td>۷</td></tr>
+            <tr data-ready="0"><td><strong>یک تیک مشترک برای ایمیل تبلیغاتی و قوانین</strong></td><td>دو تیک جدا (ایمیل تبلیغاتی اختیاری)</td><td><span class="badge high">بالا</span></td><td>Compliance</td><td>۷</td></tr>
+            <tr data-ready="0"><td><strong>جدول متراکم حساب‌ها</strong></td><td>کارت خلاصه بالای جدول، با حفظ جدول کامل</td><td><span class="badge med">متوسط</span></td><td>عددهای تأییدشده</td><td>۴</td></tr>
+            <tr data-ready="1"><td><strong>دیده‌نشدن ماشین‌حساب‌ها</strong></td><td>معرفی هر ابزار در جای مناسب</td><td><span class="badge med">متوسط</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۱۰</td></tr>
+            <tr data-ready="1"><td><strong>نبود راهنمای روشن ساخت حساب دمو</strong></td><td>راهنمای کوتاه سه‌مرحله‌ای</td><td><span class="badge med">متوسط</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۱۰</td></tr>
+            <tr data-ready="0"><td><strong>چیدمان بخش اول صفحه اصلی</strong></td><td>یک دکمه اصلی و هشدار ریسک همیشه نمایان</td><td><span class="badge mute">تعیین نشده</span></td><td>پیام تأییدشده</td><td>۲</td></tr>
+            <tr data-ready="1"><td><strong>افتادن پنجره چت روی اطلاعات</strong></td><td>نمایش به شکل دکمه کوچک</td><td><span class="badge mute">تعیین نشده</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۴</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cause-grid">
+        <div class="cause-item">
+          <strong>مورد اصلاح‌شده ۱ — ناوبری</strong>
+          حساب‌ها، پلتفرم‌ها، ماشین‌حساب‌ها، سؤالات متداول و رگولاتوری در منوی بالا هم وجود داشتند؛ مشکل اصلی <strong>قرارگرفتن ۱۸ لینک از جنس‌های مختلف زیر منوی <code>Trading</code></strong> است.
+        </div>
+        <div class="cause-item">
+          <strong>مورد اصلاح‌شده ۲ — پرداخت</strong>
+          لینک <code>See all methods</code> واقعاً به متن طولانی قوانین می‌رسد، اما اطلاعات پرداخت (روش‌ها و زمان برداشت در FAQ و کارمزدها در صفحه شفافیت) در سایت موجود است؛ کار لازم <strong>تجمیع آن‌ها در یک صفحه واحد</strong> است.
+        </div>
+      </div>
+
+      <div class="note-bar" style="background:rgba(255,255,255,.03);border-color:var(--hair2);color:var(--body)">
+        <strong style="color:var(--ink)">الهام از الگوی رقیب (XM — صرفاً برای ایده، نه کپی):</strong> نمایش کارت‌های خلاصه حساب (کاربرد، حداقل واریز و دکمه شروع در یک نگاه) بالای جدول کامل، و ارائه یک پیشنهاد مشخص و اثبات‌پذیر در بخش اول صفحه اصلی تصمیم کاربر را ساده‌تر می‌کند.
+      </div>
+    </article>
+  </section>
+
+  <!-- EXECUTION PLAN -->
+  <section class="cat-sec" id="execution">
+    <div class="sec-head">
+      <h2><span>ترتیب پیشنهادی اجرا (۴ گام)</span></h2>
+      <span class="badge ok">گام ۱ و ۲ قابل شروع هم‌زمان</span>
+    </div>
+    <p class="sec-sub">دو گام اول به هم وابسته نیستند و می‌توانند هم‌زمان شروع شوند؛ زمان و مسئول نهایی هر گام در جلسه مشترک قطعی شود.</p>
+
+    <div class="steps-grid">
+      <div class="step-card now">
+        <div>
+          <div class="step-num">گام ۱ · هم‌زمان (فوری)</div>
+          <h3 class="step-title">اصلاح سریع</h3>
+          <p class="step-desc">چهار لینک اشتباه، پیش‌فرض کد کشور و متن تستی/غلط املایی صفحه IB؛ کد معرف <code>260596</code> پس از مشخص‌شدن صاحبش.</p>
+        </div>
+        <div class="step-owner">مسئول: فرانت‌اند و CRM</div>
+      </div>
+      <div class="step-card now">
+        <div>
+          <div class="step-num">گام ۲ · هم‌زمان (فوری)</div>
+          <h3 class="step-title">تأیید اطلاعات</h3>
+          <p class="step-desc">قطعی‌سازی جدول مرجع مشخصات حساب‌ها، متن واحد حقوقی (AOFA / Slippage / موجودی منفی) و اطلاعات رسمی IB.</p>
+        </div>
+        <div class="step-owner">مسئول: محصول، Compliance و IB</div>
+      </div>
+      <div class="step-card">
+        <div>
+          <div class="step-num">گام ۳</div>
+          <h3 class="step-title">طراحی</h3>
+          <p class="step-desc">ابتدا منو، دکمه چت، ماشین‌حساب‌ها و راهنمای دمو؛ پس از تأیید اطلاعات: صفحه اصلی، پرداخت، حساب‌ها و تیک‌های رضایت.</p>
+        </div>
+        <div class="step-owner">مسئول: تیم دیزاین</div>
+      </div>
+      <div class="step-card">
+        <div>
+          <div class="step-num">گام ۴</div>
+          <h3 class="step-title">ثبت‌نام مرحله‌ای</h3>
+          <p class="step-desc">طراحی و پیاده‌سازی ثبت‌نام مرحله‌ای پس از بررسی فنی و هماهنگی با تیم CRM.</p>
+        </div>
+        <div class="step-owner">مسئول: محصول، CRM و دیزاین</div>
+      </div>
+    </div>
+
+    <div class="rec-bar" style="margin-top:16px">
+      <strong>شاخص‌های پایه پیشنهادی پیش از هدف‌گذاری (ص ۱۳ PDF):</strong> تکمیل ثبت‌نام، تکمیل احراز هویت (KYC) و زمان تا اولین واریز.
+    </div>
+
+    <div class="scope-box">
+      <strong>حدود این بررسی (Scope &amp; Limitations):</strong>
+      <ul>
+        <li>نسخه انگلیسی سایت در <strong>۳۱ دسامبر ۲۰۲۶</strong> بررسی شد؛ نسخه موبایل، نسخه فارسی و مراحل بعد از ثبت‌نام بررسی نشده‌اند.</li>
+        <li>درصدها تعداد ایراد را نشان می‌دهند، نه حجم کار. تقسیم به ۲۶ مورد و سه دسته کار تیم دیزاین است و در خود PDF منبع نیست.</li>
+        <li>گزارش PDF داده‌ای از رفتار واقعی کاربران ندارد؛ اثر این ایرادها بر ثبت‌نام و واریز هنوز اندازه‌گیری نشده است.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <span>DeltaFX · Product.Design Website Audit (31 Dec 2026)</span>
+  <span>تیم: <b>Product.Design</b></span>
+</footer>
+
+<div class="toast" id="toast"></div>
+<button type="button" class="scroll-top" id="scroll-top" aria-label="بازگشت به بالای صفحه">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
+
+<script>
+const catBtns = document.querySelectorAll('#cat-filters .fpill');
+const catSecs = document.querySelectorAll('.cat-sec[data-cat]');
+const quickBtn = document.getElementById('quick-toggle');
+let quickOnly = false;
+
+catBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const val = btn.dataset.cat;
+    catBtns.forEach(b => b.classList.toggle('on', b === btn));
+    catSecs.forEach(s => s.classList.toggle('hidden-sec', val !== 'all' && s.dataset.cat !== val));
+  });
+});
+
+quickBtn.addEventListener('click', () => {
+  quickOnly = !quickOnly;
+  quickBtn.classList.toggle('on', quickOnly);
+  document.querySelectorAll('#ux-tbody tr').forEach(tr => {
+    tr.style.display = (quickOnly && tr.dataset.ready !== '1') ? 'none' : '';
+  });
+  if (quickOnly) {
+    document.getElementById('cat-ux').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+document.getElementById('share-btn').onclick = async () => {
+  const url = location.href;
+  if (navigator.share) {
+    try { await navigator.share({ title: document.title, url }); return; } catch {}
+  }
+  try { await navigator.clipboard.writeText(url); showToast('لینک گزارش کپی شد ✓'); } catch { showToast(url); }
+};
+const stBtn = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => stBtn.classList.toggle('show', scrollY > 360), { passive: true });
+stBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+</script>
+<script src="ai-config.js"></script>
+<script src="ai-assistant.js"></script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script>
+</body>
+</html>

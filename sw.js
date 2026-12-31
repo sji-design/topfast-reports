@@ -1,7 +1,8 @@
-const CACHE_NAME = 'topfast-reports-v4';
+const CACHE_NAME = 'topfast-reports-v5';
 const APP_SHELL = [
   './',
   './index.html',
+  './deltafx-website-audit.html',
   './club-first-view.html',
   './crm-benchmark.html',
   './crm-issues.html',
