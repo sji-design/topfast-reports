@@ -1,4 +1,4 @@
-const CACHE_NAME = 'topfast-reports-v6';
+const CACHE_NAME = 'topfast-reports-v7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -37,8 +37,8 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // Skip cross-origin APIs (Cloudflare Worker / fonts) and large audio streams
-  if (url.origin !== location.origin || url.pathname.endsWith('.m4a')) return;
+  // Skip cross-origin APIs (Cloudflare Worker / fonts) and large media streams
+  if (url.origin !== location.origin || url.pathname.endsWith('.m4a') || url.pathname.endsWith('.mp4')) return;
 
   // Network-first for HTML/JSON so edits are always fresh; cache fallback for offline/instant mobile launch
   e.respondWith(

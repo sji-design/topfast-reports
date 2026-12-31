@@ -94,6 +94,17 @@ h1{margin:0 0 12px;font-size:36px;line-height:1.4;font-weight:800;text-wrap:bala
 .more{display:inline-block;margin-top:12px;font-size:13px}
 .more:hover,.tl:hover{text-decoration:underline;text-underline-offset:4px}
 
+/* Video Walkthrough */
+.video-sec{margin:0 0 28px;scroll-margin-top:96px}
+.video-card{border-radius:16px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.018) 100%);border:1px solid rgba(167,139,250,.32);box-shadow:0 16px 42px rgba(0,0,0,.38)}
+.video-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 20px;background:rgba(167,139,250,.08);border-bottom:1px solid var(--hair)}
+.video-title-wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.video-icon{width:34px;height:34px;border-radius:10px;background:rgba(167,139,250,.18);border:1px solid rgba(167,139,250,.4);color:#ddd6fe;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.video-title{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.video-sub{margin:2px 0 0;font-size:13px;color:var(--mute)}
+.video-stage{position:relative;background:#050608;aspect-ratio:16/9;width:100%}
+.video-stage video{display:block;width:100%;height:100%;object-fit:contain;background:#050608}
+
 /* Filter strip */
 .controls{position:sticky;top:60px;z-index:30;margin:0 0 28px;padding:11px 16px;border-radius:14px;background:rgba(13,15,20,.92);border:1px solid var(--hair2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .pill-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -253,7 +264,7 @@ code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{
   :root{color-scheme:light;--ink:#111;--body:#222;--mute:#555;--hair:#ddd;--hair2:#ccc}
-  .topbar,.controls,.scroll-top,.toast,.lb,.bg-aurora,.ba-actions,#ai-fab{display:none!important}
+  .topbar,.controls,.scroll-top,.toast,.lb,.bg-aurora,.ba-actions,#ai-fab,.video-sec{display:none!important}
   .hidden-sec{display:block!important}
   body{background:#fff;color:#222}
   h1{background:none;color:#111}
@@ -277,6 +288,7 @@ code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1
     <a class="back-btn" href="./index.html"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><span>مرکز گزارش‌ها</span></a>
     <div class="nav-links">
       <a href="#summary">خلاصه</a>
+      <a href="#walkthrough">ویدیو</a>
       <a href="#cat-income">۱. درآمد (۳)</a>
       <a href="#cat-clients">۲. مشتریان (۲)</a>
       <a href="#cat-growth">۳. رشد (۳)</a>
@@ -340,6 +352,35 @@ code{padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);border:1
       </div>
     </div>
   </header>
+
+  <section class="video-sec" id="walkthrough" aria-label="ویدیوی معرفی بخش جدید IB">
+    <div class="video-card">
+      <div class="video-head">
+        <div class="video-title-wrap">
+          <span class="video-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          </span>
+          <div>
+            <h2 class="video-title">ویدیوی معرفی بخش جدید IB</h2>
+            <p class="video-sub">مرور ویدیویی ساختار جدید و توضیح تغییرهای پیشنهادی (۴ دقیقه و ۳۰ ثانیه)</p>
+          </div>
+        </div>
+        <div class="badges">
+          <span class="badge ok">۴:۳۰ دقیقه</span>
+          <a class="ba-btn" href="./media/crm-ib-redesign-intro.mp4" download="crm-ib-redesign-intro.mp4">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>دانلود ویدیو</span>
+          </a>
+        </div>
+      </div>
+      <div class="video-stage">
+        <video controls playsinline preload="metadata" poster="./img/crm-ib-redesign/dashboard-after.webp">
+          <source src="./media/crm-ib-redesign-intro.mp4" type="video/mp4">
+          مرورگر شما از پخش ویدیوی HTML5 پشتیبانی نمی‌کند. می‌توانید فایل را از دکمه‌ی دانلود ویدیو دریافت کنید.
+        </video>
+      </div>
+    </div>
+  </section>
 
   <div class="controls" aria-label="فیلتر تغییرها">
     <div class="pill-group" id="cat-filters">
