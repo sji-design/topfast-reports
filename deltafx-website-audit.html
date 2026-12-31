@@ -36,8 +36,6 @@
   --amber-soft:rgba(251,191,36,.12);
   --red:#f87171;
   --red-soft:rgba(248,113,113,.12);
-  --purple:#a78bfa;
-  --purple-soft:rgba(167,139,250,.12);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
@@ -45,7 +43,7 @@ body{
   margin:0;
   background:var(--canvas);
   color:var(--body);
-  font:400 15px/1.8 'Vazirmatn','Inter',system-ui,sans-serif;
+  font:400 14.5px/1.75 'Vazirmatn','Inter',system-ui,sans-serif;
   font-feature-settings:"calt","kern","liga","ss03";
   overflow-x:hidden;
 }
@@ -53,42 +51,36 @@ body{
 .bg-aurora{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .bg-aurora::before{
   content:"";position:absolute;top:-220px;left:50%;transform:translateX(-50%);
-  width:min(1150px,160vw);height:620px;
+  width:min(1150px,160vw);height:560px;
   background:
-    radial-gradient(ellipse 46% 52% at 28% 44%, rgba(251,191,36,.14), transparent 70%),
-    radial-gradient(ellipse 44% 50% at 72% 40%, rgba(22,94,246,.22), transparent 72%),
-    radial-gradient(ellipse 35% 40% at 50% 60%, rgba(167,139,250,.12), transparent 70%);
+    radial-gradient(ellipse 46% 52% at 28% 44%, rgba(251,191,36,.13), transparent 70%),
+    radial-gradient(ellipse 44% 50% at 72% 40%, rgba(22,94,246,.22), transparent 72%);
   filter:blur(48px);
 }
 
 /* Sticky Topbar */
 .topbar{
   position:sticky;top:0;z-index:40;
-  background:rgba(7,8,10,.84);
+  background:rgba(7,8,10,.86);
   border-bottom:1px solid var(--hair);
   -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
 }
 .topbar-in{
-  max-width:1120px;margin:0 auto;padding:12px 24px;
+  max-width:1120px;margin:0 auto;padding:11px 24px;
   display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
 .back-btn{
   display:inline-flex;align-items:center;gap:7px;
   padding:6px 13px;border-radius:999px;
   background:rgba(255,255,255,.04);border:1px solid var(--hair2);
-  color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;
-  transition:background .15s,border-color .15s;
+  color:var(--ink);text-decoration:none;font-size:12.5px;font-weight:600;transition:all .15s;
 }
 .back-btn:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.3)}
-.nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.nav-links a{
-  padding:5px 11px;border-radius:999px;font-size:12.5px;font-weight:500;
-  color:var(--mute);text-decoration:none;transition:color .15s,background .15s;
-}
-.nav-links a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
-.act-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top-meta{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top-meta strong{color:var(--ink)}
+.act-btns{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .abtn{
-  display:inline-flex;align-items:center;gap:6px;height:33px;padding:0 12px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;
   border:1px solid var(--hair2);background:rgba(255,255,255,.04);color:var(--ink);
   font:600 12px/1 'Vazirmatn',sans-serif;cursor:pointer;text-decoration:none;transition:all .15s;
 }
@@ -96,112 +88,152 @@ body{
 .abtn.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 .abtn.pri:hover{background:#2b6ff8;border-color:#2b6ff8}
 
-.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:38px 24px 96px}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:28px 24px 88px}
 
-/* Hero */
-.hero{margin-bottom:28px}
-.kicker-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+/* Compact High-Signal Hero */
+.hero{margin-bottom:22px}
+.kicker-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .kicker{
-  display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;
   background:var(--amber-soft);border:1px solid rgba(251,191,36,.35);
   color:#fde68a;font:600 11.5px/1.3 'Inter','Vazirmatn',sans-serif;
 }
-.kicker i{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber)}
-.meta-chip{
-  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
-  background:rgba(255,255,255,.04);border:1px solid var(--hair);
-  color:var(--mute);font-size:12px;font-weight:500;
+.kicker i{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.src-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;
+  background:rgba(22,94,246,.12);border:1px solid rgba(87,193,255,.28);
+  color:#dbe8ff;font-size:11.5px;font-weight:500;
 }
-.meta-chip strong{color:var(--ink);font-weight:600}
+.src-pill strong{color:#fff}
 h1{
-  margin:0 0 12px;font-size:36px;line-height:1.28;font-weight:800;letter-spacing:-.4px;
+  margin:0 0 8px;font-size:32px;line-height:1.26;font-weight:800;letter-spacing:-.4px;
   background:linear-gradient(180deg,#ffffff 0%,#cfd9e6 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.lead{margin:0;font-size:15.5px;line-height:1.85;color:var(--body);max-width:840px}
+.verdict{
+  margin:0;font-size:15px;line-height:1.75;color:var(--body);max-width:860px;
+}
+.verdict strong{color:var(--ink)}
 
-/* KPI Category Breakdown */
-.kpi-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0 22px;
+/* Immediate 3-Column Urgent Decisions Strip (Visible Above the Fold!) */
+.urgent-wrap{
+  margin-top:18px;padding:16px 18px;border-radius:16px;
+  background:linear-gradient(160deg, rgba(251,191,36,.09) 0%, rgba(22,94,246,.07) 100%);
+  border:1px solid rgba(251,191,36,.32);
 }
-.kcard{
-  padding:18px 20px;border-radius:16px;text-decoration:none;color:inherit;
-  background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.018) 100%);
-  border:1px solid var(--hair);display:flex;flex-direction:column;gap:6px;
-  transition:transform .16s,border-color .16s;
-}
-.kcard:hover{transform:translateY(-2px);border-color:var(--hair2)}
-.kcard.red{border-top:2px solid var(--red)}
-.kcard.amb{border-top:2px solid var(--amber)}
-.kcard.blu{border-top:2px solid var(--blue)}
-.kcard-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.kcard-num{font-size:26px;font-weight:800;color:var(--ink);line-height:1.15}
-.kcard-pct{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.06);color:var(--ink)}
-.kcard-title{font-size:15px;font-weight:700;color:var(--ink)}
-.kcard-owner{font-size:12.5px;color:var(--mute)}
-
-/* Key Highlights + Management Decisions */
-.exec-cols{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;margin-bottom:28px}
-.box{
-  padding:20px 22px;border-radius:16px;
-  background:linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,.016) 100%);
-  border:1px solid var(--hair);
-}
-.box.decisions{
-  background:linear-gradient(160deg, rgba(251,191,36,.10) 0%, rgba(22,94,246,.08) 100%);
-  border-color:rgba(251,191,36,.34);
-  border-inline-start:3px solid var(--amber);
-}
-.box-h{
-  display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin:0 0 12px;font-size:16px;font-weight:800;color:var(--ink);
-}
-.box ul,.box ol{margin:0;padding:0 18px 0 0;font-size:14px;line-height:1.82}
-.box li{margin-bottom:7px}
-.box li:last-child{margin-bottom:0}
-.box strong{color:var(--ink)}
-
-/* Filter Strip */
-.controls{
-  position:sticky;top:60px;z-index:30;
-  margin:0 0 28px;padding:11px 16px;border-radius:14px;
-  background:rgba(13,15,20,.92);border:1px solid var(--hair2);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+.urgent-head{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;
 }
-.pill-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.fpill{
-  display:inline-flex;align-items:center;gap:5px;height:31px;padding:0 12px;border-radius:999px;
-  border:1px solid var(--hair2);background:rgba(255,255,255,.03);color:var(--body);
-  font:600 12px/1 'Vazirmatn',sans-serif;cursor:pointer;transition:all .15s;
+.urgent-head h2{margin:0;font-size:15.5px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px}
+.urgent-note{font-size:11.5px;color:var(--mute)}
+.urgent-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.u-card{
+  padding:13px 15px;border-radius:12px;
+  background:rgba(7,8,10,.62);border:1px solid var(--hair);
+  display:flex;flex-direction:column;gap:5px;cursor:pointer;text-align:right;
+  transition:border-color .15s,transform .15s;
 }
-.fpill:hover{color:var(--ink);border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.07)}
-.fpill.on{background:#f4f4f6;color:#07080a;border-color:#f4f4f6}
+.u-card:hover{border-color:rgba(251,191,36,.5);transform:translateY(-2px)}
+.u-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.u-num{font-size:11px;font-weight:800;color:#fde68a;background:var(--amber-soft);padding:2px 8px;border-radius:999px}
+.u-pg{font-size:11px;color:var(--mute)}
+.u-card strong{font-size:13.5px;color:var(--ink);line-height:1.45}
+.u-card p{margin:0;font-size:12.5px;color:var(--body);line-height:1.68}
 
-/* Sections */
-.cat-sec{margin-bottom:44px;scroll-margin-top:126px}
-.sec-head{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--hair2);
+/* Sticky Role-Based Tab Bar */
+.tabs-bar{
+  position:sticky;top:56px;z-index:30;
+  margin:22px 0 22px;padding:8px 10px;border-radius:14px;
+  background:rgba(13,15,20,.94);border:1px solid var(--hair2);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
 }
-.sec-head h2{margin:0;font-size:22px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.sec-sub{margin:0 0 18px;font-size:14px;color:var(--mute)}
+.tab-list{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tbtn{
+  display:inline-flex;align-items:center;gap:6px;height:35px;padding:0 14px;border-radius:10px;
+  border:1px solid transparent;background:transparent;color:var(--body);
+  font:700 12.5px/1 'Vazirmatn',sans-serif;cursor:pointer;transition:all .15s;
+}
+.tbtn:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.tbtn.on{background:#f4f4f6;color:#07080a}
+.tbtn .cnt{
+  font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px;
+  background:rgba(255,255,255,.1);color:var(--ink);
+}
+.tbtn.on .cnt{background:rgba(7,8,10,.14);color:#07080a}
+.all-btn{
+  display:inline-flex;align-items:center;gap:5px;height:33px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--hair2);background:rgba(255,255,255,.03);color:var(--mute);
+  font:600 11.5px/1 'Vazirmatn',sans-serif;cursor:pointer;transition:all .15s;
+}
+.all-btn:hover{color:var(--ink);border-color:rgba(255,255,255,.32)}
+.all-btn.on{background:var(--brand);border-color:var(--brand);color:#fff}
 
-/* Cards & Tables */
+/* Tab Panels */
+.panel{display:none;animation:fadeIn .18s ease}
+.panel.active{display:block}
+body.show-all .panel{display:block;margin-bottom:40px}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+/* Section Headers inside panels */
+.phead{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--hair);
+}
+.phead h2{margin:0;font-size:19px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.phead-sub{font-size:12.5px;color:var(--mute)}
+
+/* Category Cards (Overview) */
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.ccard{
+  padding:16px 18px;border-radius:14px;text-align:right;cursor:pointer;
+  background:linear-gradient(180deg, rgba(255,255,255,.045) 0%, rgba(255,255,255,.016) 100%);
+  border:1px solid var(--hair);color:inherit;font:inherit;
+  display:flex;flex-direction:column;gap:5px;transition:all .16s;
+}
+.ccard:hover{transform:translateY(-2px);border-color:var(--hair2);background:rgba(255,255,255,.06)}
+.ccard.red{border-top:2px solid var(--red)}
+.ccard.amb{border-top:2px solid var(--amber)}
+.ccard.blu{border-top:2px solid var(--blue)}
+.ccard-top{display:flex;align-items:baseline;justify-content:space-between}
+.ccard-num{font-size:22px;font-weight:800;color:var(--ink)}
+.ccard-pct{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--ink)}
+.ccard-title{font-size:14.5px;font-weight:700;color:var(--ink)}
+.ccard-owner{font-size:12px;color:var(--mute)}
+.ccard-go{margin-top:4px;font-size:12px;font-weight:700;color:var(--blue)}
+
+/* 4-Step Execution Grid */
+.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.step-card{
+  padding:15px 16px;border-radius:14px;
+  background:rgba(255,255,255,.028);border:1px solid var(--hair);
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.step-card.now{border-color:rgba(52,211,153,.38);background:rgba(52,211,153,.05)}
+.step-num{font-size:11px;font-weight:800;color:#93c5fd;margin-bottom:4px}
+.step-card.now .step-num{color:#6ee7b7}
+.step-title{font-size:14.5px;font-weight:800;color:var(--ink);margin:0 0 5px}
+.step-desc{font-size:12.8px;color:var(--body);line-height:1.68;margin:0}
+.step-owner{padding-top:8px;border-top:1px solid var(--hair);font-size:11.5px;color:var(--mute);font-weight:600}
+
+/* Cards & Compact Side-by-Side Media Layout */
 .card{
-  margin-bottom:18px;padding:20px 22px;border-radius:16px;
+  margin-bottom:14px;padding:18px 20px;border-radius:15px;
   background:linear-gradient(180deg, rgba(255,255,255,.038) 0%, rgba(255,255,255,.015) 100%);
   border:1px solid var(--hair);
 }
 .card-h{
   display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
-  margin-bottom:12px;
+  margin-bottom:10px;
 }
-.card-h h3{margin:0;font-size:17px;font-weight:800;color:var(--ink)}
-.badges{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.card-h h3{margin:0;font-size:16px;font-weight:800;color:var(--ink)}
+.split-media{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start}
+
+.badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .badge{
-  display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
-  font-size:11.5px;font-weight:700;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:700;white-space:nowrap;
 }
 .badge.crit{background:var(--red-soft);color:#fca5a5;border:1px solid rgba(248,113,113,.38)}
 .badge.high{background:var(--amber-soft);color:#fde68a;border:1px solid rgba(251,191,36,.38)}
@@ -210,86 +242,66 @@ h1{
 .badge.mute{background:rgba(255,255,255,.05);color:var(--mute);border:1px solid var(--hair)}
 
 .table-wrap{
-  overflow-x:auto;border-radius:12px;border:1px solid var(--hair);
-  background:rgba(7,8,10,.45);margin:12px 0;
+  overflow-x:auto;border-radius:11px;border:1px solid var(--hair);
+  background:rgba(7,8,10,.45);margin:8px 0;
 }
-table{width:100%;border-collapse:collapse;font-size:13.5px}
-th,td{padding:11px 14px;text-align:right;border-bottom:1px solid var(--hair);vertical-align:top}
+table{width:100%;border-collapse:collapse;font-size:13.2px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--hair);vertical-align:top}
 th{background:rgba(255,255,255,.04);color:var(--ink);font-weight:700;white-space:nowrap}
 tr:last-child td{border-bottom:0}
 td strong{color:var(--ink)}
 .ltr{direction:ltr;display:inline-block;font-family:'Inter','Vazirmatn',sans-serif}
 code{
-  padding:2px 6px;border-radius:6px;background:rgba(255,255,255,.07);
-  border:1px solid var(--hair);color:#dbe8ff;font-size:12.5px;direction:ltr;display:inline-block;
+  padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.07);
+  border:1px solid var(--hair);color:#dbe8ff;font-size:12px;direction:ltr;display:inline-block;
 }
+.arrow-cell{color:#6ee7b7;font-weight:700}
 
 .rec-bar{
-  margin-top:12px;padding:11px 14px;border-radius:11px;
+  margin-top:10px;padding:10px 13px;border-radius:10px;
   background:rgba(22,94,246,.10);border:1px solid rgba(22,94,246,.32);
   border-inline-start:3px solid var(--brand);
-  font-size:13.5px;color:#dbe8ff;line-height:1.75;
+  font-size:13px;color:#dbe8ff;line-height:1.7;
 }
 .rec-bar strong{color:#fff}
 .note-bar{
-  margin-top:10px;padding:10px 14px;border-radius:11px;
+  margin-top:8px;padding:9px 13px;border-radius:10px;
   background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.28);
-  font-size:13px;color:#a7f3d0;line-height:1.7;
-}
-.cause-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.cause-item{
-  padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--hair);
-  font-size:13px;line-height:1.75;
-}
-.cause-item strong{color:var(--ink);display:block;margin-bottom:3px}
-
-/* Steps Grid */
-.steps-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.step-card{
-  padding:16px;border-radius:14px;
-  background:rgba(255,255,255,.028);border:1px solid var(--hair);
-  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
-}
-.step-card.now{border-color:rgba(52,211,153,.38);background:rgba(52,211,153,.05)}
-.step-num{font-size:11.5px;font-weight:800;color:#93c5fd;margin-bottom:4px}
-.step-card.now .step-num{color:#6ee7b7}
-.step-title{font-size:15px;font-weight:800;color:var(--ink);margin:0 0 6px}
-.step-desc{font-size:13px;color:var(--body);line-height:1.72;margin:0}
-.step-owner{
-  padding-top:8px;border-top:1px solid var(--hair);
-  font-size:12px;color:var(--mute);font-weight:600;
+  font-size:12.8px;color:#a7f3d0;line-height:1.68;
 }
 
-.scope-box{
-  margin-top:24px;padding:18px 20px;border-radius:14px;
-  background:rgba(255,255,255,.02);border:1px dashed var(--hair2);
-  font-size:13px;color:var(--mute);
-}
-.scope-box strong{color:var(--ink)}
-.scope-box ul{margin:8px 0 0;padding:0 18px 0 0;line-height:1.8}
-
-/* Evidence Figures + Lightbox */
+/* Compact Thumbnail Figures (Zero Vertical Bloat — Click for Full Lightbox) */
 .fig{
-  margin:14px 0 4px;border-radius:12px;overflow:hidden;
+  margin:0;border-radius:11px;overflow:hidden;
   border:1px solid var(--hair2);background:#0c0f16;cursor:zoom-in;
   transition:border-color .15s,transform .15s;
 }
-.fig:hover{border-color:rgba(87,193,255,.55)}
-.fig img{display:block;width:100%;max-height:420px;object-fit:contain;background:#0b0e14}
+.fig:hover{border-color:rgba(87,193,255,.6);transform:translateY(-1px)}
+.fig img{display:block;width:100%;height:195px;object-fit:cover;object-position:top center;background:#0b0e14}
+.fig.contain img{object-fit:contain;padding:4px}
 .fig figcaption{
-  padding:9px 13px;font-size:12px;color:var(--mute);background:rgba(255,255,255,.03);
-  border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:7px 10px;font-size:11.5px;color:var(--mute);background:rgba(255,255,255,.03);
+  border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;gap:8px;
 }
-.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.fig-grid .fig{margin:0}
-.fig-grid .fig img{height:250px;object-fit:contain}
-.source-banner{
-  margin-top:18px;padding:14px 18px;border-radius:14px;
-  background:linear-gradient(135deg, rgba(22,94,246,.12) 0%, rgba(167,139,250,.08) 100%);
-  border:1px solid rgba(87,193,255,.28);border-inline-start:3px solid var(--brand);
-  font-size:13.5px;line-height:1.8;color:#dbe8ff;
+.fig-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.mini-box{
+  padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.025);border:1px solid var(--hair);
+  font-size:13px;line-height:1.72;
 }
-.source-banner strong{color:#fff}
+.mini-box strong{color:var(--ink);display:block;margin-bottom:3px}
+
+/* Collapsible Scope */
+details.scope{
+  margin-top:14px;padding:12px 16px;border-radius:12px;
+  background:rgba(255,255,255,.02);border:1px dashed var(--hair2);
+  font-size:12.8px;color:var(--mute);
+}
+details.scope summary{cursor:pointer;font-weight:700;color:var(--ink);list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.scope ul{margin:10px 0 0;padding:0 18px 0 0;line-height:1.75}
+
+/* Lightbox */
 .lb{
   position:fixed;inset:0;z-index:90;background:rgba(4,5,8,.92);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
@@ -317,30 +329,29 @@ code{
 .scroll-top:hover{background:var(--brand);border-color:var(--brand);color:#fff}
 
 .footer{
-  position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:22px 24px 40px;
+  position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:20px 24px 36px;
   border-top:1px solid var(--hair);display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--mute);
+  flex-wrap:wrap;gap:10px;font-size:12px;color:var(--mute);
 }
 .footer b{color:var(--ink)}
 
-.hidden-sec{display:none!important}
-
-@media(max-width:920px){
-  .kpi-grid,.exec-cols,.cause-grid,.fig-grid{grid-template-columns:1fr}
+@media(max-width:940px){
+  .urgent-grid,.cat-grid,.split-media,.two-col,.fig-grid{grid-template-columns:1fr}
   .steps-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:640px){
-  .wrap{padding:24px 14px 72px}
-  h1{font-size:25px}
-  .controls{position:static}
+  .wrap{padding:20px 14px 72px}
+  h1{font-size:24px}
+  .tabs-bar{position:static}
   .steps-grid{grid-template-columns:1fr}
-  .nav-links{display:none}
-  .card,.box{padding:16px}
+  .top-meta{display:none}
+  .card{padding:15px}
 }
 @media print{
-  .topbar,.controls,.scroll-top,.toast{display:none!important}
+  .topbar,.tabs-bar,.scroll-top,.toast,.lb{display:none!important}
+  .panel{display:block!important;margin-bottom:28px}
   body{background:#fff;color:#111}
-  .card,.box,.kcard,.step-card,.table-wrap{border-color:#ddd;background:#fff;color:#111;break-inside:avoid}
+  .card,.u-card,.ccard,.step-card,.table-wrap,.urgent-wrap{border-color:#ddd;background:#fff;color:#111;break-inside:avoid}
   th{background:#f5f5f5;color:#111}
 }
 </style>
@@ -354,12 +365,9 @@ code{
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
       <span>مرکز گزارش‌ها</span>
     </a>
-    <div class="nav-links">
-      <a href="#summary">خلاصه و تصمیم‌ها</a>
-      <a href="#cat-content">۱. محتوا (۱۱)</a>
-      <a href="#cat-links">۲. لینک‌ها (۶)</a>
-      <a href="#cat-ux">۳. طراحی و UX (۹)</a>
-      <a href="#execution">ترتیب اجرا</a>
+    <div class="top-meta">
+      <span><strong>DeltaFX</strong> · ۲۶ ایراد بررسی‌شده</span>
+      <span>۱۰ دی ۱۴۰۵ (31 Dec 2026)</span>
     </div>
     <div class="act-btns">
       <button type="button" class="abtn" onclick="window.print()">
@@ -379,274 +387,100 @@ code{
 </nav>
 
 <main class="wrap">
-  <header class="hero" id="summary">
+  <header class="hero">
     <div class="kicker-row">
-      <span class="kicker"><i></i>DeltaFX · Website Audit · صحت‌سنجی و پاسخ Product.Design</span>
-      <span class="meta-chip">مرجع تحلیل: <strong>گزارش آقای کیانوش آصفی (۳۰ دسامبر ۲۰۲۶)</strong></span>
-      <span class="meta-chip">تیم بررسی‌کننده: <strong>Product.Design</strong></span>
-      <span class="meta-chip">تاریخ: <strong>۱۰ دی ۱۴۰۵</strong> (31 Dec 2026)</span>
+      <span class="kicker"><i></i>DeltaFX · Website Audit</span>
+      <span class="src-pill">مرجع: <strong>گزارش بنچمارک آقای کیانوش آصفی</strong> (۳۰ دسامبر ۲۰۲۶) · صحت‌سنجی توسط <strong>Product.Design</strong></span>
     </div>
     <h1>گزارش بررسی وب‌سایت DeltaFX</h1>
-    <p class="lead">
+    <p class="verdict">
       امکانات اصلی سایت موجود است، ولی بعضی اطلاعات با هم نمی‌خوانند و بعضی دکمه‌ها کاربر را به جای اشتباه می‌برند. <strong>فوری‌ترین کار اصلاح اطلاعات متناقض است و بعد از آن، اصلاح لینک‌ها.</strong>
     </p>
-    <div class="source-banner">
-      <strong>مبنای این گزارش:</strong> این سند بر اساس فایل گزارش بنچمارک ارسالی توسط <strong>آقای کیانوش آصفی</strong> (<em>DeltaFX website &amp; digital experience — مقایسه با XM، Exness، HFM و Deriv در ۳۰ دسامبر ۲۰۲۶</em>) تهیه شده است. تیم <strong>Product.Design</strong> تمامی موارد مطرح‌شده در آن گزارش را روی وب‌سایت فعلی DeltaFX <strong>صحت‌سنجی</strong> کرد، به <strong>۲۶ مورد مجزا</strong> در ۳ دسته شفاف تفکیک نمود و پاسخ و برنامه اجرایی خود را به‌صورت رسمی ثبت کرده است.
-    </div>
 
-    <div class="kpi-grid">
-      <a class="kcard red" href="#cat-content">
-        <div class="kcard-top"><span class="kcard-num">۱۱ ایراد</span><span class="kcard-pct">۴۲٪</span></div>
-        <div class="kcard-title">دسته ۱: محتوا و اطلاعات</div>
-        <div class="kcard-owner">شامل هر ۷ ایراد بحرانی · مسئول: محصول، Compliance و مارکتینگ</div>
-      </a>
-      <a class="kcard amb" href="#cat-links">
-        <div class="kcard-top"><span class="kcard-num">۶ ایراد</span><span class="kcard-pct">۲۳٪</span></div>
-        <div class="kcard-title">دسته ۲: مسیر دکمه‌ها و لینک‌ها</div>
-        <div class="kcard-owner">همگی تأییدشده با اولویت بالا · مسئول: فرانت‌اند و CRM</div>
-      </a>
-      <a class="kcard blu" href="#cat-ux">
-        <div class="kcard-top"><span class="kcard-num">۹ ایراد</span><span class="kcard-pct">۳۵٪</span></div>
-        <div class="kcard-title">دسته ۳: طراحی و تجربه کاربری</div>
-        <div class="kcard-owner">۴ مورد آماده شروع فوری، ۵ مورد وابسته به تایید · مسئول: تیم دیزاین</div>
-      </a>
-    </div>
-
-    <div class="exec-cols">
-      <div class="box">
-        <h2 class="box-h"><span>۳ نکته کلیدی برای جمع‌بندی سریع</span></h2>
-        <ul>
-          <li><strong>هر ۷ ایراد بحرانی از جنس محتواست:</strong> اصلاح آن‌ها به عدد و متن تأییدشده نیاز دارد و صرفاً با طراحی حل نمی‌شود.</li>
-          <li><strong>هر ۶ ایراد مسیر بدون طراحی جدید قابل حل‌اند:</strong> با اصلاح لینک یا تنظیمات فرانت‌اند/CRM سریع برطرف می‌شوند.</li>
-          <li><strong>دو مورد گزارش با اصلاح پذیرفته می‌شود:</strong> ناوبری (تراکم ۱۸ لینک زیر <code>Trading</code>) و راهنمای پرداخت (تجمیع اطلاعات پراکنده در یک صفحه).</li>
-        </ul>
+    <!-- 3 Urgent Items — Immediately scannable side-by-side -->
+    <section class="urgent-wrap" aria-label="۳ مورد فوری">
+      <div class="urgent-head">
+        <h2><span>۳ مورد فوری نیازمند تأیید و تصمیم</span><span class="badge crit">اولویت اول</span></h2>
+        <span class="urgent-note">شماره صفحه‌ها مربوط به گزارش PDF است · برای جزئیات روی هر کارت کلیک کنید</span>
       </div>
-
-      <div class="box decisions">
-        <h2 class="box-h"><span>۳ مورد فوری نیازمند تأیید و تصمیم</span><span class="badge high">اولویت اول</span></h2>
-        <ol>
-          <li><strong>مشخصات حساب‌ها یکدست نیست (ص ۵):</strong> حداقل واریز، اهرم <code>Premium</code>، اسپرد <code>DeltaFix</code> و پشتیبانی شخصی در جدول و متن صفحه حساب‌ها متفاوت نوشته شده‌اند. عددهای نهایی باید تأیید و همه‌جا یکسان شوند.</li>
-          <li><strong>متن‌های حقوقی با هم نمی‌خوانند (ص ۶):</strong> ادعای «بدون Slippage» با بند <code>5.4</code> قوانین سایت تناقض دارد. متن جلوگیری از موجودی منفی هم با هشدار ریسک پایین سایت هم‌راستا نیست. شرکت طرف قرارداد و دامنه مجوز نیز باید روشن‌تر معرفی شوند.</li>
-          <li><strong>کد معرف <code>260596</code> از قبل در فرم ثبت‌نام ثبت شده است (ص ۷):</strong> کاربری که بدون معرف وارد سایت می‌شود هم این کد را می‌بیند و ممکن است سردرگم شود. مسیر ثبت‌نام مستقیم باید از مسیر معرف (IB) جدا شود.</li>
-        </ol>
-        <div style="margin-top:10px;font-size:12px;color:var(--mute)">شماره صفحه‌ها مربوط به گزارش PDF است.</div>
+      <div class="urgent-grid">
+        <button type="button" class="u-card" onclick="openTab('content','card-accounts')">
+          <div class="u-top"><span class="u-num">مورد ۱</span><span class="u-pg">ص ۵ PDF</span></div>
+          <strong>مشخصات حساب‌ها یکدست نیست</strong>
+          <p>حداقل واریز، اهرم <code>Premium</code>، اسپرد <code>DeltaFix</code> و پشتیبانی شخصی در جدول و متن صفحه حساب‌ها متفاوت نوشته شده‌اند. عددهای نهایی باید تأیید و همه‌جا یکسان شوند.</p>
+        </button>
+        <button type="button" class="u-card" onclick="openTab('content','card-legal')">
+          <div class="u-top"><span class="u-num">مورد ۲</span><span class="u-pg">ص ۶ PDF</span></div>
+          <strong>متن‌های حقوقی با هم نمی‌خوانند</strong>
+          <p>ادعای «بدون Slippage» با بند <code>5.4</code> قوانین تناقض دارد. متن جلوگیری از موجودی منفی با هشدار ریسک پایین سایت هم‌راستا نیست. شرکت طرف قرارداد و دامنه مجوز باید روشن‌تر معرفی شوند.</p>
+        </button>
+        <button type="button" class="u-card" onclick="openTab('links','card-links-table')">
+          <div class="u-top"><span class="u-num">مورد ۳</span><span class="u-pg">ص ۷ PDF</span></div>
+          <strong>کد معرف 260596 از قبل در فرم ثبت‌نام است</strong>
+          <p>کاربری که بدون معرف وارد سایت می‌شود هم این کد را می‌بیند و ممکن است سردرگم شود. مسیر ثبت‌نام مستقیم باید از مسیر معرف (IB) جدا شود.</p>
+        </button>
       </div>
-    </div>
+    </section>
   </header>
 
-  <div class="controls" aria-label="فیلتر بخش‌های گزارش">
-    <div class="pill-group" id="cat-filters">
-      <button type="button" class="fpill on" data-cat="all">همه دسته‌ها (۲۶)</button>
-      <button type="button" class="fpill" data-cat="content">۱. محتوا و اطلاعات (۱۱)</button>
-      <button type="button" class="fpill" data-cat="links">۲. مسیر و لینک‌ها (۶)</button>
-      <button type="button" class="fpill" data-cat="ux">۳. طراحی و UX (۹)</button>
+  <!-- Role-Based Tab Navigation (No Endless Scrolling!) -->
+  <div class="tabs-bar" role="tablist" aria-label="بخش‌های گزارش">
+    <div class="tab-list">
+      <button type="button" class="tbtn on" role="tab" data-tab="overview">نمای کلی و مسیر اجرا <span class="cnt">۴ گام</span></button>
+      <button type="button" class="tbtn" role="tab" data-tab="content">۱. محتوا و اطلاعات <span class="cnt">۱۱</span></button>
+      <button type="button" class="tbtn" role="tab" data-tab="links">۲. مسیر و لینک‌ها <span class="cnt">۶</span></button>
+      <button type="button" class="tbtn" role="tab" data-tab="ux">۳. طراحی و UX <span class="cnt">۹</span></button>
     </div>
-    <button type="button" class="fpill" id="quick-toggle">فقط موارد بدون پیش‌نیاز در UX (۴)</button>
+    <button type="button" class="all-btn" id="all-toggle">نمایش همه یکجا</button>
   </div>
 
-  <!-- CATEGORY 1 -->
-  <section class="cat-sec" id="cat-content" data-cat="content">
-    <div class="sec-head">
-      <h2><span>دسته ۱: محتوا و اطلاعات</span> <span class="badge crit">۱۱ ایراد · ۴۲٪</span></h2>
-      <span class="badge mute">مسئول: محصول، Compliance و مارکتینگ</span>
+  <!-- TAB 0: OVERVIEW & EXECUTION ROADMAP -->
+  <section class="panel active" id="panel-overview" data-panel="overview">
+    <div class="phead">
+      <h2>تفکیک ۲۶ ایراد بر اساس تیم مسئول</h2>
+      <span class="phead-sub">روی هر دسته کلیک کنید تا مستقیم وارد فهرست همان تیم شوید</span>
     </div>
-    <p class="sec-sub">سایت درباره چند موضوع کلیدی دو حرف متفاوت می‌زند. این ایرادها باید توسط صاحبان محتوا اصلاح شوند و تیم دیزاین نتیجه تأییدشده را درست نمایش دهد.</p>
 
-    <article class="card">
-      <div class="card-h">
-        <h3>۱.۱ مشخصات حساب‌ها (۴ تناقض روی یک صفحه)</h3>
-        <div class="badges"><span class="badge crit">اولویت بحرانی</span><span class="badge mute">PDF ص ۵</span></div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>موضوع</th><th>جدول حساب‌ها</th><th>متن همان صفحه</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>حداقل واریز</strong></td><td>از ۵۰ دلار</td><td>۱۰ دلار</td></tr>
-            <tr><td><strong>اهرم حساب Premium</strong></td><td>تا <span class="ltr">1:1000</span></td><td>تا <span class="ltr">1:500</span></td></tr>
-            <tr><td><strong>اسپرد حساب DeltaFix</strong></td><td>شناور، از ۲ پیپ</td><td>ثابت</td></tr>
-            <tr><td><strong>مدیر حساب شخصی</strong></td><td>هیچ حسابی ندارد</td><td>حساب‌های Premium و Master دارند</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="rec-bar"><strong>پیشنهاد:</strong> تیم محصول یک جدول مرجع تأییدشده بسازد و تمام صفحه‌های سایت از همان منبع واحد استفاده کنند.</div>
-      <figure class="fig" data-lb="fig1_accounts" data-cap="تصویر ۱: جدول فعلی حساب‌ها — کادر ۱ اهرم و حداقل واریز را نشان می‌دهد و کادر ۲ پنجره چت را که روی داده‌ها افتاده است (منبع: گزارش آقای کیانوش آصفی، ص ۴)">
-        <img data-img="fig1_accounts" alt="جدول فعلی حساب‌های DeltaFX">
-        <figcaption><span>تصویر ۱: جدول فعلی حساب‌ها (کادر ۱: اهرم و حداقل واریز · کادر ۲: افتادن پنجره چت روی داده‌ها)</span><span>بزرگ‌نمایی ↗</span></figcaption>
-      </figure>
-    </article>
-
-    <article class="card">
-      <div class="card-h">
-        <h3>۱.۲ اعتماد و رگولاتوری (۳ تناقض حقوقی)</h3>
-        <div class="badges"><span class="badge crit">اولویت بحرانی</span><span class="badge mute">PDF ص ۶</span></div>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>موضوع</th><th>یک بخش سایت می‌گوید</th><th>بخش دیگر می‌گوید</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>Slippage (تفاوت قیمت سفارش و اجرا)</strong></td><td>معامله بدون Slippage است</td><td>بند 5.4 قوانین: قیمت اجرا ممکن است فرق کند</td></tr>
-            <tr><td><strong>موجودی منفی</strong></td><td>سامانه‌ها به جلوگیری از موجودی منفی کمک می‌کنند</td><td>زیان می‌تواند از سرمایه اولیه بیشتر شود</td></tr>
-            <tr><td><strong>نهاد طرف قرارداد</strong></td><td>صفحه رگولاتوری فقط مجوز AOFA را معرفی می‌کند</td><td>شرکت ثبت‌شده در Saint Lucia در پایین صفحه‌ها آمده است</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note-bar"><strong>نکته راستی‌آزمایی:</strong> خود مجوز در رجیستر <strong>AOFA</strong> فعال و تا <strong>۲۰ اکتبر ۲۰۲۷</strong> معتبر است. ایراد در نحوه توضیح و هماهنگی متن‌هاست، نه در وجود مجوز.</div>
-      <div class="rec-bar"><strong>پیشنهاد:</strong> تیم Compliance یک متن واحد و رسمی برای این سه موضوع تأیید کند.</div>
-    </article>
-
-    <article class="card">
-      <div class="card-h">
-        <h3>۱.۳ صفحه همکاری IB (۳ ایراد)</h3>
-        <div class="badges"><span class="badge high">اولویت بالا</span><span class="badge mute">PDF ص ۹</span></div>
-      </div>
-      <ul style="margin:0;padding:0 18px 0 0;font-size:14px;line-height:1.85">
-        <li>نرخ کمیسیون و زمان پرداخت مشخص نیست (رقبایی مثل <strong>HFM، XM و Deriv</strong> بخشی از این اطلاعات را عمومی منتشر کرده‌اند).</li>
-        <li>رقم <strong>«۲٫۳ میلیارد دلار پرداختی به شرکا»</strong> منبع و بازه زمانی مشخصی ندارد.</li>
-        <li>کلمه <strong>«تست»</strong> و غلط املایی <code>Number olf IBs</code> هنوز روی صفحه زنده دیده می‌شود.</li>
-      </ul>
-      <div class="rec-bar"><strong>پیشنهاد:</strong> متن تستی و غلط املایی همین حالا حذف/اصلاح شود. نرخ‌ها و رقم پرداختی پس از تأیید تیم IB منتشر گردد.</div>
-      <figure class="fig" data-lb="fig2_ib" data-cap="تصویر ۲: دو بخش از صفحه IB — غلط املایی Number olf IBs، رقم بدون توضیح $2.3B و کلمه «تست» (سایت DeltaFX، ۳۱ دسامبر ۲۰۲۶)">
-        <img data-img="fig2_ib" alt="صفحه همکاری IB وب‌سایت DeltaFX">
-        <figcaption><span>تصویر ۲: دو بخش از صفحه IB (غلط املایی Number olf IBs، رقم $2.3B بدون توضیح و کلمه «تست»)</span><span>بزرگ‌نمایی ↗</span></figcaption>
-      </figure>
-    </article>
-
-    <article class="card">
-      <div class="card-h">
-        <h3>۱.۴ پیام صفحه اصلی (۱ ایراد)</h3>
-        <div class="badges"><span class="badge mute">PDF ص ۲</span></div>
-      </div>
-      <p style="margin:0;font-size:14px">تیتر فعلی <code>Built for Exceptional Standards</code> بیش از حد کلی است و مزیت مشخصی را به کاربر منتقل نمی‌کند.</p>
-      <div class="rec-bar"><strong>پیشنهاد:</strong> تیم مارکتینگ یک مزیت واقعی و قابل اثبات را جایگزین کند.</div>
-      <figure class="fig" data-lb="fig3_home" data-cap="تصویر ۳: صفحه اصلی فعلی DeltaFX — کادر ۱ تیتر کلی است و کادر ۲ دکمه Explore Trading Conditions که به صفحه ورود می‌رود (منبع: گزارش آقای کیانوش آصفی، ص ۲)">
-        <img data-img="fig3_home" alt="صفحه اصلی فعلی DeltaFX">
-        <figcaption><span>تصویر ۳: صفحه اصلی فعلی DeltaFX (کادر ۱: تیتر کلی · کادر ۲: دکمه‌ای که به صفحه ورود می‌رود)</span><span>بزرگ‌نمایی ↗</span></figcaption>
-      </figure>
-    </article>
-  </section>
-
-  <!-- CATEGORY 2 -->
-  <section class="cat-sec" id="cat-links" data-cat="links">
-    <div class="sec-head">
-      <h2><span>دسته ۲: مسیر دکمه‌ها و لینک‌ها</span> <span class="badge high">۶ ایراد · ۲۳٪</span></h2>
-      <span class="badge mute">مسئول: فرانت‌اند و CRM (با تعیین مقصد توسط دیزاین)</span>
+    <div class="cat-grid">
+      <button type="button" class="ccard red" onclick="openTab('content')">
+        <div class="ccard-top"><span class="ccard-num">۱۱ ایراد</span><span class="ccard-pct">۴۲٪</span></div>
+        <div class="ccard-title">۱. محتوا و اطلاعات</div>
+        <div class="ccard-owner">هر ۷ ایراد بحرانی اینجا هستند · محصول، Compliance و مارکتینگ</div>
+        <div class="ccard-go">مشاهده موارد ←</div>
+      </button>
+      <button type="button" class="ccard amb" onclick="openTab('links')">
+        <div class="ccard-top"><span class="ccard-num">۶ ایراد</span><span class="ccard-pct">۲۳٪</span></div>
+        <div class="ccard-title">۲. مسیر دکمه‌ها و لینک‌ها</div>
+        <div class="ccard-owner">همگی اولویت بالا، بدون نیاز به طراحی جدید · فرانت‌اند و CRM</div>
+        <div class="ccard-go">مشاهده موارد ←</div>
+      </button>
+      <button type="button" class="ccard blu" onclick="openTab('ux')">
+        <div class="ccard-top"><span class="ccard-num">۹ ایراد</span><span class="ccard-pct">۳۵٪</span></div>
+        <div class="ccard-title">۳. طراحی و تجربه کاربری</div>
+        <div class="ccard-owner">۴ مورد آماده شروع فوری، ۵ مورد وابسته به تایید · تیم دیزاین</div>
+        <div class="ccard-go">مشاهده موارد ←</div>
+      </button>
     </div>
-    <p class="sec-sub">چهار لینک کاربر را به صفحه اشتباه می‌برند و دو مقدار از پیش پرشده در فرم ثبت‌نام باعث ابهام می‌شوند. هر ۶ مورد تأیید شده و اولویت بالا دارند.</p>
 
-    <article class="card">
-      <div class="table-wrap" style="margin-top:0">
-        <table>
-          <thead>
-            <tr><th>مورد</th><th>وضعیت فعلی (الان)</th><th>مقصد / رفتار صحیح</th><th>صفحه PDF</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>دکمه <code>Explore Trading Conditions</code></strong></td><td>صفحه ورود</td><td><strong>صفحه عمومی حساب‌ها</strong></td><td>۲ و ۳</td></tr>
-            <tr><td><strong>دکمه <code>Open Your Account</code></strong></td><td>صفحه ورود</td><td><strong>صفحه ثبت‌نام</strong></td><td>۳</td></tr>
-            <tr><td><strong>لینک MT5 برای Mac</strong></td><td>صفحه MT4</td><td><strong>صفحه MT5</strong></td><td>۱۰</td></tr>
-            <tr><td><strong>لینک MT5 برای Linux</strong></td><td>صفحه MT4</td><td><strong>صفحه MT5</strong></td><td>۱۰</td></tr>
-            <tr><td><strong>کد معرف در ثبت‌نام</strong></td><td>کد <code>260596</code> از قبل ثبت شده</td><td><strong>بدون کد</strong>، مگر کاربر با لینک معرف آمده باشد</td><td>۷</td></tr>
-            <tr><td><strong>کد کشور در ثبت‌نام</strong></td><td><code>Afghanistan (93)</code></td><td><strong>کشور کاربر یا انتخاب خالی</strong></td><td>۷</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="cause-grid">
-        <div class="cause-item">
-          <strong>علت کد معرف <code>260596</code></strong>
-          خود دکمه <code>Get Started</code> این کد را در لینکش دارد؛ صفحه ثبت‌نام بدون آن هم باز می‌شود و پیام معرف ندارد. اگر کد متعلق به شرکت نباشد، ممکن است مشتری مستقیم سایت به یک معرف نسبت داده شود.
-        </div>
-        <div class="cause-item">
-          <strong>علت پیش‌فرض افغانستان</strong>
-          اولین گزینه در فهرست الفبایی کشورهاست و احتمالاً کسی آن را عمداً انتخاب نکرده است.
-        </div>
-      </div>
-      <figure class="fig" data-lb="fig4_signup" data-cap="تصویر ۴: دو بخش از فرم ثبت‌نام DeltaFX — کد معرف 260596، پیش‌فرض Afghanistan (93) و تیک مشترک رضایت ایمیل تبلیغاتی و قوانین (۳۱ دسامبر ۲۰۲۶)">
-        <img data-img="fig4_signup" alt="فرم ثبت‌نام DeltaFX">
-        <figcaption><span>تصویر ۴: فرم ثبت‌نام DeltaFX (کد معرف 260596، پیش‌فرض افغانستان و تیک مشترک رضایت)</span><span>بزرگ‌نمایی ↗</span></figcaption>
-      </figure>
-    </article>
-  </section>
-
-  <!-- CATEGORY 3 -->
-  <section class="cat-sec" id="cat-ux" data-cat="ux">
-    <div class="sec-head">
-      <h2><span>دسته ۳: طراحی و تجربه کاربری</span> <span class="badge med">۹ ایراد · ۳۵٪</span></h2>
-      <span class="badge mute">مسئول: تیم دیزاین (۴ مورد بدون پیش‌نیاز · ۵ مورد وابسته)</span>
+    <div class="phead" style="margin-top:24px">
+      <h2>ترتیب پیشنهادی اجرا <span class="badge ok">گام ۱ و ۲ هم‌زمان</span></h2>
+      <span class="phead-sub">دو گام اول به هم وابسته نیستند و بلافاصله قابل شروع‌اند</span>
     </div>
-    <p class="sec-sub">چهار مورد را می‌توان همین الان شروع کرد و پنج مورد دیگر به عدد، متن یا هماهنگی تیم‌های دیگر وابسته است.</p>
-
-    <article class="card">
-      <div class="table-wrap" style="margin-top:0">
-        <table>
-          <thead>
-            <tr><th>ایراد</th><th>پیشنهاد ما</th><th>اولویت در PDF</th><th>پیش‌نیاز</th><th>ص</th></tr>
-          </thead>
-          <tbody id="ux-tbody">
-            <tr data-ready="1"><td><strong>شلوغی و دسته‌بندی منو</strong></td><td>چیدن منو بر اساس نیاز کاربر</td><td><span class="badge high">بالا</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۳ و ۱۰</td></tr>
-            <tr data-ready="0"><td><strong>نبود راهنمای کوتاه پرداخت</strong></td><td>یک صفحه پرداخت با روش، کارمزد و زمان</td><td><span class="badge high">بالا</span></td><td>تأیید مالی</td><td>۸</td></tr>
-            <tr data-ready="0"><td><strong>فرم طولانی ثبت‌نام</strong></td><td>ثبت‌نام مرحله‌ای</td><td><span class="badge high">بالا</span></td><td>تیم CRM</td><td>۷</td></tr>
-            <tr data-ready="0"><td><strong>یک تیک مشترک برای ایمیل تبلیغاتی و قوانین</strong></td><td>دو تیک جدا (ایمیل تبلیغاتی اختیاری)</td><td><span class="badge high">بالا</span></td><td>Compliance</td><td>۷</td></tr>
-            <tr data-ready="0"><td><strong>جدول متراکم حساب‌ها</strong></td><td>کارت خلاصه بالای جدول، با حفظ جدول کامل</td><td><span class="badge med">متوسط</span></td><td>عددهای تأییدشده</td><td>۴</td></tr>
-            <tr data-ready="1"><td><strong>دیده‌نشدن ماشین‌حساب‌ها</strong></td><td>معرفی هر ابزار در جای مناسب</td><td><span class="badge med">متوسط</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۱۰</td></tr>
-            <tr data-ready="1"><td><strong>نبود راهنمای روشن ساخت حساب دمو</strong></td><td>راهنمای کوتاه سه‌مرحله‌ای</td><td><span class="badge med">متوسط</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۱۰</td></tr>
-            <tr data-ready="0"><td><strong>چیدمان بخش اول صفحه اصلی</strong></td><td>یک دکمه اصلی و هشدار ریسک همیشه نمایان</td><td><span class="badge mute">تعیین نشده</span></td><td>پیام تأییدشده</td><td>۲</td></tr>
-            <tr data-ready="1"><td><strong>افتادن پنجره چت روی اطلاعات</strong></td><td>نمایش به شکل دکمه کوچک</td><td><span class="badge mute">تعیین نشده</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۴</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="cause-grid">
-        <div class="cause-item">
-          <strong>مورد اصلاح‌شده ۱ — ناوبری</strong>
-          حساب‌ها، پلتفرم‌ها، ماشین‌حساب‌ها، سؤالات متداول و رگولاتوری در منوی بالا هم وجود داشتند؛ مشکل اصلی <strong>قرارگرفتن ۱۸ لینک از جنس‌های مختلف زیر منوی <code>Trading</code></strong> است.
-        </div>
-        <div class="cause-item">
-          <strong>مورد اصلاح‌شده ۲ — پرداخت</strong>
-          لینک <code>See all methods</code> واقعاً به متن طولانی قوانین می‌رسد، اما اطلاعات پرداخت (روش‌ها و زمان برداشت در FAQ و کارمزدها در صفحه شفافیت) در سایت موجود است؛ کار لازم <strong>تجمیع آن‌ها در یک صفحه واحد</strong> است.
-        </div>
-      </div>
-
-      <div class="note-bar" style="background:rgba(255,255,255,.03);border-color:var(--hair2);color:var(--body)">
-        <strong style="color:var(--ink)">نمونه رقیب برای ایده (XM — صرفاً برای ایده، نه کپی):</strong> سایت XM در این دو صفحه تصمیم کاربر را ساده‌تر کرده است؛ قرار نیست طراحی یا ادعاهای آن کپی شود.
-      </div>
-      <div class="fig-grid">
-        <figure class="fig" data-lb="fig5_xm_accounts" data-cap="تصویر ۵: کارت حساب‌های XM — کاربرد حساب، حداقل واریز و دکمه شروع در یک نگاه دیده می‌شوند (منبع: گزارش آقای کیانوش آصفی، ص ۴)">
-          <img data-img="fig5_xm_accounts" alt="کارت حساب‌های رقیب XM">
-          <figcaption><span>تصویر ۵: کارت حساب‌های XM (تصمیم سریع در یک نگاه)</span><span>بزرگ‌نمایی ↗</span></figcaption>
-        </figure>
-        <figure class="fig" data-lb="fig6_xm_home" data-cap="تصویر ۶: صفحه اصلی XM — تعداد مشتری و یک پیشنهاد مشخص در بخش اول آمده است (منبع: گزارش آقای کیانوش آصفی، ص ۲)">
-          <img data-img="fig6_xm_home" alt="صفحه اصلی رقیب XM">
-          <figcaption><span>تصویر ۶: صفحه اصلی XM (تعداد مشتری و پیشنهاد مشخص)</span><span>بزرگ‌نمایی ↗</span></figcaption>
-        </figure>
-      </div>
-    </article>
-  </section>
-
-  <!-- EXECUTION PLAN -->
-  <section class="cat-sec" id="execution">
-    <div class="sec-head">
-      <h2><span>ترتیب پیشنهادی اجرا (۴ گام)</span></h2>
-      <span class="badge ok">گام ۱ و ۲ قابل شروع هم‌زمان</span>
-    </div>
-    <p class="sec-sub">دو گام اول به هم وابسته نیستند و می‌توانند هم‌زمان شروع شوند؛ زمان و مسئول نهایی هر گام در جلسه مشترک قطعی شود.</p>
 
     <div class="steps-grid">
       <div class="step-card now">
         <div>
-          <div class="step-num">گام ۱ · هم‌زمان (فوری)</div>
+          <div class="step-num">گام ۱ · فوری (هم‌زمان)</div>
           <h3 class="step-title">اصلاح سریع</h3>
-          <p class="step-desc">چهار لینک اشتباه، پیش‌فرض کد کشور و متن تستی/غلط املایی صفحه IB؛ کد معرف <code>260596</code> پس از مشخص‌شدن صاحبش.</p>
+          <p class="step-desc">چهار لینک اشتباه، پیش‌فرض کد کشور و متن تستی/غلط املایی IB (+ کد معرف <code>260596</code> پس از تعیین تکلیف).</p>
         </div>
         <div class="step-owner">مسئول: فرانت‌اند و CRM</div>
       </div>
       <div class="step-card now">
         <div>
-          <div class="step-num">گام ۲ · هم‌زمان (فوری)</div>
+          <div class="step-num">گام ۲ · فوری (هم‌زمان)</div>
           <h3 class="step-title">تأیید اطلاعات</h3>
-          <p class="step-desc">قطعی‌سازی جدول مرجع مشخصات حساب‌ها، متن واحد حقوقی (AOFA / Slippage / موجودی منفی) و اطلاعات رسمی IB.</p>
+          <p class="step-desc">جدول مرجع مشخصات حساب‌ها، متن واحد حقوقی (AOFA / Slippage / موجودی منفی) و نرخ‌های IB.</p>
         </div>
         <div class="step-owner">مسئول: محصول، Compliance و IB</div>
       </div>
@@ -654,7 +488,7 @@ code{
         <div>
           <div class="step-num">گام ۳</div>
           <h3 class="step-title">طراحی</h3>
-          <p class="step-desc">ابتدا منو، دکمه چت، ماشین‌حساب‌ها و راهنمای دمو؛ پس از تأیید اطلاعات: صفحه اصلی، پرداخت، حساب‌ها و تیک‌های رضایت.</p>
+          <p class="step-desc">فوری: منو، دکمه چت، ماشین‌حساب‌ها و راهنمای دمو. پس از تأیید محتوا: صفحه اصلی، پرداخت، حساب‌ها و تیک‌ها.</p>
         </div>
         <div class="step-owner">مسئول: تیم دیزاین</div>
       </div>
@@ -668,24 +502,211 @@ code{
       </div>
     </div>
 
-    <div class="rec-bar" style="margin-top:16px">
+    <div class="two-col">
+      <div class="mini-box">
+        <strong>مورد اصلاح‌شده در بررسی ما — ناوبری</strong>
+        لینک‌های مهم (حساب‌ها، پلتفرم‌ها، ماشین‌حساب‌ها، FAQ و رگولاتوری) در منوی بالا هم وجود داشتند؛ مشکل واقعی <strong>قرارگرفتن ۱۸ لینک نامتجانس زیر منوی <code>Trading</code></strong> است.
+      </div>
+      <div class="mini-box">
+        <strong>مورد اصلاح‌شده در بررسی ما — پرداخت</strong>
+        لینک <code>See all methods</code> واقعاً به قوانین می‌رسد، اما اطلاعات پرداخت (روش‌ها/زمان در FAQ و کارمزدها در صفحه شفافیت) موجود است و باید <strong>در یک صفحه واحد جمع شود</strong>.
+      </div>
+    </div>
+
+    <div class="rec-bar" style="margin-top:12px">
       <strong>شاخص‌های پایه پیشنهادی پیش از هدف‌گذاری (ص ۱۳ PDF):</strong> تکمیل ثبت‌نام، تکمیل احراز هویت (KYC) و زمان تا اولین واریز.
     </div>
 
-    <div class="scope-box">
-      <strong>حدود این بررسی (Scope &amp; Limitations):</strong>
+    <details class="scope">
+      <summary><span>حدود این بررسی و مبنای سند (کلیک برای مشاهده)</span><span>▾</span></summary>
       <ul>
+        <li>این سند پاسخ و صحت‌سنجی تیم <strong>Product.Design</strong> به گزارش بنچمارک ارسالی توسط <strong>آقای کیانوش آصفی</strong> (۳۰ دسامبر ۲۰۲۶ — مقایسه با XM، Exness، HFM و Deriv) است.</li>
         <li>نسخه انگلیسی سایت در <strong>۳۱ دسامبر ۲۰۲۶</strong> بررسی شد؛ نسخه موبایل، نسخه فارسی و مراحل بعد از ثبت‌نام بررسی نشده‌اند.</li>
-        <li>درصدها تعداد ایراد را نشان می‌دهند، نه حجم کار. تقسیم به ۲۶ مورد و سه دسته کار تیم دیزاین است و در خود PDF منبع نیست.</li>
-        <li>گزارش PDF داده‌ای از رفتار واقعی کاربران ندارد؛ اثر این ایرادها بر ثبت‌نام و واریز هنوز اندازه‌گیری نشده است.</li>
+        <li>درصدها تعداد ایراد را نشان می‌دهند نه حجم کار؛ تقسیم به ۲۶ مورد و سه دسته کار تیم دیزاین است.</li>
+        <li>گزارش PDF داده‌ای از رفتار واقعی کاربران ندارد و اثر ایرادها بر ثبت‌نام و واریز هنوز اندازه‌گیری نشده است.</li>
       </ul>
+    </details>
+  </section>
+
+  <!-- TAB 1: CONTENT & INFORMATION (11) -->
+  <section class="panel" id="panel-content" data-panel="content">
+    <div class="phead">
+      <h2>دسته ۱: محتوا و اطلاعات <span class="badge crit">۱۱ ایراد · ۷ بحرانی</span></h2>
+      <span class="phead-sub">مسئول: محصول، Compliance و مارکتینگ (با طراحی حل نمی‌شود)</span>
     </div>
+
+    <article class="card" id="card-accounts">
+      <div class="card-h">
+        <h3>۱.۱ مشخصات حساب‌ها (۴ تناقض روی یک صفحه)</h3>
+        <div class="badges"><span class="badge crit">بحرانی</span><span class="badge mute">PDF ص ۵</span></div>
+      </div>
+      <div class="split-media">
+        <div>
+          <div class="table-wrap" style="margin-top:0">
+            <table>
+              <thead><tr><th>موضوع</th><th>جدول حساب‌ها</th><th>متن همان صفحه</th></tr></thead>
+              <tbody>
+                <tr><td><strong>حداقل واریز</strong></td><td>از ۵۰ دلار</td><td>۱۰ دلار</td></tr>
+                <tr><td><strong>اهرم Premium</strong></td><td>تا <span class="ltr">1:1000</span></td><td>تا <span class="ltr">1:500</span></td></tr>
+                <tr><td><strong>اسپرد DeltaFix</strong></td><td>شناور، از ۲ پیپ</td><td>ثابت</td></tr>
+                <tr><td><strong>مدیر حساب شخصی</strong></td><td>هیچ حسابی ندارد</td><td>Premium و Master دارند</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="rec-bar"><strong>اقدام لازم:</strong> تیم محصول یک جدول مرجع تأییدشده بسازد و تمام صفحه‌های سایت از همان استفاده کنند.</div>
+        </div>
+        <figure class="fig" data-lb="fig1_accounts" data-cap="تصویر ۱: جدول فعلی حساب‌ها — کادر ۱ اهرم و حداقل واریز، کادر ۲ افتادن پنجره چت روی داده‌ها (ص ۴ PDF)">
+          <img data-img="fig1_accounts" alt="جدول فعلی حساب‌های DeltaFX">
+          <figcaption><span>تصویر ۱: جدول حساب‌ها + چت</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="card" id="card-legal">
+      <div class="card-h">
+        <h3>۱.۲ اعتماد و رگولاتوری (۳ تناقض حقوقی)</h3>
+        <div class="badges"><span class="badge crit">بحرانی</span><span class="badge mute">PDF ص ۶</span></div>
+      </div>
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <thead><tr><th>موضوع</th><th>یک بخش سایت می‌گوید</th><th>بخش دیگر می‌گوید</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Slippage</strong></td><td>معامله بدون Slippage است</td><td>بند 5.4 قوانین: قیمت اجرا ممکن است فرق کند</td></tr>
+            <tr><td><strong>موجودی منفی</strong></td><td>سامانه‌ها به جلوگیری از موجودی منفی کمک می‌کنند</td><td>زیان می‌تواند از سرمایه اولیه بیشتر شود</td></tr>
+            <tr><td><strong>نهاد طرف قرارداد</strong></td><td>صفحه رگولاتوری فقط مجوز AOFA را معرفی می‌کند</td><td>شرکت ثبت‌شده در Saint Lucia در پایین صفحه‌ها آمده است</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-bar"><strong>راستی‌آزمایی مجوز:</strong> مجوز در رجیستر <strong>AOFA</strong> فعال و تا <strong>۲۰ اکتبر ۲۰۲۷</strong> معتبر است؛ ایراد در نحوه توضیح آن است، نه در وجود مجوز.</div>
+      <div class="rec-bar"><strong>اقدام لازم:</strong> تیم Compliance یک متن واحد و رسمی برای این سه موضوع تأیید کند.</div>
+    </article>
+
+    <article class="card">
+      <div class="card-h">
+        <h3>۱.۳ صفحه همکاری IB (۳ ایراد)</h3>
+        <div class="badges"><span class="badge high">بالا</span><span class="badge mute">PDF ص ۹</span></div>
+      </div>
+      <div class="split-media">
+        <div>
+          <ul style="margin:0;padding:0 18px 0 0;font-size:13.8px;line-height:1.85">
+            <li>نرخ کمیسیون و زمان پرداخت مشخص نیست (رقبایی مثل <strong>HFM، XM و Deriv</strong> بخشی از آن را عمومی منتشر کرده‌اند).</li>
+            <li>رقم <strong>«۲٫۳ میلیارد دلار پرداختی به شرکا»</strong> منبع و بازه زمانی ندارد.</li>
+            <li>کلمه <strong>«تست»</strong> و غلط املایی <code>Number olf IBs</code> هنوز روی صفحه زنده دیده می‌شود.</li>
+          </ul>
+          <div class="rec-bar"><strong>اقدام لازم:</strong> متن تستی و غلط املایی همین حالا حذف/اصلاح شود؛ نرخ‌ها و رقم پرداختی پس از تأیید تیم IB منتشر گردد.</div>
+        </div>
+        <figure class="fig contain" data-lb="fig2_ib" data-cap="تصویر ۲: صفحه IB — غلط املایی Number olf IBs، رقم $2.3B بدون توضیح و کلمه «تست» (سایت DeltaFX، ۳۱ دسامبر ۲۰۲۶)">
+          <img data-img="fig2_ib" alt="صفحه همکاری IB وب‌سایت DeltaFX">
+          <figcaption><span>تصویر ۲: صفحه IB</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-h">
+        <h3>۱.۴ پیام صفحه اصلی (۱ ایراد)</h3>
+        <div class="badges"><span class="badge mute">PDF ص ۲</span></div>
+      </div>
+      <div class="split-media">
+        <div>
+          <p style="margin:0;font-size:13.8px">تیتر فعلی <code>Built for Exceptional Standards</code> بیش از حد کلی است و مزیت مشخصی به کاربر منتقل نمی‌کند.</p>
+          <div class="rec-bar"><strong>اقدام لازم:</strong> مارکتینگ یک مزیت واقعی و قابل اثبات جایگزین کند.</div>
+        </div>
+        <figure class="fig" data-lb="fig3_home" data-cap="تصویر ۳: صفحه اصلی فعلی DeltaFX — کادر ۱ تیتر کلی و کادر ۲ دکمه‌ای که به صفحه ورود می‌رود (ص ۲ PDF)">
+          <img data-img="fig3_home" alt="صفحه اصلی فعلی DeltaFX">
+          <figcaption><span>تصویر ۳: Hero صفحه اصلی</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- TAB 2: LINKS & ROUTING (6) -->
+  <section class="panel" id="panel-links" data-panel="links">
+    <div class="phead">
+      <h2>دسته ۲: مسیر دکمه‌ها و لینک‌ها <span class="badge high">۶ ایراد · اولویت بالا</span></h2>
+      <span class="phead-sub">مسئول: فرانت‌اند و CRM · بدون نیاز به طراحی جدید</span>
+    </div>
+
+    <article class="card" id="card-links-table">
+      <div class="split-media">
+        <div>
+          <div class="table-wrap" style="margin-top:0">
+            <table>
+              <thead><tr><th>مورد</th><th>الان</th><th>باید باشد</th><th>ص</th></tr></thead>
+              <tbody>
+                <tr><td><strong><code>Explore Trading Conditions</code></strong></td><td>صفحه ورود</td><td class="arrow-cell">صفحه عمومی حساب‌ها</td><td>۲ و ۳</td></tr>
+                <tr><td><strong><code>Open Your Account</code></strong></td><td>صفحه ورود</td><td class="arrow-cell">صفحه ثبت‌نام</td><td>۳</td></tr>
+                <tr><td><strong>لینک MT5 برای Mac</strong></td><td>صفحه MT4</td><td class="arrow-cell">صفحه MT5</td><td>۱۰</td></tr>
+                <tr><td><strong>لینک MT5 برای Linux</strong></td><td>صفحه MT4</td><td class="arrow-cell">صفحه MT5</td><td>۱۰</td></tr>
+                <tr><td><strong>کد معرف ثبت‌نام</strong></td><td><code>260596</code> از قبل ثبت شده</td><td class="arrow-cell">بدون کد (مگر با لینک معرف)</td><td>۷</td></tr>
+                <tr><td><strong>کد کشور ثبت‌نام</strong></td><td><code>Afghanistan (93)</code></td><td class="arrow-cell">کشور کاربر یا انتخاب خالی</td><td>۷</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="two-col">
+            <div class="mini-box">
+              <strong>علت کد معرف <code>260596</code></strong>
+              خود دکمه <code>Get Started</code> این کد را در لینکش دارد؛ اگر متعلق به شرکت نباشد مشتری مستقیم به یک معرف نسبت داده می‌شود.
+            </div>
+            <div class="mini-box">
+              <strong>علت پیش‌فرض افغانستان</strong>
+              اولین گزینه فهرست الفبایی کشورهاست و احتمالاً عمدی انتخاب نشده است.
+            </div>
+          </div>
+        </div>
+        <figure class="fig contain" data-lb="fig4_signup" data-cap="تصویر ۴: فرم ثبت‌نام DeltaFX — کد معرف 260596، پیش‌فرض Afghanistan (93) و تیک مشترک ایمیل تبلیغاتی و قوانین (۳۱ دسامبر ۲۰۲۶)">
+          <img data-img="fig4_signup" alt="فرم ثبت‌نام DeltaFX" style="height:290px">
+          <figcaption><span>تصویر ۴: فرم ثبت‌نام فعلی</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <!-- TAB 3: DESIGN & UX (9) -->
+  <section class="panel" id="panel-ux" data-panel="ux">
+    <div class="phead">
+      <h2>دسته ۳: طراحی و تجربه کاربری <span class="badge med">۹ ایراد · ۴ شروع فوری</span></h2>
+      <button type="button" class="all-btn" id="quick-toggle">فقط آماده شروع فوری (۴)</button>
+    </div>
+
+    <article class="card">
+      <div class="table-wrap" style="margin-top:0">
+        <table>
+          <thead><tr><th>ایراد</th><th>پیشنهاد ما</th><th>اولویت</th><th>پیش‌نیاز</th><th>ص</th></tr></thead>
+          <tbody id="ux-tbody">
+            <tr data-ready="1"><td><strong>شلوغی و دسته‌بندی منو</strong></td><td>چیدن منو بر اساس نیاز کاربر</td><td><span class="badge high">بالا</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۳ و ۱۰</td></tr>
+            <tr data-ready="1"><td><strong>افتادن پنجره چت روی اطلاعات</strong></td><td>نمایش به شکل دکمه کوچک</td><td><span class="badge mute">تعیین‌نشده</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۴</td></tr>
+            <tr data-ready="1"><td><strong>دیده‌نشدن ماشین‌حساب‌ها</strong></td><td>معرفی هر ابزار در جای مناسب</td><td><span class="badge med">متوسط</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۱۰</td></tr>
+            <tr data-ready="1"><td><strong>نبود راهنمای روشن ساخت حساب دمو</strong></td><td>راهنمای کوتاه سه‌مرحله‌ای</td><td><span class="badge med">متوسط</span></td><td><span class="badge ok">ندارد · شروع فوری</span></td><td>۱۰</td></tr>
+            <tr data-ready="0"><td><strong>نبود راهنمای کوتاه پرداخت</strong></td><td>یک صفحه پرداخت با روش، کارمزد و زمان</td><td><span class="badge high">بالا</span></td><td>تأیید مالی</td><td>۸</td></tr>
+            <tr data-ready="0"><td><strong>فرم طولانی ثبت‌نام</strong></td><td>ثبت‌نام مرحله‌ای</td><td><span class="badge high">بالا</span></td><td>تیم CRM</td><td>۷</td></tr>
+            <tr data-ready="0"><td><strong>یک تیک مشترک برای ایمیل تبلیغاتی و قوانین</strong></td><td>دو تیک جدا (ایمیل تبلیغاتی اختیاری)</td><td><span class="badge high">بالا</span></td><td>Compliance</td><td>۷</td></tr>
+            <tr data-ready="0"><td><strong>جدول متراکم حساب‌ها</strong></td><td>کارت خلاصه بالای جدول + حفظ جدول کامل</td><td><span class="badge med">متوسط</span></td><td>عددهای تأییدشده</td><td>۴</td></tr>
+            <tr data-ready="0"><td><strong>چیدمان بخش اول صفحه اصلی</strong></td><td>یک دکمه اصلی و هشدار ریسک همیشه نمایان</td><td><span class="badge mute">تعیین‌نشده</span></td><td>پیام تأییدشده</td><td>۲</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-bar" style="margin-top:14px;background:rgba(255,255,255,.03);border-color:var(--hair2);color:var(--body)">
+        <strong style="color:var(--ink)">نمونه رقیب برای ایده (XM — صرفاً جهت ایده، نه کپی):</strong> سایت XM تصمیم کاربر را در کارت حساب‌ها و بخش اول صفحه اصلی ساده‌تر کرده است.
+      </div>
+      <div class="fig-grid">
+        <figure class="fig" data-lb="fig5_xm_accounts" data-cap="تصویر ۵: کارت حساب‌های XM — کاربرد حساب، حداقل واریز و دکمه شروع در یک نگاه (ص ۴ PDF)">
+          <img data-img="fig5_xm_accounts" alt="کارت حساب‌های رقیب XM">
+          <figcaption><span>تصویر ۵: کارت حساب‌های XM</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
+        <figure class="fig" data-lb="fig6_xm_home" data-cap="تصویر ۶: صفحه اصلی XM — تعداد مشتری و یک پیشنهاد مشخص در بخش اول (ص ۲ PDF)">
+          <img data-img="fig6_xm_home" alt="صفحه اصلی رقیب XM">
+          <figcaption><span>تصویر ۶: صفحه اصلی XM</span><span>بزرگ‌نمایی ↗</span></figcaption>
+        </figure>
+      </div>
+    </article>
   </section>
 </main>
 
 <footer class="footer">
-  <span>DeltaFX · Product.Design Website Audit (31 Dec 2026)</span>
-  <span>تیم: <b>Product.Design</b></span>
+  <span>DeltaFX · Product.Design Website Audit (بر اساس گزارش آقای کیانوش آصفی · ۳۰ دسامبر ۲۰۲۶)</span>
+  <span>تیم بررسی‌کننده: <b>Product.Design</b></span>
 </footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="بزرگ‌نمایی تصویر">
@@ -702,28 +723,44 @@ code{
 </button>
 
 <script>
-const catBtns = document.querySelectorAll('#cat-filters .fpill');
-const catSecs = document.querySelectorAll('.cat-sec[data-cat]');
-const quickBtn = document.getElementById('quick-toggle');
-let quickOnly = false;
+const tabBtns = document.querySelectorAll('.tbtn');
+const panels = document.querySelectorAll('.panel');
+const allBtn = document.getElementById('all-toggle');
+let showAll = false;
 
-catBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const val = btn.dataset.cat;
-    catBtns.forEach(b => b.classList.toggle('on', b === btn));
-    catSecs.forEach(s => s.classList.toggle('hidden-sec', val !== 'all' && s.dataset.cat !== val));
-  });
+function openTab(tabName, scrollTargetId) {
+  showAll = false;
+  document.body.classList.remove('show-all');
+  allBtn.classList.remove('on');
+  tabBtns.forEach(b => b.classList.toggle('on', b.dataset.tab === tabName));
+  panels.forEach(p => p.classList.toggle('active', p.dataset.panel === tabName));
+  if (scrollTargetId) {
+    setTimeout(() => {
+      const el = document.getElementById(scrollTargetId);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 30);
+  } else {
+    document.querySelector('.tabs-bar').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+tabBtns.forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+
+allBtn.addEventListener('click', () => {
+  showAll = !showAll;
+  document.body.classList.toggle('show-all', showAll);
+  allBtn.classList.toggle('on', showAll);
+  allBtn.textContent = showAll ? 'حالت تب‌بندی' : 'نمایش همه یکجا';
 });
 
+const quickBtn = document.getElementById('quick-toggle');
+let quickOnly = false;
 quickBtn.addEventListener('click', () => {
   quickOnly = !quickOnly;
   quickBtn.classList.toggle('on', quickOnly);
   document.querySelectorAll('#ux-tbody tr').forEach(tr => {
     tr.style.display = (quickOnly && tr.dataset.ready !== '1') ? 'none' : '';
   });
-  if (quickOnly) {
-    document.getElementById('cat-ux').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 });
 
 function showToast(msg) {
