@@ -31,12 +31,13 @@
   const isMdViewer = /report-viewer/i.test(location.pathname) || !!window.__MD_REPORT_DATA__;
   const isBenchmark = !isMdViewer && (/crm-benchmark/i.test(location.pathname) || document.title.includes('بنچمارک'));
   const isIssues = !isMdViewer && (/crm-issues/i.test(location.pathname) || document.title.includes('ایشو') || document.title.includes('مغایرت'));
-  const pageKey = isMdViewer ? 'md' : (isBenchmark ? 'benchmark' : (isIssues ? 'issues' : 'benchmark'));
+  const pageKey = isMdViewer ? 'md' : (isBenchmark ? 'benchmark' : (isIssues ? 'issues' : 'custom'));
 
   const cfg = window.TOPFAST_AI_CONFIG || {};
   const endpoint = (cfg.endpoint || '').trim();
   const mdData = window.__MD_REPORT_DATA__ || null;
-  const audioSrc = (mdData && mdData.audio) || (cfg.audio && cfg.audio[pageKey]) || '';
+  const pageMeta = window.__REPORT_AI_META__ || null;
+  const audioSrc = (pageMeta && pageMeta.audio) || (mdData && mdData.audio) || (cfg.audio && cfg.audio[pageKey]) || '';
   const dataObj = typeof D !== 'undefined' ? D : null;
 
   // Apply live admin content edits + lazy-load compressed external screenshots after first paint
@@ -160,6 +161,28 @@
   }
 
   function buildSummaryHTML() {
+    if (pageMeta) {
+      const kpisHtml = Array.isArray(pageMeta.kpis) && pageMeta.kpis.length
+        ? `<div class="tfai-sum-kpis">${pageMeta.kpis.map((k) => `<div class="${k.cls || ''}"><b>${esc(k.v)}</b><span>${esc(k.l)}</span></div>`).join('')}</div>`
+        : '';
+      const critsHtml = Array.isArray(pageMeta.criticals) && pageMeta.criticals.length
+        ? `<div class="tfai-sum-card"><h4 class="c-red-h">${ICO.alert}<span>${esc(pageMeta.criticalsTitle || 'مهم‌ترین موارد بحرانی و فوری')}</span></h4><ul>${pageMeta.criticals.map((c) => `<li>${esc(c)}</li>`).join('')}</ul></div>`
+        : '';
+      const actionHtml = pageMeta.action
+        ? `<div class="tfai-sum-card"><h4 class="c-ok-h">${ICO.check}<span>${esc(pageMeta.actionTitle || 'اقدام پیشنهادی سریع')}</span></h4><p>${esc(pageMeta.action)}</p></div>`
+        : '';
+      return `
+        ${kpisHtml}
+        <div class="tfai-sum-card">
+          <h4>${ICO.target}<span>عصاره مدیریتی (۱ دقیقه‌ای)</span></h4>
+          <p>${esc(pageMeta.summary || '')}</p>
+        </div>
+        ${critsHtml}
+        ${actionHtml}
+        <button type="button" class="tfai-cta-inline" data-go-tab="chat">${ICO.chat}<span>سوال مشخصی درباره این گزارش داری؟ از AI بپرس</span></button>
+      `;
+    }
+
     if (isMdViewer) {
       const m = window.__MD_REPORT_DATA__ || {};
       return `
@@ -168,6 +191,23 @@
           <p>${esc(m.summary || 'این گزارش با قالب استاندارد مرکز گزارش‌های TopFast منتشر شده است. برای دریافت خلاصه تخصصی بر اساس نقش تیمی خود می‌توانید مستقیم از تب چت بپرسید.')}</p>
         </div>
         <button type="button" class="tfai-cta-inline" data-go-tab="chat">${ICO.chat}<span>پرسش یا درخواست خلاصه تخصصی از AI</span></button>
+      `;
+    }
+
+    if (!isBenchmark && !isIssues) {
+      const h1Txt = (document.querySelector('h1')?.textContent || document.title || '').trim();
+      const leadTxt = (document.querySelector('.verdict, .lead, .sub')?.textContent || '').trim();
+      const h2List = Array.from(document.querySelectorAll('main h2, main h3'))
+        .map((el) => (el.textContent || '').trim())
+        .filter((t) => t.length > 3 && t.length < 90)
+        .slice(0, 5);
+      return `
+        <div class="tfai-sum-card">
+          <h4>${ICO.target}<span>عصاره گزارش: ${esc(h1Txt)}</span></h4>
+          <p>${esc(leadTxt || 'برای دریافت خلاصه تخصصی بر اساس محتوای کامل این صفحه، روی دکمه زیر کلیک کنید یا مستقیم در تب چت بپرسید.')}</p>
+        </div>
+        ${h2List.length ? `<div class="tfai-sum-card"><h4 class="c-ok-h">${ICO.check}<span>سرفصل‌های کلیدی این گزارش</span></h4><ul>${h2List.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+        <button type="button" class="tfai-cta-inline" data-go-tab="chat">${ICO.chat}<span>درخواست خلاصه تخصصی یا پرسش از AI</span></button>
       `;
     }
 
@@ -499,11 +539,13 @@
     });
   }
 
-  const starterQs = isBenchmark
-    ? ['مهم‌ترین گپ‌های بحرانی TopFast چیه؟', 'اولویت P0 نقشه راه چیه؟', 'تفاوت TopFast با رقبا در واریز و برداشت', 'خلاصه اجرایی برای مدیرعامل بنویس']
-    : (isIssues
-      ? ['بحرانی‌ترین مغایرت‌ها کدامند؟', 'مشکلات اصلی داشبورد چیست؟', 'اولویت فیکس تیم فرانت چیست؟', 'خلاصه مدیریتی این گزارش را بده']
-      : ['خلاصه ۱ دقیقه‌ای این گزارش چیه؟', 'مهم‌ترین نکات و اولویت‌ها کدامند؟', 'پیشنهادهای اجرایی گزارش چیست؟']);
+  const starterQs = (pageMeta && Array.isArray(pageMeta.starterQs) && pageMeta.starterQs.length)
+    ? pageMeta.starterQs
+    : (isBenchmark
+      ? ['مهم‌ترین گپ‌های بحرانی TopFast چیه؟', 'اولویت P0 نقشه راه چیه؟', 'تفاوت TopFast با رقبا در واریز و برداشت', 'خلاصه اجرایی برای مدیرعامل بنویس']
+      : (isIssues
+        ? ['بحرانی‌ترین مغایرت‌ها کدامند؟', 'مشکلات اصلی داشبورد چیست؟', 'اولویت فیکس تیم فرانت چیست؟', 'خلاصه مدیریتی این گزارش را بده']
+        : ['خلاصه ۱ دقیقه‌ای این گزارش چیه؟', 'مهم‌ترین نکات و اولویت‌ها کدامند؟', 'پیشنهادهای اجرایی گزارش چیست؟']));
 
   const backdrop = document.createElement('div');
   backdrop.className = 'tfai-backdrop';
